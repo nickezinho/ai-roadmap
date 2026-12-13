@@ -1,0 +1,502 @@
+quizzes:
+  - slug: quiz-vetores-como-setas-e-dados
+    kind: lesson
+    lesson: vetores-como-setas-e-dados
+    title: "Verificação: vetores"
+    pass_score: 70
+    questions:
+      - slug: vetores-diferenca-sentido
+        type: single
+        prompt: "Com $\\mathbf{u} = (5, 1)$ e $\\mathbf{v} = (2, 3)$, o que representa a seta $\\mathbf{u} - \\mathbf{v} = (3, -2)$?"
+        options:
+          - {id: a, text: "O deslocamento que leva de $\\mathbf{u}$ até $\\mathbf{v}$"}
+          - {id: b, text: "O deslocamento que leva de $\\mathbf{v}$ até $\\mathbf{u}$"}
+          - {id: c, text: "O ponto médio entre os dois"}
+          - {id: d, text: "A soma dos comprimentos dos dois"}
+        answer: [b]
+        explanation: "Saia de $(2, 3)$ e ande $(3, -2)$: você chega a $(5, 1)$, que é $\\mathbf{u}$. A diferença aponta para quem está antes do sinal de menos."
+        skill: algebra-vetorial
+      - slug: vetores-norma
+        type: numeric
+        prompt: "Qual é o comprimento do vetor $(2, 3, 6)$?"
+        answer: {value: 7, tolerance: 0.001}
+        explanation: "$\\sqrt{4 + 9 + 36} = \\sqrt{49} = 7$."
+        skill: algebra-vetorial
+      - slug: vetores-soma-minima
+        type: single
+        prompt: "Dois vetores têm comprimentos 5 e 2. Qual é o menor comprimento possível da soma?"
+        options:
+          - {id: a, text: "0"}
+          - {id: b, text: "7"}
+          - {id: c, text: "3"}
+          - {id: d, text: "Depende da dimensão do espaço"}
+        answer: [c]
+        explanation: "A soma é mais curta quando eles apontam para lados opostos: anda-se 5 e volta-se 2. Só vetores de mesmo comprimento podem se anular."
+        skill: algebra-vetorial
+      - slug: vetores-escala-negativa
+        type: single
+        prompt: "O que acontece com uma seta multiplicada por $-0{,}5$?"
+        options:
+          - {id: a, text: "Fica com metade do comprimento e aponta para o lado oposto"}
+          - {id: b, text: "Fica com metade do comprimento e mesma direção e sentido"}
+          - {id: c, text: "Gira 90 graus"}
+          - {id: d, text: "Todas as coordenadas diminuem 0,5"}
+        answer: [a]
+        explanation: "O módulo do escalar muda o comprimento e o sinal negativo inverte o sentido. Subtrair 0,5 de cada coordenada seria outra operação."
+        skill: algebra-vetorial
+      - slug: vetores-escala-atributos
+        type: single
+        prompt: "Clientes são vetores (idade em anos, renda em reais). As distâncias ficam quase iguais às diferenças de renda. Por quê?"
+        options:
+          - {id: a, text: "Porque a renda influencia mais o comportamento de compra"}
+          - {id: b, text: "Porque a norma só considera o maior componente"}
+          - {id: c, text: "Porque vetores de duas dimensões não comportam unidades diferentes"}
+          - {id: d, text: "Porque a renda é medida em números muito maiores e domina a soma dos quadrados"}
+        answer: [d]
+        explanation: "Uma diferença de mil reais contribui com um milhão na soma, e uma de 30 anos, com 900. É um efeito da unidade, não da importância. Padronizar os atributos corrige."
+        skill: algebra-vetorial
+  - slug: quiz-produto-escalar-e-semelhanca
+    kind: lesson
+    lesson: produto-escalar-e-semelhanca
+    title: "Verificação: produto escalar"
+    pass_score: 70
+    questions:
+      - slug: escalar-ortogonal
+        type: single
+        prompt: "Qual destes vetores forma ângulo reto com $(4, 2)$?"
+        options:
+          - {id: a, text: "$(2, 4)$"}
+          - {id: b, text: "$(-4, -2)$"}
+          - {id: c, text: "$(-1, 2)$"}
+          - {id: d, text: "$(4, -2)$"}
+        answer: [c]
+        explanation: "$4 \\cdot (-1) + 2 \\cdot 2 = 0$. As demais opções resultam em 16, −20 e 12."
+        skill: algebra-vetorial
+      - slug: escalar-conta
+        type: numeric
+        prompt: "Quanto vale $(1, -2, 3) \\cdot (4, 0, -1)$?"
+        answer: {value: 1, tolerance: 0}
+        explanation: "$4 + 0 - 3 = 1$."
+        skill: algebra-vetorial
+      - slug: escalar-dobro
+        type: single
+        prompt: "Se $\\mathbf{v}$ dobra de comprimento sem mudar de direção, o que ocorre com o produto escalar e com o cosseno entre $\\mathbf{u}$ e $\\mathbf{v}$?"
+        options:
+          - {id: a, text: "O produto dobra e o cosseno não muda"}
+          - {id: b, text: "Os dois dobram"}
+          - {id: c, text: "O produto não muda e o cosseno dobra"}
+          - {id: d, text: "Nenhum dos dois muda"}
+        answer: [a]
+        explanation: "O produto escalar é proporcional aos comprimentos. O cosseno divide por eles e depende só do ângulo."
+        skill: algebra-vetorial
+      - slug: escalar-cosseno-negativo
+        type: single
+        prompt: "O cosseno entre dois vetores é −0,9. O que isso indica?"
+        options:
+          - {id: a, text: "Que eles não têm relação nenhuma"}
+          - {id: b, text: "Que eles apontam para lados quase opostos"}
+          - {id: c, text: "Que um deles tem comprimento negativo"}
+          - {id: d, text: "Que houve erro, pois o cosseno vai de 0 a 1"}
+        answer: [b]
+        explanation: "O cosseno vai de −1 a 1. Perto de −1, os sentidos são quase opostos. A falta de relação na direção seria um valor perto de 0."
+        skill: algebra-vetorial
+      - slug: escalar-normalizados
+        type: single
+        prompt: "Por que um sistema de busca normaliza os vetores dos documentos antes de guardá-los?"
+        options:
+          - {id: a, text: "Para que todos passem a ter a mesma direção"}
+          - {id: b, text: "Para que documentos longos apareçam primeiro"}
+          - {id: c, text: "Para reduzir o número de dimensões"}
+          - {id: d, text: "Para que o produto escalar com a consulta normalizada já seja o cosseno"}
+        answer: [d]
+        explanation: "Com comprimento 1 nos dois lados, o denominador do cosseno vale 1. A divisão é feita uma vez, no momento de guardar, e cada busca fica mais barata."
+        skill: algebra-vetorial
+  - slug: quiz-matrizes-como-transformacoes
+    kind: lesson
+    lesson: matrizes-como-transformacoes
+    title: "Verificação: matrizes em movimento"
+    pass_score: 70
+    questions:
+      - slug: matrizes-leitura-colunas
+        type: single
+        prompt: "Para onde a matriz $\\begin{bmatrix} 2 & 5 \\\\ 3 & 7 \\end{bmatrix}$ leva o vetor $(0, 1)$?"
+        options:
+          - {id: a, text: "$(5, 7)$"}
+          - {id: b, text: "$(3, 7)$"}
+          - {id: c, text: "$(2, 3)$"}
+          - {id: d, text: "$(2, 5)$"}
+        answer: [a]
+        explanation: "O destino de $(0, 1)$ é a segunda coluna. A segunda linha, $(3, 7)$, é a confusão mais comum."
+        skill: transformacoes-lineares
+      - slug: matrizes-ordem
+        type: single
+        prompt: "Quer-se girar os dados com $R$ e depois esticá-los com $S$. Qual expressão faz isso?"
+        options:
+          - {id: a, text: "$RS\\mathbf{x}$"}
+          - {id: b, text: "$\\mathbf{x}RS$"}
+          - {id: c, text: "$SR\\mathbf{x}$"}
+          - {id: d, text: "Tanto faz, pois o resultado é o mesmo"}
+        answer: [c]
+        explanation: "Quem está junto do vetor age primeiro. Em $SR\\mathbf{x}$, primeiro se calcula $R\\mathbf{x}$."
+        skill: transformacoes-lineares
+      - slug: matrizes-determinante
+        type: numeric
+        prompt: "Qual é o determinante de $\\begin{bmatrix} 3 & 1 \\\\ 2 & 4 \\end{bmatrix}$?"
+        answer: {value: 10, tolerance: 0.001}
+        explanation: "$3 \\cdot 4 - 1 \\cdot 2 = 10$. Toda área é multiplicada por 10."
+        skill: transformacoes-lineares
+      - slug: matrizes-formatos
+        type: single
+        prompt: "Uma camada transforma vetores de 10 números em vetores de 3. Com $A\\mathbf{x}$ e $\\mathbf{x}$ em coluna, qual é o formato de $A$?"
+        options:
+          - {id: a, text: "$10 \\times 3$"}
+          - {id: b, text: "$3 \\times 10$"}
+          - {id: c, text: "$10 \\times 10$"}
+          - {id: d, text: "$3 \\times 3$"}
+        answer: [b]
+        explanation: "Cada coluna é o destino de uma das 10 entradas, e cada destino tem 3 números. São 3 linhas e 10 colunas."
+        skill: transformacoes-lineares
+      - slug: matrizes-perda-informacao
+        type: multiple
+        prompt: "Quais afirmações valem para uma matriz $2 \\times 2$ com determinante zero?"
+        options:
+          - {id: a, text: "As colunas estão sobre uma mesma reta que passa pela origem"}
+          - {id: b, text: "Ela apenas gira o plano"}
+          - {id: c, text: "Pontos diferentes podem ter o mesmo destino"}
+          - {id: d, text: "Existe outra matriz que desfaz a transformação"}
+        answer: [a, c]
+        explanation: "O plano foi achatado em uma reta ou em um ponto. Como destinos se repetem, não há como saber a origem, portanto não existe inversa. Giros preservam a área e têm determinante 1."
+        skill: transformacoes-lineares
+  - slug: quiz-derivadas-e-gradientes
+    kind: lesson
+    lesson: derivadas-e-gradientes
+    title: "Verificação: inclinação e gradiente"
+    pass_score: 70
+    questions:
+      - slug: derivadas-aproximacao-local
+        type: numeric
+        prompt: "Em certo ponto, a perda vale 2,0 e a derivada em relação a um peso vale −4. Estime a perda depois de aumentar esse peso em 0,01."
+        answer: {value: 1.96, tolerance: 0.001}
+        explanation: "$\\Delta L \\approx -4 \\cdot 0{,}01 = -0{,}04$. A nova perda fica perto de 1,96."
+        skill: calculo-diferencial
+      - slug: derivadas-regra-potencia
+        type: numeric
+        prompt: "Qual é a derivada de $f(x) = 3x^2 - 4x + 7$ em $x = 2$?"
+        answer: {value: 8, tolerance: 0.001}
+        explanation: "$f'(x) = 6x - 4$, e $f'(2) = 8$. A constante 7 não influencia a inclinação."
+        skill: calculo-diferencial
+      - slug: derivadas-direcao-gradiente
+        type: single
+        prompt: "Se $\\nabla f = (3, -1)$ em um ponto, que direção **reduz** $f$ mais depressa?"
+        options:
+          - {id: a, text: "$(3, -1)$"}
+          - {id: b, text: "$(1, 3)$"}
+          - {id: c, text: "$(3, 1)$"}
+          - {id: d, text: "$(-3, 1)$"}
+        answer: [d]
+        explanation: "O gradiente aponta para a maior subida, e o sentido oposto é o da maior descida. A direção $(1, 3)$ é ortogonal ao gradiente: nela, $f$ quase não muda."
+        skill: calculo-diferencial
+      - slug: derivadas-gradiente-nulo
+        type: single
+        prompt: "O gradiente é nulo em um ponto. O que se pode concluir?"
+        options:
+          - {id: a, text: "Que o chão é plano ali, podendo ser vale, topo ou sela"}
+          - {id: b, text: "Que o ponto é o mínimo global"}
+          - {id: c, text: "Que a função é constante em todo lugar"}
+          - {id: d, text: "Que houve erro de arredondamento"}
+        answer: [a]
+        explanation: "A derivada é uma informação local de primeira ordem. Para distinguir os casos, é preciso olhar a vizinhança ou a curvatura."
+        skill: calculo-diferencial
+      - slug: derivadas-passo-minusculo
+        type: single
+        prompt: "Por que uma diferença finita com $h = 10^{-15}$ costuma dar um resultado ruim?"
+        options:
+          - {id: a, text: "Porque a definição de derivada exige $h$ grande"}
+          - {id: b, text: "Porque Python não aceita números tão pequenos"}
+          - {id: c, text: "Porque se subtraem valores quase iguais e o arredondamento domina"}
+          - {id: d, text: "Porque a curva deixa de ser suave nessa escala"}
+        answer: [c]
+        explanation: "O `float` tem cerca de 16 dígitos significativos. Quando a diferença está nos últimos deles, sobra quase só ruído, que é então dividido por um número minúsculo."
+        skill: calculo-diferencial
+  - slug: quiz-gradiente-descendente-na-pratica
+    kind: lesson
+    lesson: gradiente-descendente-na-pratica
+    title: "Verificação: descer com passos medidos"
+    pass_score: 70
+    questions:
+      - slug: descida-fator-de-contracao
+        type: numeric
+        prompt: "Com $L(x) = (x - 3)^2$ e taxa 0,25, por qual fator a distância até o mínimo é multiplicada a cada passo?"
+        answer: {value: 0.5, tolerance: 0.001}
+        explanation: "O fator é $1 - 2\\eta = 1 - 0{,}5 = 0{,}5$. A distância cai pela metade a cada passo."
+        skill: otimizacao-numerica
+      - slug: descida-um-passo
+        type: numeric
+        prompt: "Com $L(x) = x^2$, posição inicial 4 e taxa 0,1, qual é a posição depois de um passo?"
+        answer: {value: 3.2, tolerance: 0.001}
+        explanation: "A derivada em 4 é 8, e $4 - 0{,}1 \\cdot 8 = 3{,}2$."
+        skill: otimizacao-numerica
+      - slug: descida-curva-explode
+        type: single
+        prompt: "A perda foi 2, 5, 14, 40, 118. Qual é a primeira medida a tomar?"
+        options:
+          - {id: a, text: "Treinar por mais passos"}
+          - {id: b, text: "Reduzir a taxa de aprendizado"}
+          - {id: c, text: "Aumentar a taxa de aprendizado"}
+          - {id: d, text: "Coletar mais dados"}
+        answer: [b]
+        explanation: "A perda cresce por um fator quase constante, marca de divergência: cada salto passa do vale e para mais alto. Mais passos só pioram. Se reduzir a taxa não resolver, confira o sinal do gradiente."
+        skill: otimizacao-numerica
+      - slug: descida-vale-alongado
+        type: single
+        prompt: "Por que padronizar os atributos costuma acelerar o gradiente descendente?"
+        options:
+          - {id: a, text: "Porque reduz o número de parâmetros"}
+          - {id: b, text: "Porque faz a perda inicial ser zero"}
+          - {id: c, text: "Porque elimina o ruído dos dados"}
+          - {id: d, text: "Porque aproxima as curvaturas, e uma mesma taxa passa a servir para todas as direções"}
+        answer: [d]
+        explanation: "Em um vale alongado, a taxa é limitada pela direção mais curva e fica lenta na outra. Com escalas parecidas, o vale fica mais arredondado."
+        skill: otimizacao-numerica
+      - slug: descida-minilote
+        type: single
+        prompt: "O que se ganha e o que se perde ao usar minilotes?"
+        options:
+          - {id: a, text: "Ganham-se passos mais baratos e perde-se precisão em cada direção"}
+          - {id: b, text: "Ganha-se precisão e perde-se velocidade"}
+          - {id: c, text: "Ganha-se a garantia de chegar ao mínimo global"}
+          - {id: d, text: "Não há diferença, pois o gradiente é idêntico"}
+        answer: [a]
+        explanation: "O gradiente de uma amostra é uma estimativa ruidosa do gradiente completo. Como custa bem menos, cabem muito mais passos no mesmo tempo."
+        skill: otimizacao-numerica
+  - slug: quiz-probabilidade-condicional-e-bayes
+    kind: lesson
+    lesson: probabilidade-condicional-e-bayes
+    title: "Verificação: condicionar e atualizar"
+    pass_score: 70
+    questions:
+      - slug: bayes-condicional-invertida
+        type: single
+        prompt: "Um detector reconhece 99% dos textos gerados por IA. Um texto foi acusado. O que se pode afirmar?"
+        options:
+          - {id: a, text: "Há 99% de chance de ter sido gerado por IA"}
+          - {id: b, text: "Há 1% de chance de ter sido escrito por uma pessoa"}
+          - {id: c, text: "Faltam a taxa de alarmes falsos e a frequência de textos gerados por IA"}
+          - {id: d, text: "O texto foi certamente gerado por IA"}
+        answer: [c]
+        explanation: "O dado é $P(\\text{acusado} \\mid \\text{IA})$, e a pergunta é $P(\\text{IA} \\mid \\text{acusado})$. Inverter a condicional exige a taxa base e os alarmes falsos."
+        skill: probabilidade-condicional
+      - slug: bayes-contagem
+        type: numeric
+        prompt: "Em 1.000 e-mails, 200 são spam. A palavra \"grátis\" aparece em 100 dos que são spam e em 40 dos legítimos. Qual é a probabilidade de um e-mail com \"grátis\" ser spam?"
+        answer: {value: 0.714, tolerance: 0.005}
+        explanation: "O novo grupo tem 140 e-mails, e 100 deles são spam: $100/140 \\approx 0{,}714$."
+        skill: probabilidade-condicional
+      - slug: bayes-razao-verossimilhanca
+        type: numeric
+        prompt: "As chances a favor de uma hipótese são de 1 para 4. Surge uma evidência com razão de verossimilhança 8. Qual é a nova probabilidade da hipótese?"
+        answer: {value: 0.667, tolerance: 0.005}
+        explanation: "As chances passam a $\\frac{1}{4} \\times 8 = 2$, ou 2 para 1. A probabilidade é $2/3 \\approx 0{,}667$."
+        skill: probabilidade-condicional
+      - slug: bayes-taxa-base-producao
+        type: single
+        prompt: "Um classificador teve precisão de 95% em um teste com metade de casos positivos. Em produção, só 1 em cada 1.000 casos é positivo. Mantidas a sensibilidade e a taxa de alarmes falsos, o que se espera da precisão?"
+        options:
+          - {id: a, text: "Cai muito, pois os alarmes falsos vêm de um grupo enorme de negativos"}
+          - {id: b, text: "Continua em 95%, pois o modelo é o mesmo"}
+          - {id: c, text: "Sobe, pois há menos positivos a confundir"}
+          - {id: d, text: "Passa a ser igual à sensibilidade"}
+        answer: [a]
+        explanation: "A precisão é $P(\\text{positivo real} \\mid \\text{alerta})$, que depende da taxa base. Com positivos raros, mesmo uma pequena fração dos negativos produz mais alertas do que os positivos reais."
+        skill: probabilidade-condicional
+      - slug: bayes-independencia
+        type: single
+        prompt: "Repetir três vezes o mesmo teste, que erra sempre nas mesmas pessoas, e atualizar a crença três vezes é..."
+        options:
+          - {id: a, text: "Correto, pois toda repetição traz informação nova"}
+          - {id: b, text: "Errado, pois os resultados não são independentes dada a condição, e a evidência é contada mais de uma vez"}
+          - {id: c, text: "Correto, desde que a priori seja pequena"}
+          - {id: d, text: "Errado, pois Bayes só permite uma atualização"}
+        answer: [b]
+        explanation: "Se os erros se repetem sempre, o segundo resultado já era conhecido a partir do primeiro. Atualizações em sequência são válidas quando as evidências são independentes dentro de cada hipótese."
+        skill: probabilidade-condicional
+  - slug: quiz-modulo-matematica-para-ia
+    kind: module
+    title: "Quiz do módulo: Matemática para IA"
+    pass_score: 70
+    questions:
+      - slug: m2-distancia
+        type: numeric
+        prompt: "Qual é a distância entre $(1, 2)$ e $(4, 6)$?"
+        answer: {value: 5, tolerance: 0.001}
+        explanation: "A diferença é $(3, 4)$, com comprimento 5."
+        skill: algebra-vetorial
+      - slug: m2-sombra
+        type: numeric
+        prompt: "Qual é o comprimento da sombra de $(6, 8)$ sobre a direção de $(1, 0)$?"
+        answer: {value: 6, tolerance: 0.001}
+        explanation: "O vetor $(1, 0)$ é unitário, então a sombra é o próprio produto escalar, que vale 6."
+        skill: algebra-vetorial
+      - slug: m2-cosseno-ou-produto
+        type: single
+        prompt: "Dois documentos tratam do mesmo assunto, mas um é 50 vezes maior. Para que sejam considerados semelhantes, qual medida é a mais indicada sobre vetores de contagem de palavras?"
+        options:
+          - {id: a, text: "Distância euclidiana"}
+          - {id: b, text: "Produto escalar sem normalizar"}
+          - {id: c, text: "Diferença entre os comprimentos"}
+          - {id: d, text: "Similaridade de cosseno"}
+        answer: [d]
+        explanation: "As proporções de palavras são parecidas, portanto a direção é quase a mesma. As outras medidas reagem ao tamanho."
+        skill: algebra-vetorial
+      - slug: m2-montar-matriz
+        type: single
+        prompt: "Qual matriz espelha o plano em torno do eixo vertical, levando $(1, 0)$ para $(-1, 0)$ e mantendo $(0, 1)$?"
+        options:
+          - {id: a, text: "$\\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix}$"}
+          - {id: b, text: "$\\begin{bmatrix} -1 & 0 \\\\ 0 & 1 \\end{bmatrix}$"}
+          - {id: c, text: "$\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$"}
+          - {id: d, text: "$\\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$"}
+        answer: [b]
+        explanation: "As colunas são os destinos: a primeira é $(-1, 0)$ e a segunda é $(0, 1)$. O determinante é −1, porque o plano foi virado do avesso."
+        skill: transformacoes-lineares
+      - slug: m2-camadas-lineares
+        type: single
+        prompt: "Uma rede tem cinco camadas lineares seguidas, sem função de ativação. Ela é mais expressiva do que uma camada só?"
+        options:
+          - {id: a, text: "Não, pois a composição de transformações lineares é outra transformação linear"}
+          - {id: b, text: "Sim, cinco vezes mais"}
+          - {id: c, text: "Sim, desde que as matrizes sejam diferentes"}
+          - {id: d, text: "Não, a menos que os determinantes sejam positivos"}
+        answer: [a]
+        explanation: "O produto das cinco matrizes é uma única matriz com o mesmo efeito. É a não linearidade entre as camadas que amplia o que a rede representa."
+        skill: transformacoes-lineares
+      - slug: m2-parcial
+        type: numeric
+        prompt: "Para $f(x, y) = x^2 y + 5y$, quanto vale $\\frac{\\partial f}{\\partial y}$ no ponto $(3, 10)$?"
+        answer: {value: 14, tolerance: 0.001}
+        explanation: "Com $x$ parado, a derivada em $y$ é $x^2 + 5 = 14$. O valor de $y$ não interfere."
+        skill: calculo-diferencial
+      - slug: m2-verificacao-gradiente
+        type: single
+        prompt: "O gradiente calculado pela fórmula dá 12, e a diferença central dá 6,00001. O que fazer?"
+        options:
+          - {id: a, text: "Usar a média dos dois"}
+          - {id: b, text: "Ignorar, pois diferenças finitas sempre erram por um fator 2"}
+          - {id: c, text: "Procurar um erro na derivação ou no código, como um fator 2 a mais"}
+          - {id: d, text: "Reduzir $h$ até os dois concordarem"}
+        answer: [c]
+        explanation: "A diferença central erra pouco quando $h$ é razoável. Uma discordância por fator exato aponta para um erro na conta, como uma constante duplicada."
+        skill: calculo-diferencial
+      - slug: m2-taxa-limite
+        type: numeric
+        prompt: "Com $L(x) = 5x^2$, a partir de que taxa de aprendizado o gradiente descendente deixa de se aproximar do mínimo?"
+        answer: {value: 0.2, tolerance: 0.001}
+        explanation: "O fator é $1 - 10\\eta$. Ele chega a −1 quando $\\eta = 0{,}2$: nesse valor o caminho oscila, e acima dele diverge."
+        skill: otimizacao-numerica
+      - slug: m2-perda-lenta
+        type: single
+        prompt: "A perda diminui em todos os passos, mas em 0,01% por passo, e está longe do valor esperado. Qual é o melhor primeiro teste?"
+        options:
+          - {id: a, text: "Inverter o sinal do gradiente"}
+          - {id: b, text: "Aumentar a taxa por alguns passos e observar a curva"}
+          - {id: c, text: "Encerrar, pois o treino convergiu"}
+          - {id: d, text: "Reduzir a taxa pela metade"}
+        answer: [b]
+        explanation: "Queda constante e minúscula sugere passos curtos demais ou vale alongado. Um teste curto com taxa maior é barato e separa as hipóteses. O sinal está certo, pois a perda cai."
+        skill: otimizacao-numerica
+      - slug: m2-bayes-triagem
+        type: numeric
+        prompt: "Uma condição afeta 2% das pessoas. O teste detecta 100% dos casos e tem 8% de alarmes falsos. Qual é a probabilidade de uma pessoa com resultado positivo ter a condição?"
+        answer: {value: 0.203, tolerance: 0.003}
+        explanation: "Em 10.000 pessoas, são 200 positivos verdadeiros e $9.800 \\times 0{,}08 = 784$ falsos. $200/984 \\approx 0{,}203$."
+        skill: probabilidade-condicional
+  - slug: dominio-matematica-para-ia
+    kind: mastery
+    title: "Avaliação de domínio: Matemática para IA"
+    pass_score: 85
+    questions:
+      - slug: d2-norma-da-soma
+        type: numeric
+        prompt: "$\\mathbf{u}$ e $\\mathbf{v}$ são ortogonais, com comprimentos 5 e 12. Qual é o comprimento de $\\mathbf{u} - \\mathbf{v}$?"
+        answer: {value: 13, tolerance: 0.001}
+        explanation: "$\\lVert \\mathbf{u} - \\mathbf{v} \\rVert^2 = 25 + 144 - 2\\,\\mathbf{u} \\cdot \\mathbf{v} = 169$, pois o produto escalar é zero. O comprimento é 13."
+        skill: algebra-vetorial
+      - slug: d2-unitarios-distancia
+        type: single
+        prompt: "Para vetores unitários, ordenar por menor distância euclidiana e ordenar por maior cosseno..."
+        options:
+          - {id: a, text: "dá sempre ordens inversas"}
+          - {id: b, text: "dá ordens sem relação entre si"}
+          - {id: c, text: "dá a mesma ordem"}
+          - {id: d, text: "só dá a mesma ordem em duas dimensões"}
+        answer: [c]
+        explanation: "$\\lVert \\mathbf{u} - \\mathbf{v} \\rVert^2 = 2 - 2\\cos\\theta$. Quanto maior o cosseno, menor a distância, em qualquer dimensão."
+        skill: algebra-vetorial
+      - slug: d2-composicao-det
+        type: numeric
+        prompt: "Uma transformação com determinante 3 é seguida por outra com determinante −0,5. Por qual número a área é multiplicada, com sinal?"
+        answer: {value: -1.5, tolerance: 0.001}
+        explanation: "Os fatores de área se multiplicam: $3 \\times (-0{,}5) = -1{,}5$. A área aumenta 50%, e o plano fica virado do avesso."
+        skill: transformacoes-lineares
+      - slug: d2-atributo-redundante
+        type: single
+        prompt: "Uma tabela tem a temperatura em Celsius já centrada na média e, em outra coluna, a mesma medida em Fahrenheit, também centrada. Olhando os dados como pontos no plano, o que se observa?"
+        options:
+          - {id: a, text: "Uma nuvem circular"}
+          - {id: b, text: "Pontos sobre duas retas paralelas"}
+          - {id: c, text: "Um único ponto repetido"}
+          - {id: d, text: "Todos os pontos sobre uma reta que passa pela origem: há duas colunas e uma só dimensão de informação"}
+        answer: [d]
+        explanation: "Depois de centrar, Fahrenheit é 1,8 vez Celsius. As colunas são proporcionais, como na matriz que achata o plano. Em regressão, isso impede separar o efeito de cada uma."
+        skill: transformacoes-lineares
+      - slug: d2-cadeia
+        type: numeric
+        prompt: "Para um exemplo com $x = 2$ e $y = 1$, a perda é $L = (wx - y)^2$. Quanto vale $\\frac{dL}{dw}$ em $w = 3$?"
+        answer: {value: 20, tolerance: 0.001}
+        explanation: "O erro é $6 - 1 = 5$. Pela regra da cadeia, $2 \\cdot 5 \\cdot x = 2 \\cdot 5 \\cdot 2 = 20$."
+        skill: calculo-diferencial
+      - slug: d2-direcao-neutra
+        type: single
+        prompt: "Com $\\nabla f = (2, 4)$, em que direção um passo pequeno quase não altera $f$?"
+        options:
+          - {id: a, text: "$(2, -1)$"}
+          - {id: b, text: "$(-2, -4)$"}
+          - {id: c, text: "$(1, 2)$"}
+          - {id: d, text: "$(0, 0)$ é a única"}
+        answer: [a]
+        explanation: "A mudança é aproximadamente $\\nabla f \\cdot \\mathbf{d}$, que vale $4 - 4 = 0$ em $(2, -1)$. Essa direção acompanha a curva de nível."
+        skill: calculo-diferencial
+      - slug: d2-duas-curvaturas
+        type: single
+        prompt: "Com $L = x^2 + 100y^2$ e taxa 0,02, o que acontece ao longo dos passos?"
+        options:
+          - {id: a, text: "As duas coordenadas convergem rapidamente"}
+          - {id: b, text: "$x$ converge devagar e $y$ diverge"}
+          - {id: c, text: "$x$ diverge e $y$ converge"}
+          - {id: d, text: "As duas oscilam sem sair do lugar"}
+        answer: [b]
+        explanation: "O fator em $x$ é $1 - 0{,}04 = 0{,}96$, convergência lenta. Em $y$ é $1 - 4 = -3$, divergência. A direção mais curva limita a taxa de todas."
+        skill: otimizacao-numerica
+      - slug: d2-passos-necessarios
+        type: numeric
+        prompt: "Com fator 0,5 por passo, quantos passos são necessários para a distância até o mínimo cair de 8 para 0,25?"
+        answer: {value: 5, tolerance: 0}
+        explanation: "$8 \\to 4 \\to 2 \\to 1 \\to 0{,}5 \\to 0{,}25$. São cinco divisões por dois."
+        skill: otimizacao-numerica
+      - slug: d2-duas-evidencias
+        type: numeric
+        prompt: "As chances iniciais são de 1 para 9. Chegam duas evidências independentes dentro de cada hipótese, com razões de verossimilhança 6 e 3. Qual é a probabilidade final?"
+        answer: {value: 0.667, tolerance: 0.005}
+        explanation: "$\\frac{1}{9} \\times 6 \\times 3 = 2$. Chances de 2 para 1 equivalem a $2/3 \\approx 0{,}667$."
+        skill: probabilidade-condicional
+      - slug: d2-melhorar-precisao
+        type: multiple
+        prompt: "Em um detector de um evento muito raro, quais mudanças aumentam a probabilidade de um alerta ser verdadeiro?"
+        options:
+          - {id: a, text: "Reduzir a taxa de alarmes falsos, mantendo a sensibilidade"}
+          - {id: b, text: "Aplicar o detector a um grupo em que o evento é mais comum"}
+          - {id: c, text: "Alertar em todos os casos"}
+          - {id: d, text: "Medir o modelo em um teste balanceado, sem mudar o uso"}
+        answer: [a, b]
+        explanation: "A posteriori cresce com a priori e com a razão de verossimilhança. Alertar sempre devolve a própria taxa base. Mudar só o conjunto de teste muda o número medido, e não o comportamento em produção."
+        skill: probabilidade-condicional

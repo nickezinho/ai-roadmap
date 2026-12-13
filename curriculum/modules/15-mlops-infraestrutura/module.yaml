@@ -1,0 +1,25 @@
+slug: mlops-infraestrutura
+number: 15
+title: MLOps e Infraestrutura
+category: production
+content_status: outline
+summary: Levar modelos e aplicações de IA à produção, com entregas reproduzíveis, observabilidade e custo sob controle.
+objectives:
+  - Empacotar e servir um modelo com entrega automatizada e reversível
+  - Monitorar qualidade, deriva, latência e custo
+  - Dimensionar inferência com lotes, cache e quantização
+estimated_hours: 45
+prerequisites: [engenharia-llm]
+skills:
+  - {slug: entrega-de-modelos, title: Entrega de modelos}
+  - {slug: observabilidade-de-ia, title: Observabilidade}
+  - {slug: infraestrutura-de-inferencia, title: Infraestrutura de inferência}
+labs: [latencia-inferencia]
+outline:
+  - {topic: "Rastreamento de experimentos e registro de modelos", planned_lesson_slug: experimentos-e-registro}
+  - {topic: "Contêineres e ambientes reproduzíveis", planned_lesson_slug: conteineres-para-ia}
+  - {topic: "Servindo modelos por API", planned_lesson_slug: servindo-modelos}
+  - {topic: "Integração e entrega contínuas para modelos", planned_lesson_slug: entrega-continua-de-modelos}
+  - {topic: "Monitoramento, deriva e alertas", planned_lesson_slug: monitoramento-e-deriva}
+  - {topic: "Inferência de LLMs: lotes, cache e memória", planned_lesson_slug: inferencia-de-llms}
+  - {topic: "GPUs, quantização e custo por requisição", planned_lesson_slug: gpus-e-custo}

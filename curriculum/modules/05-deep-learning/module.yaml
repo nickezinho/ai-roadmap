@@ -1,0 +1,26 @@
+slug: deep-learning
+number: 5
+title: Deep Learning
+category: deep-learning
+content_status: outline
+summary: Redes neurais do neurônio ao laço de treino completo, primeiro à mão em NumPy e depois em PyTorch.
+objectives:
+  - Implementar a propagação e a retropropagação de uma rede pequena sem framework
+  - Treinar redes em PyTorch com laço de treino reproduzível
+  - Diagnosticar treino instável pelas curvas de perda e pelos gradientes
+estimated_hours: 55
+prerequisites: [machine-learning]
+skills:
+  - {slug: redes-neurais, title: Redes neurais}
+  - {slug: treinamento-de-redes, title: Treinamento de redes}
+  - {slug: pytorch-essencial, title: PyTorch essencial}
+labs: [rede-neural, funcoes-ativacao, retropropagacao]
+outline:
+  - {topic: "Do neurônio à rede de múltiplas camadas", planned_lesson_slug: do-neuronio-a-rede}
+  - {topic: "Funções de ativação", planned_lesson_slug: funcoes-de-ativacao}
+  - {topic: "Retropropagação do zero", planned_lesson_slug: retropropagacao-do-zero}
+  - {topic: "Tensores e diferenciação automática em PyTorch", planned_lesson_slug: tensores-e-autograd}
+  - {topic: "Laço de treino, lotes e reprodutibilidade", planned_lesson_slug: laco-de-treino}
+  - {topic: "Otimizadores e agendamento da taxa de aprendizado", planned_lesson_slug: otimizadores-modernos}
+  - {topic: "Inicialização, normalização e conexões residuais", planned_lesson_slug: inicializacao-e-normalizacao}
+  - {topic: "Regularização: dropout, decaimento de pesos e parada antecipada", planned_lesson_slug: regularizacao-em-redes}

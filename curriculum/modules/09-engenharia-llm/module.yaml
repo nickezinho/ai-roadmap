@@ -1,0 +1,25 @@
+slug: engenharia-llm
+number: 9
+title: Engenharia de LLMs
+category: language
+content_status: outline
+summary: Usar modelos de linguagem como componentes de software, com saída controlada, custo conhecido e testes.
+objectives:
+  - Projetar instruções versionadas e testadas para tarefas definidas
+  - Obter saída estruturada e tratar falhas de forma previsível
+  - Estimar e reduzir custo e latência de uma aplicação
+estimated_hours: 40
+prerequisites: [transformers-modelos-linguagem]
+skills:
+  - {slug: projeto-de-prompts, title: Projeto de prompts}
+  - {slug: integracao-de-llms, title: Integração de LLMs em software}
+  - {slug: custo-e-latencia-de-llms, title: Custo e latência}
+labs: [estrategias-amostragem]
+outline:
+  - {topic: "Amostragem: temperatura, top-k e top-p", planned_lesson_slug: amostragem-de-texto}
+  - {topic: "Modelos locais e modelos por API", planned_lesson_slug: modelos-locais-e-apis}
+  - {topic: "Instruções, exemplos e versionamento de prompts", planned_lesson_slug: prompts-versionados}
+  - {topic: "Saída estruturada e validação", planned_lesson_slug: saida-estruturada}
+  - {topic: "Uso de ferramentas pelo modelo", planned_lesson_slug: uso-de-ferramentas}
+  - {topic: "Janela de contexto, cache e custo", planned_lesson_slug: contexto-cache-e-custo}
+  - {topic: "Respostas em fluxo, repetição e tratamento de falhas", planned_lesson_slug: fluxo-e-falhas-em-llms}

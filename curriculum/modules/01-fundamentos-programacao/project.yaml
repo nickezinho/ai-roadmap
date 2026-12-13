@@ -1,0 +1,100 @@
+slug: biblioteca-processamento-dados
+title: Biblioteca de processamento de dados com CLI
+description: >-
+  Uma biblioteca Python reutilizável que lê um CSV, aplica um pipeline de limpeza e transformação
+  descrito em configuração e gera um arquivo limpo e um relatório, pela linha de comando e com testes.
+motivation: >-
+  Antes de qualquer modelo existe um conjunto de dados que alguém precisou limpar. Feito em um
+  rascunho, esse trabalho não pode ser repetido nem conferido. Feito como biblioteca, ele vira uma
+  ferramenta que você reutilizará nos módulos de dados e de aprendizado de máquina.
+requirements:
+  - Ler e escrever CSV com cabeçalho usando o módulo `csv` da biblioteca padrão
+  - Oferecer ao menos cinco etapas, entre elas remover linhas duplicadas, tratar valores ausentes, converter tipos, filtrar por condição e normalizar colunas numéricas
+  - Descrever o pipeline em um arquivo JSON, sem alterar código para mudar a ordem ou os parâmetros das etapas
+  - Recusar configuração inválida com uma mensagem que diga qual etapa e qual campo estão errados
+  - Gerar um relatório com linhas lidas, linhas descartadas por motivo e estatísticas das colunas numéricas
+  - "Oferecer uma linha de comando com os subcomandos `processar` e `inspecionar`, ajuda e código de saída diferente de zero em caso de erro"
+architecture: |
+  Separe o cálculo da entrada e saída:
+
+  - `leitura.py`: transforma arquivos em registros e registros em arquivos;
+  - `etapas.py`: uma função por etapa, sem efeitos colaterais, que recebe e devolve registros;
+  - `pipeline.py`: valida a configuração e aplica as etapas em ordem, por uma tabela de nome para função;
+  - `relatorio.py`: calcula as estatísticas;
+  - `cli.py`: interpreta argumentos, chama os demais e trata erros;
+  - `tests/`: um arquivo de testes para cada módulo.
+
+  Só `leitura.py` e `cli.py` tocam em arquivos. Os outros são testáveis com dados em memória.
+milestones:
+  - slug: contrato-e-dados
+    title: Contrato e dados de exemplo
+    description: Defina o formato dos registros e da configuração. Crie um CSV pequeno com duplicatas, ausências e tipos errados, e escreva à mão o resultado esperado.
+  - slug: etapas-testadas
+    title: Etapas com testes
+    description: Implemente as cinco etapas como funções independentes, cada uma com casos típicos, de borda e de recusa.
+  - slug: pipeline-configuravel
+    title: Pipeline configurável
+    description: Leia e valide o JSON, aplique as etapas em ordem e registre quantas linhas cada uma descartou.
+  - slug: linha-de-comando
+    title: Linha de comando
+    description: Construa os subcomandos com argparse e teste a execução de ponta a ponta em uma pasta temporária.
+  - slug: empacotar-e-documentar
+    title: Empacotar e documentar
+    description: Escreva o `pyproject.toml`, recrie o projeto em um ambiente virtual novo seguindo só o README, e inclua um exemplo reproduzível e a medição de desempenho.
+constraints:
+  - O núcleo usa a biblioteca padrão e, se desejar, NumPy; pandas não é permitido no núcleo, porque aqui você constrói as etapas, mas pode servir para conferir resultados
+  - Nenhuma etapa altera os registros recebidos
+  - O arquivo de entrada nunca é sobrescrito
+  - As funções públicas têm anotações de tipo
+  - O histórico do Git tem commits pequenos, com mensagens que explicam o motivo
+  - Os dados de exemplo são fictícios ou públicos, sem informação pessoal
+deliverables:
+  - Repositório com código, testes e `pyproject.toml`
+  - README com instalação, uso e um exemplo completo de entrada, configuração e saída
+  - Relatório gerado pela ferramenta sobre os dados de exemplo
+  - Reflexão curta sobre duas decisões de projeto e uma limitação conhecida
+testing:
+  - Testes unitários de cada etapa, com lista vazia, um único registro e todos os valores ausentes
+  - Teste de que a entrada de cada etapa permanece intacta
+  - Teste de propriedade, como aplicar duas vezes a remoção de duplicatas e obter o mesmo resultado
+  - Teste de ponta a ponta da linha de comando, verificando arquivo de saída e código de saída
+  - Verificação manual de que ao menos três defeitos introduzidos de propósito fazem algum teste falhar
+metrics:
+  - Todos os testes passam com um único comando, documentado no README
+  - Tempo de processamento medido na sua máquina para arquivos de mil e de cem mil linhas, com a descrição do equipamento
+  - Número de defeitos introduzidos de propósito e quantos foram detectados
+rubric:
+  - criterion: Correção e contratos
+    weight: 30
+    levels:
+      - {score: 0, description: "Não processa o exemplo ou produz resultado errado"}
+      - {score: 1, description: "Processa o caso típico, mas falha em bordas ou aceita configuração inválida"}
+      - {score: 2, description: "Atende a todos os requisitos nos dados de exemplo"}
+      - {score: 3, description: "Atende aos requisitos, recusa entradas inválidas com mensagens claras e documenta cada contrato"}
+  - criterion: Testes
+    weight: 30
+    levels:
+      - {score: 0, description: "Sem testes automatizados"}
+      - {score: 1, description: "Testes só do caso típico"}
+      - {score: 2, description: "Bordas, recusas e linha de comando cobertas"}
+      - {score: 3, description: "Inclui propriedades e evidência de que defeitos introduzidos são detectados"}
+  - criterion: Organização do código
+    weight: 20
+    levels:
+      - {score: 0, description: "Um único bloco com cálculo e arquivos misturados"}
+      - {score: 1, description: "Há funções, mas com efeitos colaterais ocultos"}
+      - {score: 2, description: "Módulos separados e etapas sem efeitos colaterais"}
+      - {score: 3, description: "Acrescentar uma etapa exige apenas escrever a função, registrá-la e testá-la"}
+  - criterion: Documentação e reprodutibilidade
+    weight: 20
+    levels:
+      - {score: 0, description: "Sem instruções de uso"}
+      - {score: 1, description: "Instruções incompletas"}
+      - {score: 2, description: "Outra pessoa reproduz o exemplo seguindo o README"}
+      - {score: 3, description: "Inclui medições, decisões justificadas e limitações conhecidas"}
+extensions:
+  - Oferecer uma etapa que consulte uma API HTTP local, com tempo limite e repetição segura
+  - Processar arquivos maiores que a memória, linha a linha, com geradores
+  - Ler e escrever JSON Lines além de CSV
+  - Permitir que o usuário registre etapas próprias sem alterar a biblioteca
+estimated_hours: 14

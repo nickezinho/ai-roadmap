@@ -1,0 +1,2040 @@
+challenges:
+  - slug: contar-tokens-caros
+    title: Mensagens acima do limite
+    difficulty: easy
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Um serviço cobra mais caro por mensagens longas. Escreva `contar_longas(tokens, limite)`,
+      que recebe uma lista de inteiros e devolve quantos são **estritamente maiores** que
+      `limite`.
+    constraints:
+      - A lista pode estar vazia
+      - Um valor igual ao limite não conta
+    examples:
+      - input: "contar_longas([120, 80, 310], 100)"
+        output: "2"
+        explanation: "120 e 310 passam de 100; 80 não passa."
+    starter_code: |
+      def contar_longas(tokens, limite):
+          total = 0
+          # percorra a lista e atualize o acumulador
+          return total
+    entrypoint: contar_longas
+    tests:
+      - {name: caso do enunciado, args: [[120, 80, 310], 100], expected: 2, tolerance: null, hidden: false}
+      - {name: lista vazia, args: [[], 10], expected: 0, tolerance: null, hidden: false}
+      - {name: igual ao limite não conta, args: [[200, 201, 200], 200], expected: 1, tolerance: null, hidden: true}
+      - {name: todos passam, args: [[5, 6, 7], 0], expected: 3, tolerance: null, hidden: true}
+    hints:
+      - "Qual pergunta você faz para cada item? Ela é a condição do `if`."
+      - "O acumulador começa em zero antes do laço e só aumenta quando a condição é verdadeira."
+      - "O enunciado diz estritamente maior: use `>`, não `>=`."
+    reference_solution: |
+      def contar_longas(tokens, limite):
+          total = 0
+          for t in tokens:
+              if t > limite:
+                  total += 1
+          return total
+    solution_explanation: |
+      É o padrão acumulador: `total` nasce antes do laço, cresce quando a condição vale e é
+      devolvido no fim. A lista vazia não precisa de tratamento especial, porque o laço dá zero
+      voltas e o resultado já é `0`.
+  - slug: limpar-leituras
+    title: Limpar leituras de um sensor
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Um sensor grava leituras como texto, e algumas vêm defeituosas. Escreva
+      `media_valida(leituras, minimo, maximo)`, que recebe uma lista em que cada item é um texto
+      ou `None` e devolve a média das leituras válidas.
+
+      Uma leitura é válida se não é `None`, se não é vazia depois de remover espaços e se o número
+      está entre `minimo` e `maximo`, incluindo os extremos. Se nenhuma for válida, devolva `None`.
+    constraints:
+      - Todo texto não vazio representa um número
+      - Não altere a lista recebida
+    examples:
+      - input: "media_valida(['10', ' 20 ', None, '999'], 0, 100)"
+        output: "15.0"
+        explanation: "None é ausente e 999 está fora da faixa; a média de 10 e 20 é 15."
+    starter_code: |
+      def media_valida(leituras, minimo, maximo):
+          soma = 0.0
+          quantidade = 0
+          # descarte o que não serve antes de converter para número
+          return None
+    entrypoint: media_valida
+    tests:
+      - {name: caso do enunciado, args: [["10", " 20 ", null, "999"], 0, 100], expected: 15.0, tolerance: 1.0e-9, hidden: false}
+      - {name: nenhuma leitura válida, args: [[null, "", "   "], 0, 10], expected: null, tolerance: null, hidden: false}
+      - {name: zero é uma leitura válida, args: [["0", "0", "3"], 0, 10], expected: 1.0, tolerance: 1.0e-9, hidden: true}
+      - {name: extremos entram, args: [["-5", "5"], -5, 5], expected: 0.0, tolerance: 1.0e-9, hidden: true}
+      - {name: decimais e negativos, args: [["1.5", "-0.5", "50"], -1, 2], expected: 0.5, tolerance: 1.0e-9, hidden: true}
+    hints:
+      - "São dois acumuladores: a soma e a quantidade."
+      - "O método `.strip()` remove espaços das pontas, mas `None` não tem esse método. Qual pergunta vem primeiro?"
+      - "Decida pelo valor de `quantidade`, e não pelo da soma, se existe média a devolver."
+    reference_solution: |
+      def media_valida(leituras, minimo, maximo):
+          soma = 0.0
+          quantidade = 0
+          for texto in leituras:
+              if texto is None or texto.strip() == "":
+                  continue
+              valor = float(texto)
+              if minimo <= valor <= maximo:
+                  soma += valor
+                  quantidade += 1
+          if quantidade == 0:
+              return None
+          return soma / quantidade
+    solution_explanation: |
+      O curto-circuito do `or` protege o `.strip()`: se o item é `None`, a segunda pergunta nem é
+      feita. Testar `quantidade == 0` evita a divisão por zero e não confunde "soma zero" com
+      "nenhuma leitura", um engano que o teste com zeros e o teste dos extremos revelam.
+  - slug: contar-frequencias
+    title: Termos mais frequentes
+    difficulty: easy
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Escreva `termos_frequentes(textos, n)`, que recebe uma lista de textos e devolve os `n` termos
+      mais frequentes no conjunto todo, como uma lista de pares `[termo, contagem]`.
+
+      Separe as palavras por espaços e ignore a diferença entre maiúsculas e minúsculas. Ordene da
+      maior contagem para a menor; nos empates, use a ordem alfabética.
+    constraints:
+      - Cada par é uma lista de dois itens, não uma tupla
+      - Se houver menos de `n` termos, devolva todos
+    examples:
+      - input: "termos_frequentes(['a b a', 'B c'], 2)"
+        output: "[['a', 2], ['b', 2]]"
+        explanation: "a e b aparecem duas vezes; o empate é resolvido pela ordem alfabética."
+    starter_code: |
+      def termos_frequentes(textos, n):
+          contagem = {}
+          # 1. conte os termos de todos os textos
+          # 2. ordene os pares pelo critério do enunciado
+          return []
+    entrypoint: termos_frequentes
+    tests:
+      - {name: caso do enunciado, args: [["a b a", "B c"], 2], expected: [[a, 2], [b, 2]], tolerance: null, hidden: false}
+      - {name: sem textos, args: [[], 3], expected: [], tolerance: null, hidden: false}
+      - {name: n maior que o vocabulário, args: [["rede neural"], 5], expected: [[neural, 1], [rede, 1]], tolerance: null, hidden: true}
+      - {name: espaços extras e maiúsculas, args: [["  Token   token ", "TOKEN custo"], 1], expected: [[token, 3]], tolerance: null, hidden: true}
+    hints:
+      - "Para cada palavra, some 1 ao que já havia: `contagem.get(palavra, 0) + 1`."
+      - "`split()` sem argumento ignora espaços repetidos."
+      - "Uma tupla como chave de ordenação resolve o desempate. Negar a contagem inverte só aquele critério."
+    reference_solution: |
+      def termos_frequentes(textos, n):
+          contagem = {}
+          for texto in textos:
+              for palavra in texto.lower().split():
+                  contagem[palavra] = contagem.get(palavra, 0) + 1
+          pares = sorted(contagem.items(), key=lambda par: (-par[1], par[0]))
+          return [[palavra, total] for palavra, total in pares[:n]]
+    solution_explanation: |
+      O dicionário acumula a contagem em uma passagem. A chave `(-contagem, palavra)` ordena pela
+      contagem decrescente e, nos empates, pela palavra crescente. A fatia `[:n]` já funciona quando
+      há menos de `n` termos.
+  - slug: indice-invertido
+    title: Um índice de busca
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Buscadores não leem todos os documentos a cada consulta. Eles mantêm um **índice invertido**,
+      que leva cada palavra aos documentos em que ela aparece.
+
+      Escreva `buscar(documentos, consulta)`. `documentos` é um dicionário de identificador para
+      texto. Construa o índice e devolva a lista ordenada dos identificadores que contêm **todas** as
+      palavras da consulta, sem diferenciar maiúsculas.
+    constraints:
+      - Separe palavras por espaços
+      - Consulta vazia devolve lista vazia
+    examples:
+      - input: "buscar({'d1': 'rede neural', 'd2': 'rede social'}, 'rede neural')"
+        output: "['d1']"
+        explanation: "Só d1 contém as duas palavras."
+    starter_code: |
+      def buscar(documentos, consulta):
+          indice = {}
+          # 1. para cada documento, registre o identificador em cada palavra
+          # 2. combine os conjuntos das palavras da consulta
+          return []
+    entrypoint: buscar
+    tests:
+      - {name: caso do enunciado, args: [{d1: rede neural, d2: rede social}, rede neural], expected: [d1], tolerance: null, hidden: false}
+      - {name: palavra em vários documentos, args: [{d2: Rede social, d1: rede neural, d3: grafo}, REDE], expected: [d1, d2], tolerance: null, hidden: false}
+      - {name: consulta vazia, args: [{d1: rede}, "  "], expected: [], tolerance: null, hidden: true}
+      - {name: uma palavra ausente elimina tudo, args: [{d1: rede neural, d2: rede social}, rede atômica], expected: [], tolerance: null, hidden: true}
+      - {name: palavra repetida no documento, args: [{d1: erro erro erro}, erro], expected: [d1], tolerance: null, hidden: true}
+    hints:
+      - "O valor de cada palavra no índice deve ser um conjunto: ele elimina repetições e tem interseção pronta."
+      - "`indice.get(palavra, set())` evita o erro para uma palavra que não existe."
+      - "Comece com o conjunto da primeira palavra e vá intersectando com os demais."
+    reference_solution: |
+      def buscar(documentos, consulta):
+          indice = {}
+          for identificador, texto in documentos.items():
+              for palavra in texto.lower().split():
+                  indice.setdefault(palavra, set()).add(identificador)
+          palavras = consulta.lower().split()
+          if not palavras:
+              return []
+          resultado = indice.get(palavras[0], set())
+          for palavra in palavras[1:]:
+              resultado = resultado & indice.get(palavra, set())
+          return sorted(resultado)
+    solution_explanation: |
+      `setdefault` cria o conjunto na primeira ocorrência da palavra. "Contém todas" se traduz em
+      interseção de conjuntos. Escrever `resultado & outro` cria um conjunto novo, em vez de alterar
+      o que está guardado no índice.
+  - slug: normalizar-minmax
+    title: Normalização com contrato
+    difficulty: easy
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Escreva `normalizar(valores, novo_min=0.0, novo_max=1.0)`, que leva os valores
+      proporcionalmente para o intervalo de `novo_min` a `novo_max` e devolve uma lista nova.
+
+      O contrato cobre os casos especiais: lista vazia devolve lista vazia, e, se todos os valores
+      forem iguais, todos viram `novo_min`.
+    constraints:
+      - Não altere a lista recebida
+      - Não divida por zero
+    examples:
+      - input: "normalizar([10, 20, 30])"
+        output: "[0.0, 0.5, 1.0]"
+        explanation: "O menor vira 0, o maior vira 1 e 20 está no meio do caminho."
+    starter_code: |
+      def normalizar(valores, novo_min=0.0, novo_max=1.0):
+          # trate primeiro os casos especiais do contrato
+          return valores
+    entrypoint: normalizar
+    tests:
+      - {name: intervalo padrão, args: [[10, 20, 30]], expected: [0.0, 0.5, 1.0], tolerance: 1.0e-9, hidden: false}
+      - {name: lista vazia, args: [[]], expected: [], tolerance: null, hidden: false}
+      - {name: valores iguais, args: [[4, 4], -1, 1], expected: [-1, -1], tolerance: 1.0e-9, hidden: false}
+      - {name: intervalo de -1 a 1, args: [[0, 5, 20], -1, 1], expected: [-1.0, -0.5, 1.0], tolerance: 1.0e-9, hidden: true}
+      - {name: fora de ordem e negativos, args: [[3, -1, 1]], expected: [1.0, 0.0, 0.5], tolerance: 1.0e-9, hidden: true}
+    hints:
+      - "Primeiro leve para o intervalo de 0 a 1: quanto o valor andou desde o mínimo, dividido pela amplitude?"
+      - "De 0 a 1 para o intervalo desejado: multiplique pela nova amplitude e some o novo mínimo."
+    reference_solution: |
+      def normalizar(valores, novo_min=0.0, novo_max=1.0):
+          if not valores:
+              return []
+          menor, maior = min(valores), max(valores)
+          if menor == maior:
+              return [novo_min for _ in valores]
+          escala = (novo_max - novo_min) / (maior - menor)
+          return [novo_min + (v - menor) * escala for v in valores]
+    solution_explanation: |
+      Os casos especiais saem primeiro, e o restante da função pode supor amplitude positiva. A
+      escala é calculada uma vez só. A compreensão cria uma lista nova, então quem chamou mantém os
+      dados originais.
+  - slug: compor-pipeline
+    title: Pipeline dirigido por configuração
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Pipelines reais costumam ser descritos em arquivos de configuração. Escreva
+      `executar(valores, etapas)`, em que `etapas` é uma lista de pares `[nome, parametro]`, aplicados
+      em ordem sobre a lista de números:
+
+      - `"escalar"`: multiplica cada valor pelo parâmetro;
+      - `"deslocar"`: soma o parâmetro a cada valor;
+      - `"filtrar_min"`: mantém só os valores maiores ou iguais ao parâmetro.
+
+      Devolva `{"valores": [...], "desconhecidas": [...]}`. Uma etapa de nome desconhecido é pulada, e
+      o nome dela entra em `desconhecidas`, na ordem em que aparece.
+    constraints:
+      - Escreva uma função para cada etapa
+      - Escolha a função por um dicionário, sem cadeia de `if`
+    examples:
+      - input: "executar([1, 2, 3], [['escalar', 10], ['filtrar_min', 15]])"
+        output: "{'valores': [20, 30], 'desconhecidas': []}"
+        explanation: "Depois da escala os valores são 10, 20 e 30, e 10 não passa no filtro."
+    starter_code: |
+      def escalar(valores, fator):
+          return [v * fator for v in valores]
+
+      # escreva as outras etapas
+
+      ETAPAS = {"escalar": escalar}
+
+      def executar(valores, etapas):
+          desconhecidas = []
+          return {"valores": valores, "desconhecidas": desconhecidas}
+    entrypoint: executar
+    tests:
+      - {name: caso do enunciado, args: [[1, 2, 3], [[escalar, 10], [filtrar_min, 15]]], expected: {valores: [20, 30], desconhecidas: []}, tolerance: null, hidden: false}
+      - {name: sem etapas, args: [[1, 2], []], expected: {valores: [1, 2], desconhecidas: []}, tolerance: null, hidden: false}
+      - {name: a ordem importa, args: [[1, 2], [[deslocar, 1], [escalar, 2]]], expected: {valores: [4, 6], desconhecidas: []}, tolerance: null, hidden: true}
+      - {name: etapa desconhecida, args: [[5], [[sortear, 0], [deslocar, -5], [embaralhar, 1]]], expected: {valores: [0], desconhecidas: [sortear, embaralhar]}, tolerance: null, hidden: true}
+    hints:
+      - "Funções são valores: um dicionário pode levar do nome da etapa à função."
+      - "A saída de uma etapa é a entrada da próxima. Guarde-a na mesma variável."
+      - "Verifique `nome in ETAPAS` antes de chamar."
+    reference_solution: |
+      def escalar(valores, fator):
+          return [v * fator for v in valores]
+
+      def deslocar(valores, quantia):
+          return [v + quantia for v in valores]
+
+      def filtrar_min(valores, minimo):
+          return [v for v in valores if v >= minimo]
+
+      ETAPAS = {"escalar": escalar, "deslocar": deslocar, "filtrar_min": filtrar_min}
+
+      def executar(valores, etapas):
+          desconhecidas = []
+          for nome, parametro in etapas:
+              if nome in ETAPAS:
+                  valores = ETAPAS[nome](valores, parametro)
+              else:
+                  desconhecidas.append(nome)
+          return {"valores": valores, "desconhecidas": desconhecidas}
+    solution_explanation: |
+      O dicionário `ETAPAS` é uma tabela de despacho: acrescentar uma etapa nova não exige mexer em
+      `executar`. Cada etapa devolve uma lista nova, então reatribuir `valores` não altera a lista de
+      quem chamou. No projeto do módulo, pense se pular uma etapa desconhecida é mesmo o melhor
+      contrato ou se seria preferível recusar a configuração.
+  - slug: casos-que-detectam-defeitos
+    title: Casos que detectam defeitos
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Aqui o seu código são os **casos de teste**. O contrato é `mediana(valores)`: o valor central
+      depois de ordenar; com quantidade par, a média dos dois centrais; com lista vazia, `None`.
+
+      O código inicial traz uma implementação correta e quatro com defeito. Preencha `CASOS` com pares
+      `(entrada, saída esperada)` de modo que a correta passe em todos e **cada** defeituosa falhe em
+      pelo menos um. A função `avaliar(nome)` diz se uma implementação passou nos seus casos.
+    constraints:
+      - Edite somente a lista `CASOS`
+      - Calcule as saídas esperadas à mão, a partir do contrato
+    examples:
+      - input: "avaliar('sem_ordenar'), com CASOS = [([1, 2, 3], 2)]"
+        output: "True"
+        explanation: "A lista já estava em ordem, então o defeito passou despercebido. Falta um caso."
+    starter_code: |
+      CASOS = [
+          ([1, 2, 3], 2),
+          # acrescente casos que revelem cada defeito
+      ]
+
+      def correta(v):
+          if not v:
+              return None
+          o, m = sorted(v), len(v) // 2
+          return o[m] if len(o) % 2 else (o[m - 1] + o[m]) / 2
+
+      def sem_ordenar(v):
+          if not v:
+              return None
+          m = len(v) // 2
+          return v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2
+
+      def par_sem_media(v):
+          return sorted(v)[len(v) // 2] if v else None
+
+      def sem_repetidos(v):
+          return correta(list(set(v)))
+
+      def vazia_vira_zero(v):
+          return correta(v) if v else 0
+
+      IMPLEMENTACOES = {f.__name__: f for f in (
+          correta, sem_ordenar, par_sem_media, sem_repetidos, vazia_vira_zero)}
+
+      def avaliar(nome):
+          funcao = IMPLEMENTACOES[nome]
+          return all(funcao(list(entrada)) == esperado for entrada, esperado in CASOS)
+    entrypoint: avaliar
+    tests:
+      - {name: a implementação correta passa, args: [correta], expected: true, tolerance: null, hidden: false}
+      - {name: detecta a falta de ordenação, args: [sem_ordenar], expected: false, tolerance: null, hidden: false}
+      - {name: detecta o erro com quantidade par, args: [par_sem_media], expected: false, tolerance: null, hidden: false}
+      - {name: detecta a remoção de repetidos, args: [sem_repetidos], expected: false, tolerance: null, hidden: true}
+      - {name: detecta o zero na lista vazia, args: [vazia_vira_zero], expected: false, tolerance: null, hidden: true}
+    hints:
+      - "Para cada defeito, pergunte: em que entrada ele daria um resultado diferente do correto?"
+      - "Para os repetidos, procure uma lista em que tirar as repetições muda qual valor fica no centro."
+      - "Um caso para cada classe de entrada: desordenada, quantidade par, repetida e vazia."
+    reference_solution: |
+      CASOS = [
+          ([1, 2, 3], 2),
+          ([3, 1, 2], 2),
+          ([1, 2, 3, 4], 2.5),
+          ([1, 1, 1, 2, 9], 1),
+          ([], None),
+      ]
+
+      def correta(v):
+          if not v:
+              return None
+          o, m = sorted(v), len(v) // 2
+          return o[m] if len(o) % 2 else (o[m - 1] + o[m]) / 2
+
+      def sem_ordenar(v):
+          if not v:
+              return None
+          m = len(v) // 2
+          return v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2
+
+      def par_sem_media(v):
+          return sorted(v)[len(v) // 2] if v else None
+
+      def sem_repetidos(v):
+          return correta(list(set(v)))
+
+      def vazia_vira_zero(v):
+          return correta(v) if v else 0
+
+      IMPLEMENTACOES = {f.__name__: f for f in (
+          correta, sem_ordenar, par_sem_media, sem_repetidos, vazia_vira_zero)}
+
+      def avaliar(nome):
+          funcao = IMPLEMENTACOES[nome]
+          return all(funcao(list(entrada)) == esperado for entrada, esperado in CASOS)
+    solution_explanation: |
+      Cada caso representa uma classe de entrada e existe por causa de um defeito. `[3, 1, 2]` revela
+      a falta de ordenação; `[1, 2, 3, 4]`, a média esquecida. Em `[1, 1, 1, 2, 9]`, a mediana é 1, mas
+      sem repetições sobra `[1, 2, 9]`, com mediana 2. A lista vazia separa "não há valor" de "o valor
+      é zero".
+  - slug: quase-iguais
+    title: Igualdade com tolerância
+    difficulty: easy
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Escreva `quase_iguais(a, b, rel, abs_tol)`, que devolve `True` quando
+
+      $$|a - b| \le \max(\text{rel} \cdot \max(|a|, |b|),\ \text{abs\_tol})$$
+
+      e `False` caso contrário.
+    constraints:
+      - Não use `math.isclose`
+      - O resultado deve ser um `bool`
+    examples:
+      - input: "quase_iguais(1000, 1001, 0.01, 0)"
+        output: "True"
+        explanation: "A diferença é 1, e a tolerância relativa permite até 10,01."
+    starter_code: |
+      def quase_iguais(a, b, rel, abs_tol):
+          return a == b
+    entrypoint: quase_iguais
+    tests:
+      - {name: relativa em escala grande, args: [1000, 1001, 0.01, 0], expected: true, tolerance: null, hidden: false}
+      - {name: relativa não ajuda perto de zero, args: [0.0, 1.0e-9, 0.01, 0], expected: false, tolerance: null, hidden: false}
+      - {name: absoluta resolve perto de zero, args: [0.0, 1.0e-9, 0.01, 1.0e-6], expected: true, tolerance: null, hidden: true}
+      - {name: negativos, args: [-100, -101, 0.02, 0], expected: true, tolerance: null, hidden: true}
+      - {name: sinais opostos, args: [-1, 1, 0.5, 0], expected: false, tolerance: null, hidden: true}
+      - {name: diferença exatamente no limite, args: [1, 2, 0.5, 0], expected: true, tolerance: null, hidden: true}
+    hints:
+      - "Traduza a fórmula de dentro para fora: primeiro os módulos, com `abs`."
+      - "Se o teste com negativos falha, verifique se você tomou o módulo antes do máximo."
+    reference_solution: |
+      def quase_iguais(a, b, rel, abs_tol):
+          limite = max(rel * max(abs(a), abs(b)), abs_tol)
+          return abs(a - b) <= limite
+    solution_explanation: |
+      A tolerância relativa cresce com a escala dos números e some perto do zero, onde a absoluta
+      assume. Usar o maior dos módulos torna a função simétrica: trocar `a` e `b` não muda a resposta.
+  - slug: padronizar-colunas
+    title: Padronizar sem laços
+    difficulty: medium
+    runtime: pyodide
+    packages: [numpy]
+    required: true
+    statement: |
+      Escreva `padronizar(dados)`, que recebe uma lista de linhas e devolve uma lista de linhas em que
+      cada **coluna** tem média 0 e desvio padrão 1.
+
+      Uma coluna constante deve virar uma coluna de zeros, sem `nan`.
+    constraints:
+      - Use operações vetorizadas, sem `for` nem `while`
+      - Use o desvio padrão populacional, que é o padrão de `np.std`
+      - "Converta o resultado com `.tolist()` antes de devolver"
+    examples:
+      - input: "padronizar([[1, 10], [3, 10]])"
+        output: "[[-1.0, 0.0], [1.0, 0.0]]"
+        explanation: "A primeira coluna tem média 2 e desvio 1. A segunda é constante."
+    starter_code: |
+      import numpy as np
+
+      def padronizar(dados):
+          X = np.array(dados, dtype=float)
+          # que eixo deve desaparecer ao calcular a média?
+          return X.tolist()
+    entrypoint: padronizar
+    tests:
+      - {name: caso do enunciado, args: [[[1, 10], [3, 10]]], expected: [[-1.0, 0.0], [1.0, 0.0]], tolerance: 1.0e-9, hidden: false}
+      - {name: três linhas, args: [[[20, 1000], [30, 3000], [40, 5000]]], expected: [[-1.224744871391589, -1.224744871391589], [0.0, 0.0], [1.224744871391589, 1.224744871391589]], tolerance: 1.0e-9, hidden: false}
+      - {name: uma única linha, args: [[[5, 7, 9]]], expected: [[0.0, 0.0, 0.0]], tolerance: 1.0e-9, hidden: true}
+      - {name: mais colunas que linhas, args: [[[0, 2, 4], [2, 2, 0]]], expected: [[-1.0, 0.0, 1.0], [1.0, 0.0, -1.0]], tolerance: 1.0e-9, hidden: true}
+    hints:
+      - "O eixo indicado é o que desaparece. Para um valor por coluna, quem some são as linhas."
+      - "`(n, d) - (d,)` funciona por broadcasting."
+      - "`np.where(desvio == 0, 1, desvio)` troca os zeros antes da divisão."
+    reference_solution: |
+      import numpy as np
+
+      def padronizar(dados):
+          X = np.array(dados, dtype=float)
+          media = X.mean(axis=0)
+          desvio = X.std(axis=0)
+          desvio = np.where(desvio == 0, 1.0, desvio)
+          return ((X - media) / desvio).tolist()
+    solution_explanation: |
+      `axis=0` elimina as linhas e deixa uma estatística por coluna, que o broadcasting aplica a todas
+      as linhas. Em uma coluna constante, `X - media` já é zero; dividir por 1 preserva o zero, enquanto
+      dividir por 0 geraria `nan`.
+  - slug: distancias-vetorizadas
+    title: O centro mais próximo
+    difficulty: hard
+    runtime: pyodide
+    packages: [numpy]
+    required: false
+    statement: |
+      Escreva `mais_proximo(pontos, centros)`, que devolve, para cada ponto, o índice do centro a menor
+      distância euclidiana. Em caso de empate, vale o menor índice.
+
+      Os pontos e os centros podem ter qualquer número de coordenadas, desde que seja o mesmo.
+    constraints:
+      - Use broadcasting, sem `for` nem `while`
+      - Devolva uma lista de inteiros Python
+    examples:
+      - input: "mais_proximo([[0, 0], [9, 9]], [[1, 1], [10, 10]])"
+        output: "[0, 1]"
+        explanation: "O primeiro ponto está perto do centro 0, e o segundo, do centro 1."
+    starter_code: |
+      import numpy as np
+
+      def mais_proximo(pontos, centros):
+          P = np.array(pontos, dtype=float)
+          C = np.array(centros, dtype=float)
+          # insira eixos para combinar cada ponto com cada centro
+          return []
+    entrypoint: mais_proximo
+    tests:
+      - {name: caso do enunciado, args: [[[0, 0], [9, 9]], [[1, 1], [10, 10]]], expected: [0, 1], tolerance: null, hidden: false}
+      - {name: empate fica com o menor índice, args: [[[3, 4]], [[0, 0], [6, 8]]], expected: [0], tolerance: null, hidden: false}
+      - {name: três dimensões e três centros, args: [[[0, 0, 5], [5, 0, 0]], [[0, 5, 0], [4, 0, 0], [0, 0, 4]]], expected: [2, 1], tolerance: null, hidden: true}
+      - {name: um único centro, args: [[[1], [2], [3]], [[100]]], expected: [0, 0, 0], tolerance: null, hidden: true}
+    hints:
+      - "Você quer um resultado intermediário de formato `(n_pontos, n_centros, n_coordenadas)`."
+      - "`P[:, None, :]` tem formato `(n, 1, d)`. Qual deve ser o formato dos centros?"
+      - "A raiz quadrada não muda quem é o menor, então pode ser dispensada."
+    reference_solution: |
+      import numpy as np
+
+      def mais_proximo(pontos, centros):
+          P = np.array(pontos, dtype=float)
+          C = np.array(centros, dtype=float)
+          diferencas = P[:, None, :] - C[None, :, :]
+          distancias = (diferencas ** 2).sum(axis=2)
+          return distancias.argmin(axis=1).tolist()
+    solution_explanation: |
+      Os eixos inseridos produzem todos os pares ponto e centro. Somar no eixo 2 elimina as
+      coordenadas, e o `argmin` no eixo 1 elimina os centros, deixando um índice por ponto. Como a raiz
+      é crescente, comparar distâncias ao quadrado dá o mesmo vencedor com menos trabalho.
+  - slug: ler-csv-com-erros
+    title: Separar o que serve do que não serve
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Escreva `carregar(texto)`, que recebe o conteúdo de um CSV com cabeçalho `nome,idade` e devolve
+
+      `{"validos": [{"nome": ..., "idade": ...}], "erros": [{"linha": ..., "motivo": ...}]}`
+
+      A idade dos válidos é um inteiro. Uma linha é recusada, com o primeiro motivo que se aplicar:
+
+      1. `"nome vazio"`, se o nome não tiver nada além de espaços;
+      2. `"idade inválida"`, se a idade não puder ser convertida por `int`;
+      3. `"idade fora da faixa"`, se não estiver entre 0 e 130.
+
+      `linha` é o número da linha no arquivo, e o cabeçalho é a linha 1.
+    constraints:
+      - Use o módulo `csv`, pois nomes entre aspas podem conter vírgula
+      - Remova os espaços das pontas do nome
+      - Nenhum campo contém quebra de linha e nenhuma linha vem incompleta
+    examples:
+      - input: "carregar('nome,idade\\nAna,30\\nBia,x\\n')"
+        output: "{'validos': [{'nome': 'Ana', 'idade': 30}], 'erros': [{'linha': 3, 'motivo': 'idade inválida'}]}"
+        explanation: "Bia está na terceira linha do arquivo."
+    starter_code: |
+      import csv
+      import io
+
+      def carregar(texto):
+          validos, erros = [], []
+          leitor = csv.DictReader(io.StringIO(texto))
+          for registro in leitor:
+              # leitor.line_num traz o número da linha atual
+              pass
+          return {"validos": validos, "erros": erros}
+    entrypoint: carregar
+    tests:
+      - {name: caso do enunciado, args: ["nome,idade\nAna,30\nBia,x\n"], expected: {validos: [{nome: Ana, idade: 30}], erros: [{linha: 3, motivo: idade inválida}]}, tolerance: null, hidden: false}
+      - {name: só o cabeçalho, args: ["nome,idade\n"], expected: {validos: [], erros: []}, tolerance: null, hidden: false}
+      - {name: vírgula entre aspas, args: ["nome,idade\n\"Silva, Ana\",41\n"], expected: {validos: [{nome: "Silva, Ana", idade: 41}], erros: []}, tolerance: null, hidden: true}
+      - {name: ordem dos motivos e faixa, args: ["nome,idade\n  ,x\nCaio,131\nDuda,-1\n Edu ,0\n"], expected: {validos: [{nome: Edu, idade: 0}], erros: [{linha: 2, motivo: nome vazio}, {linha: 3, motivo: idade fora da faixa}, {linha: 4, motivo: idade fora da faixa}]}, tolerance: null, hidden: true}
+      - {name: idade vazia ou decimal, args: ["nome,idade\nAna,\nBia,3.5\n"], expected: {validos: [], erros: [{linha: 2, motivo: idade inválida}, {linha: 3, motivo: idade inválida}]}, tolerance: null, hidden: true}
+    hints:
+      - "`continue` depois de registrar o erro mantém o restante do laço simples."
+      - "Coloque no `try` apenas a conversão para `int` e capture `ValueError`."
+    reference_solution: |
+      import csv
+      import io
+
+      def carregar(texto):
+          validos, erros = [], []
+          leitor = csv.DictReader(io.StringIO(texto))
+          for registro in leitor:
+              linha = leitor.line_num
+              nome = registro["nome"].strip()
+              if not nome:
+                  erros.append({"linha": linha, "motivo": "nome vazio"})
+                  continue
+              try:
+                  idade = int(registro["idade"])
+              except ValueError:
+                  erros.append({"linha": linha, "motivo": "idade inválida"})
+                  continue
+              if not 0 <= idade <= 130:
+                  erros.append({"linha": linha, "motivo": "idade fora da faixa"})
+                  continue
+              validos.append({"nome": nome, "idade": idade})
+          return {"validos": validos, "erros": erros}
+    solution_explanation: |
+      Cada recusa registra o motivo e encerra a volta, de modo que o fim do laço só recebe dados bons. O
+      `try` envolve uma única operação, e um erro de programação em outro ponto não seria confundido com
+      dado ruim. Guardar o número da linha permite que alguém corrija a origem.
+  - slug: validar-configuracao
+    title: Todos os problemas de uma vez
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Corrigir uma configuração um erro por vez é cansativo. Escreva `problemas(texto)`, que recebe um
+      JSON e devolve a lista de **todos** os problemas, na ordem abaixo. Configuração correta devolve
+      lista vazia.
+
+      - Texto que não é JSON: devolva só `["JSON malformado"]`.
+      - JSON que não é um objeto: devolva só `["esperado um objeto"]`.
+      - `taxa` deve ser um número maior que 0: senão, `"taxa inválida"`.
+      - `epocas` deve ser um inteiro maior ou igual a 1: senão, `"epocas inválido"`.
+      - Para cada campo além desses dois, em ordem alfabética: `"campo desconhecido: X"`.
+    constraints:
+      - Campo ausente conta como inválido
+      - Booleano não é número
+    examples:
+      - input: "problemas('{\"taxa\": 0, \"epoca\": 3}')"
+        output: "['taxa inválida', 'epocas inválido', 'campo desconhecido: epoca']"
+        explanation: "O erro de digitação em epoca aparece de dois modos: falta epocas e sobra epoca."
+    starter_code: |
+      import json
+
+      def problemas(texto):
+          encontrados = []
+          dados = json.loads(texto)
+          return encontrados
+    entrypoint: problemas
+    tests:
+      - {name: correta, args: ['{"taxa": 0.1, "epocas": 5}'], expected: [], tolerance: null, hidden: false}
+      - {name: caso do enunciado, args: ['{"taxa": 0, "epoca": 3}'], expected: [taxa inválida, epocas inválido, "campo desconhecido: epoca"], tolerance: null, hidden: false}
+      - {name: malformado, args: ['{"taxa": '], expected: [JSON malformado], tolerance: null, hidden: false}
+      - {name: lista no lugar de objeto, args: ["[1, 2]"], expected: [esperado um objeto], tolerance: null, hidden: true}
+      - {name: booleanos não são números, args: ['{"taxa": true, "epocas": true}'], expected: [taxa inválida, epocas inválido], tolerance: null, hidden: true}
+      - {name: tipos trocados e extras, args: ['{"z": 1, "taxa": "0.1", "epocas": 2.0, "a": 1}'], expected: [taxa inválida, epocas inválido, "campo desconhecido: a", "campo desconhecido: z"], tolerance: null, hidden: true}
+    hints:
+      - "`json.JSONDecodeError` é a exceção de texto malformado."
+      - "Em Python, `isinstance(True, int)` é verdadeiro. Descarte `bool` antes."
+      - "`dados.get(\"taxa\")` devolve `None` na ausência, e `None` não passa na verificação de tipo."
+    reference_solution: |
+      import json
+
+      def eh_numero(valor, tipos):
+          return isinstance(valor, tipos) and not isinstance(valor, bool)
+
+      def problemas(texto):
+          try:
+              dados = json.loads(texto)
+          except json.JSONDecodeError:
+              return ["JSON malformado"]
+          if not isinstance(dados, dict):
+              return ["esperado um objeto"]
+          encontrados = []
+          taxa, epocas = dados.get("taxa"), dados.get("epocas")
+          if not (eh_numero(taxa, (int, float)) and taxa > 0):
+              encontrados.append("taxa inválida")
+          if not (eh_numero(epocas, int) and epocas >= 1):
+              encontrados.append("epocas inválido")
+          for campo in sorted(dados.keys() - {"taxa", "epocas"}):
+              encontrados.append(f"campo desconhecido: {campo}")
+          return encontrados
+    solution_explanation: |
+      Os dois primeiros casos impedem qualquer outra análise, então a função termina neles. Os demais são
+      independentes e se acumulam. Acusar campos desconhecidos é o que pega erros de digitação, que de
+      outro modo seriam ignorados em silêncio.
+  - slug: corrigir-media-movel
+    title: Três defeitos em uma função
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      `media_movel(valores, k)` deveria devolver a média de cada janela de `k` valores consecutivos. Para
+      `[1, 2, 3, 4]` e `k = 2`, o resultado é `[1.5, 2.5, 3.5]`. Se `k` for maior que a lista, devolve
+      lista vazia.
+
+      O código inicial tem **três** defeitos e nenhum deles gera exceção neste exemplo. Investigue com o
+      método da aula: reduza, observe o estado, corrija um por vez.
+    constraints:
+      - "`k` é sempre maior ou igual a 1"
+      - Não altere a lista recebida
+    examples:
+      - input: "media_movel([1, 2, 3, 4], 2)"
+        output: "[1.5, 2.5, 3.5]"
+        explanation: "São três janelas: (1, 2), (2, 3) e (3, 4)."
+    starter_code: |
+      def media_movel(valores, k):
+          medias = []
+          soma = 0
+          for i in range(len(valores) - k):
+              for j in range(i, i + k):
+                  soma += valores[j]
+              medias.append(soma // k)
+          return medias
+    entrypoint: media_movel
+    tests:
+      - {name: caso do enunciado, args: [[1, 2, 3, 4], 2], expected: [1.5, 2.5, 3.5], tolerance: 1.0e-9, hidden: false}
+      - {name: janela do tamanho da lista, args: [[2, 4, 9], 3], expected: [5.0], tolerance: 1.0e-9, hidden: false}
+      - {name: janela maior que a lista, args: [[1, 2], 5], expected: [], tolerance: null, hidden: true}
+      - {name: janela de um valor, args: [[7, -1, 0], 1], expected: [7, -1, 0], tolerance: 1.0e-9, hidden: true}
+      - {name: lista vazia, args: [[], 2], expected: [], tolerance: null, hidden: true}
+    hints:
+      - "Quantas janelas cabem em 4 valores com k = 2? Compare com o que o `range` produz."
+      - "Imprima `soma` no começo de cada janela. Ela deveria valer quanto?"
+      - "`//` e `/` só concordam quando a divisão é exata."
+    reference_solution: |
+      def media_movel(valores, k):
+          medias = []
+          for i in range(len(valores) - k + 1):
+              soma = 0
+              for j in range(i, i + k):
+                  soma += valores[j]
+              medias.append(soma / k)
+          return medias
+    solution_explanation: |
+      Faltava a última janela (`+ 1` no `range`), o acumulador não era zerado a cada janela e a divisão
+      inteira descartava a fração. Com `k` maior que a lista, o `range` recebe zero ou um número negativo
+      e não dá nenhuma volta, o que já resulta em lista vazia.
+  - slug: primeira-versao-ruim
+    title: Em que versão o defeito entrou?
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Um projeto tem as versões de 1 a `n`. A partir de certa versão, e em todas as seguintes, um defeito
+      está presente. Cada teste de versão demora, então gaste o mínimo.
+
+      Implemente `procurar(n, esta_ruim)`, que devolve a primeira versão ruim. `esta_ruim(v)` é uma função
+      que testa a versão `v`. A última versão é sempre ruim.
+
+      O avaliador `avaliar(n, primeira)`, já pronto, conta os testes e verifica o limite de
+      `ceil(log2(n))`.
+    constraints:
+      - Edite somente `procurar`
+    examples:
+      - input: "avaliar(8, 3)"
+        output: "{'versao': 3, 'dentro_do_limite': True}"
+        explanation: "Com 8 versões, 3 testes bastam."
+    starter_code: |
+      import math
+
+      def procurar(n, esta_ruim):
+          for v in range(1, n + 1):      # funciona, mas testa demais
+              if esta_ruim(v):
+                  return v
+
+      def avaliar(n, primeira):
+          testes = []
+          def esta_ruim(v):
+              testes.append(v)
+              return v >= primeira
+          versao = procurar(n, esta_ruim)
+          return {"versao": versao, "dentro_do_limite": len(testes) <= math.ceil(math.log2(n))}
+    entrypoint: avaliar
+    tests:
+      - {name: caso do enunciado, args: [8, 3], expected: {versao: 3, dentro_do_limite: true}, tolerance: null, hidden: false}
+      - {name: defeito desde o começo, args: [1000, 1], expected: {versao: 1, dentro_do_limite: true}, tolerance: null, hidden: false}
+      - {name: só a última versão, args: [1000, 1000], expected: {versao: 1000, dentro_do_limite: true}, tolerance: null, hidden: true}
+      - {name: uma única versão, args: [1, 1], expected: {versao: 1, dentro_do_limite: true}, tolerance: null, hidden: true}
+      - {name: um milhão de versões, args: [1000000, 777777], expected: {versao: 777777, dentro_do_limite: true}, tolerance: null, hidden: true}
+    hints:
+      - "Guarde duas fronteiras: a resposta está sempre entre `inicio` e `fim`, incluindo os dois."
+      - "Se o meio está ruim, a primeira ruim é ele ou alguma anterior. Se está bom, é alguma posterior."
+      - "Quando `inicio == fim`, a resposta é essa versão, sem mais testes."
+    reference_solution: |
+      import math
+
+      def procurar(n, esta_ruim):
+          inicio, fim = 1, n
+          while inicio < fim:
+              meio = (inicio + fim) // 2
+              if esta_ruim(meio):
+                  fim = meio
+              else:
+                  inicio = meio + 1
+          return inicio
+
+      def avaliar(n, primeira):
+          testes = []
+          def esta_ruim(v):
+              testes.append(v)
+              return v >= primeira
+          versao = procurar(n, esta_ruim)
+          return {"versao": versao, "dentro_do_limite": len(testes) <= math.ceil(math.log2(n))}
+    solution_explanation: |
+      A invariante é "a primeira ruim está entre `inicio` e `fim`". Cada teste corta o intervalo pela metade
+      sem quebrá-la. Um meio ruim continua candidato, por isso `fim = meio`, enquanto um meio bom está
+      descartado, por isso `meio + 1`. O comando `git bisect` automatiza esse procedimento.
+  - slug: orcamento-de-tokens
+    title: Um orçamento que se protege
+    difficulty: easy
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Complete a classe `Orcamento`. Ela nasce com um `limite` e oferece `gastar(tokens)`:
+
+      - se `tokens` for negativo ou passar do que resta, devolve `False` e **nada muda**;
+      - caso contrário, desconta e devolve `True`.
+
+      O método `restante()` informa quanto ainda há. A função `simular`, já pronta, aplica uma lista de
+      gastos e devolve o histórico.
+    constraints:
+      - Edite somente a classe
+    examples:
+      - input: "simular(100, [60, 50, 40])"
+        output: "{'aceitos': [True, False, True], 'restante': 0}"
+        explanation: "O gasto de 50 é recusado porque só restam 40, e o de 40 ainda cabe."
+    starter_code: |
+      class Orcamento:
+          def __init__(self, limite):
+              self.limite = limite
+              # que estado falta guardar?
+
+          def restante(self):
+              return self.limite
+
+          def gastar(self, tokens):
+              return False
+
+      def simular(limite, gastos):
+          orcamento = Orcamento(limite)
+          aceitos = [orcamento.gastar(g) for g in gastos]
+          return {"aceitos": aceitos, "restante": orcamento.restante()}
+    entrypoint: simular
+    tests:
+      - {name: caso do enunciado, args: [100, [60, 50, 40]], expected: {aceitos: [true, false, true], restante: 0}, tolerance: null, hidden: false}
+      - {name: sem gastos, args: [10, []], expected: {aceitos: [], restante: 10}, tolerance: null, hidden: false}
+      - {name: gasto negativo não repõe, args: [10, [5, -5, 6]], expected: {aceitos: [true, false, false], restante: 5}, tolerance: null, hidden: true}
+      - {name: gasto zero é aceito, args: [0, [0, 1]], expected: {aceitos: [true, false], restante: 0}, tolerance: null, hidden: true}
+    hints:
+      - "Guarde o que já foi gasto e calcule o restante a partir dele."
+      - "Verifique primeiro e altere depois. Assim a recusa não precisa desfazer nada."
+    reference_solution: |
+      class Orcamento:
+          def __init__(self, limite):
+              self.limite = limite
+              self._gasto = 0
+
+          def restante(self):
+              return self.limite - self._gasto
+
+          def gastar(self, tokens):
+              if tokens < 0 or tokens > self.restante():
+                  return False
+              self._gasto += tokens
+              return True
+
+      def simular(limite, gastos):
+          orcamento = Orcamento(limite)
+          aceitos = [orcamento.gastar(g) for g in gastos]
+          return {"aceitos": aceitos, "restante": orcamento.restante()}
+    solution_explanation: |
+      A invariante é "o gasto nunca passa do limite nem diminui". Como `gastar` é a única porta de mudança e
+      verifica antes de alterar, ela vale sempre. Calcular o restante, em vez de guardá-lo, evita dois
+      números que poderiam discordar. Agentes de IA usam um controle assim para limitar custo.
+  - slug: estatistica-incremental
+    title: Média e variância sem guardar os dados
+    difficulty: hard
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Complete a classe `Estatistica`, que resume valores vistos um a um, **sem armazená-los**:
+
+      - `adicionar(x)` registra um valor;
+      - `combinar(outra)` devolve uma `Estatistica` nova, equivalente a ter visto os valores das duas;
+      - `media()` e `variancia()` devolvem os valores atuais, ou `None` se nada foi visto. A variância é a
+        populacional: média dos quadrados menos quadrado da média.
+
+      A função `resumir(partes)` cria uma estatística por parte, combina todas e devolve o resultado.
+    constraints:
+      - Não guarde os valores em listas
+      - "`combinar` não altera nenhuma das duas"
+    examples:
+      - input: "resumir([[2, 4], [6]])"
+        output: "{'n': 3, 'media': 4.0, 'variancia': 2.6667}"
+        explanation: "É o mesmo resultado de ver 2, 4 e 6 juntos."
+    starter_code: |
+      class Estatistica:
+          def __init__(self):
+              self.n = 0
+
+          def adicionar(self, x):
+              self.n += 1
+
+          def combinar(self, outra):
+              return self
+
+          def media(self):
+              return None
+
+          def variancia(self):
+              return None
+
+      def resumir(partes):
+          total = Estatistica()
+          for parte in partes:
+              e = Estatistica()
+              for x in parte:
+                  e.adicionar(x)
+              total = total.combinar(e)
+          return {"n": total.n, "media": total.media(), "variancia": total.variancia()}
+    entrypoint: resumir
+    tests:
+      - {name: caso do enunciado, args: [[[2, 4], [6]]], expected: {n: 3, media: 4.0, variancia: 2.6666666666666665}, tolerance: 1.0e-9, hidden: false}
+      - {name: nada visto, args: [[]], expected: {n: 0, media: null, variancia: null}, tolerance: null, hidden: false}
+      - {name: parte vazia não atrapalha, args: [[[], [5], []]], expected: {n: 1, media: 5.0, variancia: 0.0}, tolerance: 1.0e-9, hidden: true}
+      - {name: partes desiguais, args: [[[1], [2, 3, 4, 5]]], expected: {n: 5, media: 3.0, variancia: 2.0}, tolerance: 1.0e-9, hidden: true}
+    hints:
+      - "Três números bastam: quantidade, soma e soma dos quadrados."
+      - "Combinar é somar cada um desses três. Médias não podem ser simplesmente somadas nem tiradas a média."
+    reference_solution: |
+      class Estatistica:
+          def __init__(self, n=0, soma=0.0, quadrados=0.0):
+              self.n = n
+              self._soma = soma
+              self._quadrados = quadrados
+
+          def adicionar(self, x):
+              self.n += 1
+              self._soma += x
+              self._quadrados += x * x
+
+          def combinar(self, outra):
+              return Estatistica(self.n + outra.n, self._soma + outra._soma,
+                                 self._quadrados + outra._quadrados)
+
+          def media(self):
+              return self._soma / self.n if self.n else None
+
+          def variancia(self):
+              if not self.n:
+                  return None
+              return self._quadrados / self.n - self.media() ** 2
+
+      def resumir(partes):
+          total = Estatistica()
+          for parte in partes:
+              e = Estatistica()
+              for x in parte:
+                  e.adicionar(x)
+              total = total.combinar(e)
+          return {"n": total.n, "media": total.media(), "variancia": total.variancia()}
+    solution_explanation: |
+      Guardar somas, e não médias, é o que torna a combinação exata, inclusive com partes de tamanhos
+      diferentes. Isso permite dividir o trabalho entre máquinas. Com valores enormes e muito próximos, a
+      subtração final perde precisão, e há fórmulas mais estáveis, como a de Welford.
+  - slug: normalizar-entrada
+    title: Uma entrada, três formatos
+    difficulty: easy
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Uma função pública aceita etiquetas de três jeitos: `None`, um texto separado por vírgulas ou uma
+      lista de textos. Escreva
+
+      `normalizar(etiquetas: str | list[str] | None) -> list[str]`
+
+      O resultado é sempre uma lista: sem espaços nas pontas, em minúsculas, sem vazios e sem repetidos, na
+      ordem da primeira ocorrência.
+    constraints:
+      - Descarte cada possibilidade de tipo uma vez, no começo da função
+      - Mantenha as anotações na assinatura
+    examples:
+      - input: "normalizar('IA, dados,ia')"
+        output: "['ia', 'dados']"
+        explanation: "IA e ia são a mesma etiqueta, e vale a primeira ocorrência."
+    starter_code: |
+      def normalizar(etiquetas: str | list[str] | None) -> list[str]:
+          # depois das primeiras linhas, o restante só deveria lidar com list[str]
+          return etiquetas
+    entrypoint: normalizar
+    tests:
+      - {name: texto, args: ["IA, dados,ia"], expected: [ia, dados], tolerance: null, hidden: false}
+      - {name: ausente, args: [null], expected: [], tolerance: null, hidden: false}
+      - {name: lista, args: [[" Rede ", "", "rede", "Vetor"]], expected: [rede, vetor], tolerance: null, hidden: false}
+      - {name: texto vazio, args: [""], expected: [], tolerance: null, hidden: true}
+      - {name: só vírgulas e espaços, args: [" , ,"], expected: [], tolerance: null, hidden: true}
+    hints:
+      - "Converta `None` e texto para lista logo no início. Daí em diante há um caso só."
+      - "`dict.fromkeys(itens)` remove repetidos e preserva a ordem."
+    reference_solution: |
+      def normalizar(etiquetas: str | list[str] | None) -> list[str]:
+          if etiquetas is None:
+              return []
+          if isinstance(etiquetas, str):
+              etiquetas = etiquetas.split(",")
+          limpas = (e.strip().lower() for e in etiquetas)
+          return list(dict.fromkeys(e for e in limpas if e))
+    solution_explanation: |
+      Cada `if` elimina uma possibilidade do tipo, e é esse estreitamento que o verificador acompanha. O
+      tratamento de formatos fica nas primeiras linhas, e a regra de limpeza é escrita uma vez.
+  - slug: conferir-esquema
+    title: Um conferidor de tipos em miniatura
+    difficulty: hard
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Anotações não são verificadas na execução, então construa um conferidor. Escreva
+      `conferir(dado, esquema)`, que devolve a lista dos caminhos em que o dado não corresponde ao esquema.
+
+      O esquema pode ser:
+
+      - `"int"`, `"float"`, `"str"` ou `"bool"`; um inteiro também serve onde se pede `"float"`, e booleano
+        só serve como `"bool"`;
+      - `["lista", E]`: lista em que todos os itens seguem `E`;
+      - `["opcional", E]`: `None` ou algo que siga `E`;
+      - um dicionário de campo para esquema: objeto com todos esses campos. Campos a mais são ignorados.
+
+      O caminho da raiz é `"$"`. Campos acrescentam `.nome`, e itens de lista acrescentam `[i]`. Um campo
+      ausente é acusado no caminho dele, a não ser que seja opcional.
+    constraints:
+      - Percorra os campos na ordem do esquema
+      - Se o tipo do recipiente está errado, acuse o recipiente e não desça
+    examples:
+      - input: "conferir({'nome': 'a', 'notas': [1, 'x']}, {'nome': 'str', 'notas': ['lista', 'float']})"
+        output: "['$.notas[1]']"
+        explanation: "O item de índice 1 é um texto."
+    starter_code: |
+      def conferir(dado, esquema, caminho="$"):
+          problemas = []
+          # trate um formato de esquema por vez; a função pode chamar a si mesma
+          return problemas
+    entrypoint: conferir
+    tests:
+      - {name: caso do enunciado, args: [{nome: a, notas: [1, x]}, {nome: str, notas: [lista, float]}], expected: ["$.notas[1]"], tolerance: null, hidden: false}
+      - {name: tudo certo, args: [{n: 3, ok: true}, {n: int, ok: bool}], expected: [], tolerance: null, hidden: false}
+      - {name: booleano não é inteiro, args: [[true, 1], [lista, int]], expected: ["$[0]"], tolerance: null, hidden: true}
+      - {name: ausente e opcional, args: [{}, {a: int, b: [opcional, int]}], expected: ["$.a"], tolerance: null, hidden: true}
+      - {name: aninhado, args: [{itens: [{id: 1}, {id: "2"}, 7]}, {itens: [lista, {id: int}]}], expected: ["$.itens[1].id", "$.itens[2]"], tolerance: null, hidden: true}
+      - {name: recipiente errado, args: [{notas: 5}, {notas: [lista, int]}], expected: ["$.notas"], tolerance: null, hidden: true}
+    hints:
+      - "É uma função recursiva: conferir uma lista é conferir cada item com o esquema interno."
+      - "Para um campo ausente, conferir `None` contra o esquema do campo já dá a resposta certa."
+      - "Verifique `bool` antes de `int`."
+    reference_solution: |
+      def conferir(dado, esquema, caminho="$"):
+          if isinstance(esquema, dict):
+              if not isinstance(dado, dict):
+                  return [caminho]
+              problemas = []
+              for campo, interno in esquema.items():
+                  problemas += conferir(dado.get(campo), interno, f"{caminho}.{campo}")
+              return problemas
+          if isinstance(esquema, list):
+              forma, interno = esquema
+              if forma == "opcional":
+                  return [] if dado is None else conferir(dado, interno, caminho)
+              if not isinstance(dado, list):
+                  return [caminho]
+              problemas = []
+              for i, item in enumerate(dado):
+                  problemas += conferir(item, interno, f"{caminho}[{i}]")
+              return problemas
+          if isinstance(dado, bool):
+              return [] if esquema == "bool" else [caminho]
+          aceitos = {"int": int, "float": (int, float), "str": str, "bool": bool}
+          return [] if isinstance(dado, aceitos[esquema]) else [caminho]
+    solution_explanation: |
+      A estrutura do código segue a do esquema: um ramo por formato, com recursão nos recipientes. Passar o
+      caminho adiante permite apontar o lugar exato do problema. Bibliotecas de validação fazem isso a partir
+      das próprias anotações, e a saída estruturada de modelos de linguagem é conferida do mesmo modo.
+  - slug: em-lotes
+    title: Lotes sob demanda
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Escreva o gerador `em_lotes(itens, tamanho)`, que agrupa os itens de qualquer iterável em listas de
+      `tamanho` itens. O último lote pode ser menor.
+
+      Ele precisa ser **preguiçoso**: para entregar o primeiro lote, só pode ler os itens desse lote. A
+      função `avaliar(total, tamanho, pedir)`, já pronta, pede alguns lotes e informa quantos itens foram
+      lidos da fonte.
+    constraints:
+      - Use `yield`
+      - Edite somente `em_lotes`
+    examples:
+      - input: "avaliar(1000, 3, 2)"
+        output: "{'lotes': [[0, 1, 2], [3, 4, 5]], 'lidos': 6}"
+        explanation: "Dois lotes de três itens exigem seis leituras, e não mil."
+    starter_code: |
+      from itertools import islice
+
+      def em_lotes(itens, tamanho):
+          itens = list(itens)            # lê tudo: é o que você deve evitar
+          for i in range(0, len(itens), tamanho):
+              yield itens[i:i + tamanho]
+
+      def avaliar(total, tamanho, pedir):
+          lidos = 0
+          def fonte():
+              nonlocal lidos
+              for i in range(total):
+                  lidos += 1
+                  yield i
+          lotes = list(islice(em_lotes(fonte(), tamanho), pedir))
+          return {"lotes": lotes, "lidos": lidos}
+    entrypoint: avaliar
+    tests:
+      - {name: lê só o necessário, args: [1000, 3, 2], expected: {lotes: [[0, 1, 2], [3, 4, 5]], lidos: 6}, tolerance: null, hidden: false}
+      - {name: último lote menor, args: [5, 2, 10], expected: {lotes: [[0, 1], [2, 3], [4]], lidos: 5}, tolerance: null, hidden: false}
+      - {name: sem itens, args: [0, 4, 3], expected: {lotes: [], lidos: 0}, tolerance: null, hidden: true}
+      - {name: divisão exata não gera lote vazio, args: [4, 2, 10], expected: {lotes: [[0, 1], [2, 3]], lidos: 4}, tolerance: null, hidden: true}
+      - {name: lote unitário, args: [3, 1, 2], expected: {lotes: [[0], [1]], lidos: 2}, tolerance: null, hidden: true}
+    hints:
+      - "Acumule em uma lista e entregue assim que ela encher, antes de pedir o próximo item."
+      - "Depois de entregar, comece uma lista nova, em vez de esvaziar a que você já entregou."
+      - "Sobrou algo no fim? Entregue, mas só se não estiver vazio."
+    reference_solution: |
+      from itertools import islice
+
+      def em_lotes(itens, tamanho):
+          lote = []
+          for item in itens:
+              lote.append(item)
+              if len(lote) == tamanho:
+                  yield lote
+                  lote = []
+          if lote:
+              yield lote
+
+      def avaliar(total, tamanho, pedir):
+          lidos = 0
+          def fonte():
+              nonlocal lidos
+              for i in range(total):
+                  lidos += 1
+                  yield i
+          lotes = list(islice(em_lotes(fonte(), tamanho), pedir))
+          return {"lotes": lotes, "lidos": lidos}
+    solution_explanation: |
+      O `yield` logo após completar o lote congela a função antes de ler o próximo item, e por isso a fonte
+      só avança quando alguém pede. Carregadores de dados para treino seguem essa ideia.
+  - slug: janela-deslizante
+    title: Janelas de contexto
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Para treinar um modelo de linguagem simples, cada exemplo é um pedaço do texto com o próximo token como
+      resposta. Escreva o gerador `exemplos(tokens, contexto)`, que produz pares `[entrada, alvo]`, em que
+      `entrada` são `contexto` tokens seguidos e `alvo` é o seguinte.
+
+      `tokens` é um **iterador**: não tem tamanho nem índice. Guarde só o necessário.
+    constraints:
+      - Guarde no máximo `contexto + 1` tokens de cada vez
+      - Cada entrada entregue é uma lista própria, que não muda depois
+      - Edite somente `exemplos`
+    examples:
+      - input: "avaliar([5, 6, 7, 8], 2)"
+        output: "[[[5, 6], 7], [[6, 7], 8]]"
+        explanation: "Há dois pontos do texto em que existem dois tokens antes e um depois."
+    starter_code: |
+      from collections import deque
+
+      def exemplos(tokens, contexto):
+          janela = deque(maxlen=contexto)
+          for token in tokens:
+              yield [list(janela), token]
+              janela.append(token)
+
+      def avaliar(tokens, contexto):
+          return list(exemplos(iter(tokens), contexto))
+    entrypoint: avaliar
+    tests:
+      - {name: caso do enunciado, args: [[5, 6, 7, 8], 2], expected: [[[5, 6], 7], [[6, 7], 8]], tolerance: null, hidden: false}
+      - {name: texto curto demais, args: [[1, 2], 2], expected: [], tolerance: null, hidden: false}
+      - {name: contexto de um token, args: [[1, 2, 3], 1], expected: [[[1], 2], [[2], 3]], tolerance: null, hidden: true}
+      - {name: um exemplo exato, args: [[a, b, c, d], 3], expected: [[[a, b, c], d]], tolerance: null, hidden: true}
+      - {name: sem tokens, args: [[], 3], expected: [], tolerance: null, hidden: true}
+    hints:
+      - "O código inicial entrega pares cedo demais. Quando a janela está pronta?"
+      - "`deque(maxlen=k)` descarta o mais antigo sozinho quando recebe um item a mais."
+    reference_solution: |
+      from collections import deque
+
+      def exemplos(tokens, contexto):
+          janela = deque(maxlen=contexto)
+          for token in tokens:
+              if len(janela) == contexto:
+                  yield [list(janela), token]
+              janela.append(token)
+
+      def avaliar(tokens, contexto):
+          return list(exemplos(iter(tokens), contexto))
+    solution_explanation: |
+      A janela só serve depois de cheia. `list(janela)` tira uma cópia, e sem ela todos os exemplos
+      apontariam para o mesmo objeto, que continua mudando. É o formato de dados que você usará para treinar
+      um pequeno modelo gerador no módulo 8.
+  - slug: par-com-soma
+    title: De quadrático a linear
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Escreva `par_com_soma(numeros, alvo)`, que devolve os índices `[i, j]`, com `i < j`, de dois números cuja
+      soma é `alvo`, ou `None` se não houver. Se houver vários pares, devolva o de menor `j`.
+
+      A lista entregue pelo avaliador **conta as leituras**. São permitidas no máximo `2 * n`, o que exclui a
+      solução com dois laços.
+    constraints:
+      - Os números são todos diferentes entre si
+      - Edite somente `par_com_soma`
+    examples:
+      - input: "avaliar([4, 9, 1, 6], 10)"
+        output: "{'par': [1, 2], 'economico': True}"
+        explanation: "9 + 1 = 10. O par 4 + 6 também serve, mas termina no índice 3."
+    starter_code: |
+      def par_com_soma(numeros, alvo):
+          for j in range(len(numeros)):
+              for i in range(j):
+                  if numeros[i] + numeros[j] == alvo:
+                      return [i, j]
+          return None
+
+      class ListaContada:
+          def __init__(self, itens):
+              self._itens, self.leituras = itens, 0
+          def __len__(self):
+              return len(self._itens)
+          def __getitem__(self, i):
+              valor = self._itens[i]
+              self.leituras += len(valor) if isinstance(i, slice) else 1
+              return valor
+
+      def avaliar(numeros, alvo):
+          if isinstance(numeros, int):
+              numeros = list(range(numeros))
+          lista = ListaContada(numeros)
+          par = par_com_soma(lista, alvo)
+          return {"par": par, "economico": lista.leituras <= 2 * len(numeros)}
+    entrypoint: avaliar
+    tests:
+      - {name: caso do enunciado, args: [[4, 9, 1, 6], 10], expected: {par: [1, 2], economico: true}, tolerance: null, hidden: false}
+      - {name: sem par em mil números, args: [1000, -1], expected: {par: null, economico: true}, tolerance: null, hidden: false}
+      - {name: não usa o mesmo item duas vezes, args: [[5, 1, 3], 10], expected: {par: null, economico: true}, tolerance: null, hidden: true}
+      - {name: negativos, args: [[-3, 8, 2, 3], 0], expected: {par: [0, 3], economico: true}, tolerance: null, hidden: true}
+      - {name: par no fim de dois mil números, args: [2000, 3997], expected: {par: [1998, 1999], economico: true}, tolerance: null, hidden: true}
+    hints:
+      - "Ao olhar para um número, que outro completaria o alvo? Você já passou por ele?"
+      - "Guarde em um dicionário o índice de cada número já visto."
+      - "Consulte o dicionário antes de guardar o número atual, para não combiná-lo consigo."
+    reference_solution: |
+      def par_com_soma(numeros, alvo):
+          vistos = {}
+          for j in range(len(numeros)):
+              n = numeros[j]
+              if alvo - n in vistos:
+                  return [vistos[alvo - n], j]
+              vistos[n] = j
+          return None
+
+      class ListaContada:
+          def __init__(self, itens):
+              self._itens, self.leituras = itens, 0
+          def __len__(self):
+              return len(self._itens)
+          def __getitem__(self, i):
+              valor = self._itens[i]
+              self.leituras += len(valor) if isinstance(i, slice) else 1
+              return valor
+
+      def avaliar(numeros, alvo):
+          if isinstance(numeros, int):
+              numeros = list(range(numeros))
+          lista = ListaContada(numeros)
+          par = par_com_soma(lista, alvo)
+          return {"par": par, "economico": lista.leituras <= 2 * len(numeros)}
+    solution_explanation: |
+      Em vez de procurar o complemento percorrendo a lista, pergunta-se ao dicionário, com custo constante em
+      média. O total cai de $O(n^2)$ para $O(n)$, em troca de $O(n)$ de memória. Como a varredura avança em
+      `j`, o primeiro par encontrado é o de menor `j`.
+  - slug: busca-binaria
+    title: Onde inserir?
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Escreva `posicao(valores, alvo)`, que devolve o primeiro índice em que `alvo` poderia ser inserido para
+      manter a lista **ordenada** em ordem crescente. Se o alvo já existe, é o índice da primeira ocorrência.
+
+      O avaliador conta as leituras e exige no máximo $\lceil \log_2(n + 1) \rceil$.
+    constraints:
+      - Não use o módulo `bisect`
+      - Edite somente `posicao`
+    examples:
+      - input: "avaliar([10, 20, 20, 30], 20)"
+        output: "{'posicao': 1, 'economico': True}"
+        explanation: "A primeira ocorrência está no índice 1."
+    starter_code: |
+      import math
+
+      def posicao(valores, alvo):
+          for i in range(len(valores)):
+              if valores[i] >= alvo:
+                  return i
+          return len(valores)
+
+      class ListaContada:
+          def __init__(self, itens):
+              self._itens, self.leituras = itens, 0
+          def __len__(self):
+              return len(self._itens)
+          def __getitem__(self, i):
+              valor = self._itens[i]
+              self.leituras += len(valor) if isinstance(i, slice) else 1
+              return valor
+
+      def avaliar(valores, alvo):
+          if isinstance(valores, int):
+              valores = list(range(valores))
+          lista = ListaContada(valores)
+          p = posicao(lista, alvo)
+          return {"posicao": p, "economico": lista.leituras <= math.ceil(math.log2(len(valores) + 1))}
+    entrypoint: avaliar
+    tests:
+      - {name: primeira ocorrência, args: [[10, 20, 20, 30], 20], expected: {posicao: 1, economico: true}, tolerance: null, hidden: false}
+      - {name: maior que todos, args: [[1, 2, 3], 9], expected: {posicao: 3, economico: true}, tolerance: null, hidden: false}
+      - {name: lista vazia, args: [[], 5], expected: {posicao: 0, economico: true}, tolerance: null, hidden: true}
+      - {name: menor que todos, args: [[4, 5, 6, 7], 0], expected: {posicao: 0, economico: true}, tolerance: null, hidden: true}
+      - {name: cem mil itens, args: [100000, 77777], expected: {posicao: 77777, economico: true}, tolerance: null, hidden: true}
+    hints:
+      - "A resposta vai de 0 até `len(valores)`, incluindo os dois extremos."
+      - "Se `valores[meio] < alvo`, a resposta está depois do meio. Senão, é o meio ou antes."
+    reference_solution: |
+      import math
+
+      def posicao(valores, alvo):
+          inicio, fim = 0, len(valores)
+          while inicio < fim:
+              meio = (inicio + fim) // 2
+              if valores[meio] < alvo:
+                  inicio = meio + 1
+              else:
+                  fim = meio
+          return inicio
+
+      class ListaContada:
+          def __init__(self, itens):
+              self._itens, self.leituras = itens, 0
+          def __len__(self):
+              return len(self._itens)
+          def __getitem__(self, i):
+              valor = self._itens[i]
+              self.leituras += len(valor) if isinstance(i, slice) else 1
+              return valor
+
+      def avaliar(valores, alvo):
+          if isinstance(valores, int):
+              valores = list(range(valores))
+          lista = ListaContada(valores)
+          p = posicao(lista, alvo)
+          return {"posicao": p, "economico": lista.leituras <= math.ceil(math.log2(len(valores) + 1))}
+    solution_explanation: |
+      Há `n + 1` respostas possíveis, e cada leitura elimina metade delas. Não parar ao encontrar um valor igual
+      garante a primeira ocorrência. Tudo depende de a lista estar ordenada: em uma lista fora de ordem, o
+      resultado não significa nada, e nenhum erro avisa.
+  - slug: ordem-de-instalacao
+    title: A ordem das dependências
+    difficulty: hard
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Um instalador precisa colocar as dependências antes de quem as usa. Escreva `ordem(dependencias)`, em que
+      `dependencias` leva cada pacote à lista dos pacotes de que ele precisa.
+
+      Devolva uma ordem válida. Sempre que mais de um pacote estiver pronto, escolha o primeiro em ordem
+      alfabética. Se houver dependência circular, devolva `None`.
+    constraints:
+      - Um pacote pode aparecer só como dependência, sem ter entrada própria; nesse caso, ele não precisa de nada
+    examples:
+      - input: "ordem({'modelo': ['vetor', 'dados'], 'dados': ['vetor']})"
+        output: "['vetor', 'dados', 'modelo']"
+        explanation: "vetor não depende de ninguém, dados precisa de vetor e modelo precisa dos dois."
+    starter_code: |
+      def ordem(dependencias):
+          faltam = {}
+          # 1. registre todos os pacotes, inclusive os que só aparecem como dependência
+          # 2. instale repetidamente o primeiro que estiver pronto
+          return list(faltam)
+    entrypoint: ordem
+    tests:
+      - {name: caso do enunciado, args: [{modelo: [vetor, dados], dados: [vetor]}], expected: [vetor, dados, modelo], tolerance: null, hidden: false}
+      - {name: ciclo, args: [{a: [b], b: [c], c: [a]}], expected: null, tolerance: null, hidden: false}
+      - {name: sem pacotes, args: [{}], expected: [], tolerance: null, hidden: true}
+      - {name: desempate alfabético, args: [{c: [], a: [], b: [a]}], expected: [a, b, c], tolerance: null, hidden: true}
+      - {name: ciclo em parte do grafo, args: [{x: [], a: [b], b: [a]}], expected: null, tolerance: null, hidden: true}
+      - {name: forma de losango, args: [{topo: [esq, dir], esq: [base], dir: [base]}], expected: [base, dir, esq, topo], tolerance: null, hidden: true}
+    hints:
+      - "Mantenha, para cada pacote, o conjunto do que ainda falta instalar."
+      - "Um pacote está pronto quando esse conjunto fica vazio."
+      - "Se restam pacotes e nenhum está pronto, há um ciclo."
+    reference_solution: |
+      def ordem(dependencias):
+          faltam = {p: set(ds) for p, ds in dependencias.items()}
+          for ds in dependencias.values():
+              for d in ds:
+                  faltam.setdefault(d, set())
+          resultado = []
+          while faltam:
+              prontos = [p for p, ds in faltam.items() if not ds]
+              if not prontos:
+                  return None
+              escolhido = min(prontos)
+              resultado.append(escolhido)
+              del faltam[escolhido]
+              for ds in faltam.values():
+                  ds.discard(escolhido)
+          return resultado
+    solution_explanation: |
+      É uma ordenação topológica. A cada volta, alguém sem pendências sai do grafo e libera quem dependia dele.
+      Não haver ninguém pronto enquanto restam pacotes é a própria definição de ciclo. A mesma ideia decide a
+      ordem dos módulos desta plataforma e a ordem de cálculo na retropropagação.
+  - slug: versao-compativel
+    title: Esta versão serve?
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Escreva `escolher(disponiveis, regra)`, que devolve a **maior** versão que satisfaz a regra, ou `None`.
+
+      Versões têm três números, como `"2.10.0"`. A regra é uma lista de condições separadas por vírgula, todas
+      obrigatórias, com os operadores `>=`, `<=`, `==`, `!=`, `>` e `<`. Exemplo: `">=2.0.0,<3.0.0"`.
+    constraints:
+      - Pode haver espaços em volta das condições
+      - Toda versão tem exatamente três números
+    examples:
+      - input: "escolher(['2.9.0', '2.10.0', '3.0.0'], '>=2.0.0,<3.0.0')"
+        output: "'2.10.0'"
+        explanation: "Como versão, 2.10 é maior que 2.9, embora a ordem alfabética diga o contrário."
+    starter_code: |
+      def numeros(versao):
+          return versao              # comparar como texto engana: '2.9' > '2.10'
+
+      def escolher(disponiveis, regra):
+          return None
+    entrypoint: escolher
+    tests:
+      - {name: caso do enunciado, args: [["2.9.0", "2.10.0", "3.0.0"], ">=2.0.0,<3.0.0"], expected: "2.10.0", tolerance: null, hidden: false}
+      - {name: nenhuma serve, args: [["1.0.0"], ">1.0.0"], expected: null, tolerance: null, hidden: false}
+      - {name: exclusão de uma versão, args: [["1.2.0", "1.2.1", "1.1.9"], ">=1.0.0, !=1.2.1"], expected: "1.2.0", tolerance: null, hidden: true}
+      - {name: versão exata, args: [["1.0.0", "1.0.10", "1.0.2"], "==1.0.2"], expected: "1.0.2", tolerance: null, hidden: true}
+      - {name: limite incluído, args: [["0.9.0", "0.10.0", "0.11.0"], "<=0.10.0"], expected: "0.10.0", tolerance: null, hidden: true}
+    hints:
+      - "Uma tupla de inteiros compara na ordem certa: `(2, 9, 0) < (2, 10, 0)`."
+      - "Procure os operadores de dois caracteres antes dos de um, ou `>=` será lido como `>`."
+      - "O módulo `operator` tem funções para cada comparação."
+    reference_solution: |
+      import operator
+
+      OPERADORES = [(">=", operator.ge), ("<=", operator.le), ("==", operator.eq),
+                    ("!=", operator.ne), (">", operator.gt), ("<", operator.lt)]
+
+      def numeros(versao):
+          return tuple(int(n) for n in versao.strip().split("."))
+
+      def satisfaz(versao, condicao):
+          condicao = condicao.strip()
+          for simbolo, comparar in OPERADORES:
+              if condicao.startswith(simbolo):
+                  return comparar(numeros(versao), numeros(condicao[len(simbolo):]))
+          raise ValueError(f"condição inválida: {condicao!r}")
+
+      def escolher(disponiveis, regra):
+          validas = [v for v in disponiveis
+                     if all(satisfaz(v, c) for c in regra.split(","))]
+          return max(validas, key=numeros, default=None)
+    solution_explanation: |
+      Converter para tupla de inteiros resolve a ordem. A lista de operadores põe os de dois caracteres na frente,
+      para que `>=` não seja confundido com `>`. Instaladores reais tratam também versões preliminares e quantidades
+      diferentes de números.
+  - slug: resolver-caminho
+    title: Para onde este cd leva?
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Escreva `resolver(atual, caminho)`, que devolve o caminho absoluto a que se chega executando `cd caminho` a
+      partir da pasta `atual`, só pelo texto, sem consultar o disco.
+
+      - Caminho que começa com `/` é absoluto;
+      - `~` no início, sozinho ou seguido de `/`, é a pasta `/home/aluno`;
+      - `.` não muda nada e `..` sobe um nível; na raiz, `..` continua na raiz;
+      - barras repetidas valem por uma, e o resultado não termina em `/`, exceto a própria raiz.
+    constraints:
+      - Não use `os.path` nem `pathlib`
+      - "`atual` já é um caminho absoluto simples"
+    examples:
+      - input: "resolver('/home/aluno/projeto', '../dados/./bruto')"
+        output: "'/home/aluno/dados/bruto'"
+        explanation: "Sobe para /home/aluno e desce para dados e bruto."
+    starter_code: |
+      def resolver(atual, caminho):
+          partes = []
+          # percorra os pedaços do caminho como se fosse uma pilha de pastas
+          return "/" + "/".join(partes)
+    entrypoint: resolver
+    tests:
+      - {name: caso do enunciado, args: [/home/aluno/projeto, ../dados/./bruto], expected: /home/aluno/dados/bruto, tolerance: null, hidden: false}
+      - {name: absoluto ignora a pasta atual, args: [/home/aluno, /var/log], expected: /var/log, tolerance: null, hidden: false}
+      - {name: pasta pessoal, args: [/tmp, "~/treino"], expected: /home/aluno/treino, tolerance: null, hidden: false}
+      - {name: não passa da raiz, args: [/home, ../../../..], expected: /, tolerance: null, hidden: true}
+      - {name: barras repetidas, args: [/home, "aluno//dados/"], expected: /home/aluno/dados, tolerance: null, hidden: true}
+      - {name: til no meio é um nome comum, args: [/tmp, "a~/~b"], expected: "/tmp/a~/~b", tolerance: null, hidden: true}
+    hints:
+      - "Escolha o ponto de partida: a raiz, a pasta pessoal ou a pasta atual."
+      - "Uma lista funciona como pilha: um nome empilha, `..` desempilha, se houver o que desempilhar."
+      - "`split(\"/\")` gera pedaços vazios nas barras repetidas. Ignore-os, assim como o `.`."
+    reference_solution: |
+      def resolver(atual, caminho):
+          if caminho == "~" or caminho.startswith("~/"):
+              atual, caminho = "/home/aluno", caminho[1:].lstrip("/")
+          elif caminho.startswith("/"):
+              atual = "/"
+          partes = [p for p in atual.split("/") if p]
+          for pedaco in caminho.split("/"):
+              if pedaco in ("", "."):
+                  continue
+              if pedaco == "..":
+                  if partes:
+                      partes.pop()
+              else:
+                  partes.append(pedaco)
+          return "/" + "/".join(partes)
+    solution_explanation: |
+      Escolhido o ponto de partida, resta processar pedaços sobre uma pilha. Essa normalização também é uma defesa:
+      um programa que recebe nomes de arquivo de fora deve resolver os `..` e conferir se o resultado continua dentro
+      da pasta permitida. No disco real, atalhos simbólicos exigem ainda mais cuidado.
+  - slug: contar-como-no-shell
+    title: O encanamento por dentro
+    difficulty: easy
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Reproduza em Python o que faz o comando `grep FILTRO | sort | uniq -c | sort -rn | head -n N`, com uma diferença:
+      empates na contagem são resolvidos pela ordem alfabética da linha.
+
+      Escreva `mais_frequentes(linhas, filtro, n)`, que devolve uma lista de textos no formato `"contagem linha"`.
+    constraints:
+      - O filtro é um texto simples, e maiúsculas e minúsculas são diferentes
+    examples:
+      - input: "mais_frequentes(['ERRO rede', 'INFO ok', 'ERRO rede', 'ERRO disco'], 'ERRO', 2)"
+        output: "['2 ERRO rede', '1 ERRO disco']"
+        explanation: "Só entram as linhas que contêm o filtro."
+    starter_code: |
+      def mais_frequentes(linhas, filtro, n):
+          # filtrar, contar, ordenar, cortar, formatar
+          return linhas[:n]
+    entrypoint: mais_frequentes
+    tests:
+      - {name: caso do enunciado, args: [[ERRO rede, INFO ok, ERRO rede, ERRO disco], ERRO, 2], expected: [2 ERRO rede, 1 ERRO disco], tolerance: null, hidden: false}
+      - {name: nada corresponde, args: [[INFO ok], ERRO, 3], expected: [], tolerance: null, hidden: false}
+      - {name: empate alfabético, args: [[b, a, b, a, c], "", 2], expected: [2 a, 2 b], tolerance: null, hidden: true}
+      - {name: maiúsculas importam, args: [[erro, ERRO], erro, 5], expected: [1 erro], tolerance: null, hidden: true}
+    hints:
+      - "`collections.Counter` aceita um gerador com as linhas filtradas."
+      - "É o mesmo critério de ordenação do desafio de termos frequentes."
+    reference_solution: |
+      from collections import Counter
+
+      def mais_frequentes(linhas, filtro, n):
+          contagem = Counter(linha for linha in linhas if filtro in linha)
+          ordenadas = sorted(contagem.items(), key=lambda par: (-par[1], par[0]))
+          return [f"{total} {linha}" for linha, total in ordenadas[:n]]
+    solution_explanation: |
+      Cada programa do encanamento corresponde a um passo: filtro, contagem, ordenação e corte. No shell, o primeiro
+      `sort` existe porque `uniq` só enxerga repetições vizinhas. O dicionário dispensa essa etapa.
+  - slug: estado-dos-arquivos
+    title: O que o git status enxerga
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Represente os três lugares do Git por dicionários de nome de arquivo para conteúdo: `foto` (último commit),
+      `preparacao` e `pasta`. Escreva `estado(foto, preparacao, pasta)`, que devolve
+
+      `{"preparados": [...], "nao_preparados": [...], "nao_rastreados": [...]}`
+
+      - **preparados**: diferem entre `foto` e `preparacao`, seja por novidade, alteração ou remoção;
+      - **não preparados**: estão na `preparacao` e foram alterados ou removidos na `pasta`;
+      - **não rastreados**: estão na `pasta` e não na `preparacao`.
+
+      Cada lista vem em ordem alfabética. Um arquivo pode aparecer em mais de uma.
+    constraints:
+      - Não altere os dicionários recebidos
+    examples:
+      - input: "estado({'a': '1'}, {'a': '2'}, {'a': '3', 'b': '1'})"
+        output: "{'preparados': ['a'], 'nao_preparados': ['a'], 'nao_rastreados': ['b']}"
+        explanation: "O arquivo a foi preparado e depois editado de novo, portanto aparece nas duas listas."
+    starter_code: |
+      def estado(foto, preparacao, pasta):
+          preparados = []
+          nao_preparados = []
+          nao_rastreados = []
+          return {"preparados": preparados, "nao_preparados": nao_preparados,
+                  "nao_rastreados": nao_rastreados}
+    entrypoint: estado
+    tests:
+      - {name: caso do enunciado, args: [{a: "1"}, {a: "2"}, {a: "3", b: "1"}], expected: {preparados: [a], nao_preparados: [a], nao_rastreados: [b]}, tolerance: null, hidden: false}
+      - {name: tudo limpo, args: [{a: "1"}, {a: "1"}, {a: "1"}], expected: {preparados: [], nao_preparados: [], nao_rastreados: []}, tolerance: null, hidden: false}
+      - {name: apagado só na pasta, args: [{a: "1"}, {a: "1"}, {}], expected: {preparados: [], nao_preparados: [a], nao_rastreados: []}, tolerance: null, hidden: true}
+      - {name: remoção preparada, args: [{a: "1", b: "1"}, {b: "1"}, {b: "1"}], expected: {preparados: [a], nao_preparados: [], nao_rastreados: []}, tolerance: null, hidden: true}
+      - {name: removido da preparação e mantido na pasta, args: [{a: "1"}, {}, {a: "1"}], expected: {preparados: [a], nao_preparados: [], nao_rastreados: [a]}, tolerance: null, hidden: true}
+      - {name: arquivo novo e vazio preparado, args: [{}, {z: "", c: "1"}, {z: "", c: "1"}], expected: {preparados: [c, z], nao_preparados: [], nao_rastreados: []}, tolerance: null, hidden: true}
+    hints:
+      - "`foto.keys() | preparacao.keys()` reúne os nomes dos dois lugares."
+      - "`dicionario.get(nome)` devolve `None` para ausentes, o que torna a remoção uma diferença como as outras."
+      - "Um arquivo vazio tem conteúdo `\"\"`, que é diferente de não existir."
+    reference_solution: |
+      def estado(foto, preparacao, pasta):
+          preparados = sorted(n for n in foto.keys() | preparacao.keys()
+                              if foto.get(n) != preparacao.get(n))
+          nao_preparados = sorted(n for n in preparacao if pasta.get(n) != preparacao[n])
+          nao_rastreados = sorted(pasta.keys() - preparacao.keys())
+          return {"preparados": preparados, "nao_preparados": nao_preparados,
+                  "nao_rastreados": nao_rastreados}
+    solution_explanation: |
+      São duas comparações independentes: foto com preparação e preparação com pasta. Por isso o mesmo arquivo pode
+      aparecer nas duas listas, o que costuma confundir quem começa. O Git compara códigos calculados a partir do
+      conteúdo, em vez dos textos inteiros.
+  - slug: base-comum
+    title: Onde as histórias se separaram
+    difficulty: hard
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Em `pais`, cada commit aponta para a lista dos seus pais: nenhum, um ou, em uma junção, dois. Escreva
+      `bases(pais, a, b)`, que devolve, em ordem alfabética, as **melhores bases comuns** de `a` e `b`: os ancestrais
+      comuns que não são ancestrais de outro ancestral comum.
+
+      Considere que cada commit é ancestral de si mesmo. Sem ancestral comum, devolva lista vazia.
+    constraints:
+      - A história não tem ciclos
+    examples:
+      - input: "bases({'A': [], 'B': ['A'], 'C': ['B'], 'D': ['B']}, 'C', 'D')"
+        output: "['B']"
+        explanation: "A também é comum, mas é ancestral de B, que está mais perto."
+    starter_code: |
+      def ancestrais(pais, commit):
+          """Conjunto com o commit e todos os que vieram antes dele."""
+          return {commit}
+
+      def bases(pais, a, b):
+          comuns = ancestrais(pais, a) & ancestrais(pais, b)
+          return sorted(comuns)
+    entrypoint: bases
+    tests:
+      - {name: caso do enunciado, args: [{A: [], B: [A], C: [B], D: [B]}, C, D], expected: [B], tolerance: null, hidden: false}
+      - {name: um é ancestral do outro, args: [{A: [], B: [A], C: [B]}, A, C], expected: [A], tolerance: null, hidden: false}
+      - {name: histórias sem relação, args: [{A: [], X: []}, A, X], expected: [], tolerance: null, hidden: true}
+      - {name: depois de uma junção, args: [{A: [], B: [A], C: [A], M: [B, C], D: [M], E: [C]}, D, E], expected: [C], tolerance: null, hidden: true}
+      - {name: junções cruzadas têm duas bases, args: [{A: [], B: [A], C: [A], P: [B, C], Q: [C, B]}, P, Q], expected: [B, C], tolerance: null, hidden: true}
+    hints:
+      - "Para achar os ancestrais, use uma pilha: tire um commit, marque-o e empilhe os pais dele."
+      - "Um candidato é descartado se estiver entre os ancestrais de outro candidato."
+    reference_solution: |
+      def ancestrais(pais, commit):
+          """Conjunto com o commit e todos os que vieram antes dele."""
+          vistos, pilha = set(), [commit]
+          while pilha:
+              atual = pilha.pop()
+              if atual not in vistos:
+                  vistos.add(atual)
+                  pilha.extend(pais[atual])
+          return vistos
+
+      def bases(pais, a, b):
+          comuns = ancestrais(pais, a) & ancestrais(pais, b)
+          return sorted(c for c in comuns
+                        if not any(c != outro and c in ancestrais(pais, outro) for outro in comuns))
+    solution_explanation: |
+      A interseção dos ancestrais traz todos os pontos comuns, e o filtro deixa só os mais recentes. Em geral sobra um,
+      que o Git usa como referência para decidir o que cada lado mudou. Junções cruzadas podem deixar dois, e o Git tem
+      uma estratégia própria para esse caso.
+  - slug: plano-de-tentativas
+    title: Repetir, desistir ou esperar
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Escreva `executar(metodo, respostas, maximo)`, que simula as tentativas de uma chamada HTTP. `respostas` traz o que
+      o servidor devolveria em cada tentativa: um status ou `None`, quando nenhuma resposta chegou.
+
+      Regras:
+
+      - 2xx: termina com resultado `"sucesso"`;
+      - 429: pode repetir com qualquer método;
+      - 502, 503, 504 e `None`: pode repetir apenas com `GET`, `PUT` e `DELETE`;
+      - qualquer outro status: não repete.
+
+      Sem poder repetir, ou ao atingir `maximo` tentativas, o resultado é `"falha"`. Antes de cada **nova** tentativa,
+      espera-se 1, 2, 4, 8... segundos, com teto de 30.
+
+      Devolva `{"resultado": ..., "tentativas": ..., "esperas": [...]}`.
+    constraints:
+      - "`respostas` tem ao menos `maximo` itens, e `maximo` é ao menos 1"
+      - Não espere de verdade, apenas registre os segundos
+    examples:
+      - input: "executar('GET', [503, None, 200], 5)"
+        output: "{'resultado': 'sucesso', 'tentativas': 3, 'esperas': [1, 2]}"
+        explanation: "Duas falhas temporárias em um GET, com uma espera depois de cada uma."
+    starter_code: |
+      def executar(metodo, respostas, maximo):
+          esperas = []
+          status = respostas[0]
+          return {"resultado": "falha", "tentativas": 1, "esperas": esperas}
+    entrypoint: executar
+    tests:
+      - {name: caso do enunciado, args: [GET, [503, null, 200, 200, 200], 5], expected: {resultado: sucesso, tentativas: 3, esperas: [1, 2]}, tolerance: null, hidden: false}
+      - {name: erro do cliente não se repete, args: [GET, [404, 200], 2], expected: {resultado: falha, tentativas: 1, esperas: []}, tolerance: null, hidden: false}
+      - {name: POST sem resposta não se repete, args: [POST, [null, 200], 2], expected: {resultado: falha, tentativas: 1, esperas: []}, tolerance: null, hidden: false}
+      - {name: POST com 429 se repete, args: [POST, [429, 201], 2], expected: {resultado: sucesso, tentativas: 2, esperas: [1]}, tolerance: null, hidden: true}
+      - {name: não espera depois da última, args: [PUT, [503, 503, 503], 3], expected: {resultado: falha, tentativas: 3, esperas: [1, 2]}, tolerance: null, hidden: true}
+      - {name: teto da espera, args: [GET, [503, 503, 503, 503, 503, 503, 200], 7], expected: {resultado: sucesso, tentativas: 7, esperas: [1, 2, 4, 8, 16, 30]}, tolerance: null, hidden: true}
+      - {name: erro 500 não está na lista, args: [GET, [500, 200], 2], expected: {resultado: falha, tentativas: 1, esperas: []}, tolerance: null, hidden: true}
+    hints:
+      - "Separe a decisão em uma função: dado o método e o status, pode repetir?"
+      - "A espera existe entre tentativas. Com três tentativas, há no máximo duas esperas."
+      - "Cuidado ao comparar faixas quando o status é `None`."
+    reference_solution: |
+      def pode_repetir(metodo, status):
+          if status == 429:
+              return True
+          return status in (None, 502, 503, 504) and metodo in ("GET", "PUT", "DELETE")
+
+      def executar(metodo, respostas, maximo):
+          esperas = []
+          for tentativa in range(maximo):
+              status = respostas[tentativa]
+              if status is not None and 200 <= status < 300:
+                  return {"resultado": "sucesso", "tentativas": tentativa + 1, "esperas": esperas}
+              ultima = tentativa == maximo - 1
+              if ultima or not pode_repetir(metodo, status):
+                  return {"resultado": "falha", "tentativas": tentativa + 1, "esperas": esperas}
+              esperas.append(min(30, 2 ** tentativa))
+    solution_explanation: |
+      A decisão não depende da rede, por isso pôde ser testada com uma lista de respostas. Verificar a última tentativa
+      antes de registrar a espera evita aguardar à toa. Em produção, acrescente um pouco de acaso à espera e respeite o
+      cabeçalho `Retry-After`.
+  - slug: cliente-de-servidor-local
+    title: Um cliente para um servidor de verdade
+    difficulty: medium
+    runtime: local
+    packages: []
+    required: false
+    statement: |
+      Este exercício roda **no seu computador**, porque usa conexões de rede de verdade, ainda que só dentro da sua
+      máquina.
+
+      1. Salve o código inicial em `cliente.py`.
+      2. Complete a função `buscar_todos(base, limite)`. O servidor entrega os itens em páginas: `GET /itens?pagina=1`
+         responde `{"itens": [...], "proxima": 2}`, e `proxima` é `null` na última. Junte os itens de todas as páginas.
+      3. Se uma página responder com erro 4xx ou 5xx, devolva `None`.
+      4. No fim do arquivo, acrescente `print(avaliar([["a", "b"], ["c"]], None))` e rode `python cliente.py`.
+      5. Confira contra o exemplo e depois experimente os demais casos de teste.
+
+      A função `avaliar(paginas, pagina_com_erro)`, já pronta, sobe o servidor em uma porta livre de `127.0.0.1`, chama
+      o seu cliente e encerra o servidor.
+    constraints:
+      - Use só a biblioteca padrão
+      - Passe `timeout=limite` em toda chamada
+      - Não suponha o número de páginas
+    examples:
+      - input: "avaliar([['a', 'b'], ['c']], None)"
+        output: "['a', 'b', 'c']"
+        explanation: "Foram duas requisições, e a segunda veio com proxima igual a null."
+    starter_code: |
+      import json
+      import threading
+      import urllib.error
+      import urllib.request
+      from http.server import BaseHTTPRequestHandler, HTTPServer
+      from urllib.parse import parse_qs, urlparse
+
+      def buscar_todos(base, limite):
+          itens = []
+          # siga as páginas até "proxima" ser None
+          return itens
+
+      def avaliar(paginas, pagina_com_erro):
+          class Servidor(BaseHTTPRequestHandler):
+              def do_GET(self):
+                  n = int(parse_qs(urlparse(self.path).query).get("pagina", ["1"])[0])
+                  existe = 1 <= n <= len(paginas)
+                  status = 500 if n == pagina_com_erro else 200 if existe else 404
+                  dados = {"erro": status}
+                  if status == 200:
+                      dados = {"itens": paginas[n - 1], "proxima": n + 1 if n < len(paginas) else None}
+                  corpo = json.dumps(dados).encode("utf-8")
+                  self.send_response(status)
+                  self.send_header("Content-Length", str(len(corpo)))
+                  self.end_headers()
+                  self.wfile.write(corpo)
+
+              def log_message(self, *args):
+                  pass
+
+          servidor = HTTPServer(("127.0.0.1", 0), Servidor)
+          threading.Thread(target=servidor.serve_forever, daemon=True).start()
+          try:
+              return buscar_todos(f"http://127.0.0.1:{servidor.server_port}", 3.0)
+          finally:
+              servidor.shutdown()
+              servidor.server_close()
+    entrypoint: avaliar
+    tests:
+      - {name: duas páginas, args: [[[a, b], [c]], null], expected: [a, b, c], tolerance: null, hidden: false}
+      - {name: uma página vazia, args: [[[]], null], expected: [], tolerance: null, hidden: false}
+      - {name: página vazia no meio, args: [[[a], [], [b]], null], expected: [a, b], tolerance: null, hidden: true}
+      - {name: erro na segunda página, args: [[[a], [b], [c]], 2], expected: null, tolerance: null, hidden: true}
+    hints:
+      - "Comece com `pagina = 1` e repita enquanto `pagina is not None`."
+      - "`urlopen` levanta `urllib.error.HTTPError` nos códigos 4xx e 5xx."
+      - "Uma página vazia não significa fim. Quem decide é `proxima`."
+    reference_solution: |
+      import json
+      import threading
+      import urllib.error
+      import urllib.request
+      from http.server import BaseHTTPRequestHandler, HTTPServer
+      from urllib.parse import parse_qs, urlencode, urlparse
+
+      def buscar_todos(base, limite):
+          itens, pagina = [], 1
+          while pagina is not None:
+              url = f"{base}/itens?{urlencode({'pagina': pagina})}"
+              try:
+                  with urllib.request.urlopen(url, timeout=limite) as resposta:
+                      dados = json.loads(resposta.read())
+              except urllib.error.HTTPError as erro:
+                  erro.close()
+                  return None
+              itens.extend(dados["itens"])
+              pagina = dados["proxima"]
+          return itens
+
+      def avaliar(paginas, pagina_com_erro):
+          class Servidor(BaseHTTPRequestHandler):
+              def do_GET(self):
+                  n = int(parse_qs(urlparse(self.path).query).get("pagina", ["1"])[0])
+                  existe = 1 <= n <= len(paginas)
+                  status = 500 if n == pagina_com_erro else 200 if existe else 404
+                  dados = {"erro": status}
+                  if status == 200:
+                      dados = {"itens": paginas[n - 1], "proxima": n + 1 if n < len(paginas) else None}
+                  corpo = json.dumps(dados).encode("utf-8")
+                  self.send_response(status)
+                  self.send_header("Content-Length", str(len(corpo)))
+                  self.end_headers()
+                  self.wfile.write(corpo)
+
+              def log_message(self, *args):
+                  pass
+
+          servidor = HTTPServer(("127.0.0.1", 0), Servidor)
+          threading.Thread(target=servidor.serve_forever, daemon=True).start()
+          try:
+              return buscar_todos(f"http://127.0.0.1:{servidor.server_port}", 3.0)
+          finally:
+              servidor.shutdown()
+              servidor.server_close()
+    solution_explanation: |
+      O laço é guiado pelo que o servidor informa, e não por uma suposição sobre a quantidade de páginas. Devolver `None`
+      em caso de erro evita entregar uma lista parcial como se fosse completa. Em um cliente real, combine isto com a
+      política de repetição do outro desafio.
+  - slug: resumo-por-grupo
+    title: Resumo honesto por grupo
+    difficulty: medium
+    runtime: pyodide
+    packages: [pandas]
+    required: true
+    statement: |
+      Escreva `resumir(registros)`, que recebe uma lista de dicionários com `modelo` e `nota`, em que a nota pode ser
+      `None`. Devolva uma lista de dicionários, um por modelo, com:
+
+      - `modelo`;
+      - `media`: média das notas presentes, ou `None` se todas faltarem;
+      - `avaliadas`: quantas notas presentes;
+      - `total`: quantas linhas.
+
+      Ordene pela maior média. Modelos sem média ficam no fim, e empates seguem a ordem alfabética.
+    constraints:
+      - Use `groupby`, sem percorrer as linhas da tabela
+      - Há sempre ao menos um registro
+    examples:
+      - input: "resumir([{'modelo': 'A', 'nota': 8}, {'modelo': 'B', 'nota': None}, {'modelo': 'A', 'nota': None}])"
+        output: "[{'modelo': 'A', 'media': 8.0, 'avaliadas': 1, 'total': 2}, {'modelo': 'B', 'media': None, 'avaliadas': 0, 'total': 1}]"
+        explanation: "B aparece no resultado mesmo sem nenhuma nota."
+    starter_code: |
+      import pandas as pd
+
+      def resumir(registros):
+          df = pd.DataFrame(registros)
+          df["nota"] = df["nota"].astype(float)
+          # agrupe, agregue com nomes, ordene e troque nan por None
+          return []
+    entrypoint: resumir
+    tests:
+      - {name: caso do enunciado, args: [[{modelo: A, nota: 8}, {modelo: B, nota: null}, {modelo: A, nota: null}]], expected: [{modelo: A, media: 8.0, avaliadas: 1, total: 2}, {modelo: B, media: null, avaliadas: 0, total: 1}], tolerance: 1.0e-9, hidden: false}
+      - {name: ordena pela média, args: [[{modelo: A, nota: 5}, {modelo: B, nota: 9}, {modelo: B, nota: 8}]], expected: [{modelo: B, media: 8.5, avaliadas: 2, total: 2}, {modelo: A, media: 5.0, avaliadas: 1, total: 1}], tolerance: 1.0e-9, hidden: false}
+      - {name: empate alfabético, args: [[{modelo: Z, nota: 7}, {modelo: C, nota: 7}]], expected: [{modelo: C, media: 7.0, avaliadas: 1, total: 1}, {modelo: Z, media: 7.0, avaliadas: 1, total: 1}], tolerance: 1.0e-9, hidden: true}
+      - {name: todas ausentes, args: [[{modelo: B, nota: null}, {modelo: A, nota: null}]], expected: [{modelo: A, media: null, avaliadas: 0, total: 1}, {modelo: B, media: null, avaliadas: 0, total: 1}], tolerance: null, hidden: true}
+      - {name: zero é uma nota, args: [[{modelo: A, nota: 0}, {modelo: A, nota: 4}]], expected: [{modelo: A, media: 2.0, avaliadas: 2, total: 2}], tolerance: 1.0e-9, hidden: true}
+    hints:
+      - "`count` conta as notas presentes e `size` conta as linhas."
+      - "`sort_values` aceita várias colunas e uma direção para cada uma. Os ausentes já vão para o fim."
+      - "`nan` não é igual a nada, nem a si mesmo. Use `pd.isna` para trocá-lo por `None`."
+    reference_solution: |
+      import pandas as pd
+
+      def resumir(registros):
+          df = pd.DataFrame(registros)
+          df["nota"] = df["nota"].astype(float)
+          r = df.groupby("modelo").agg(
+              media=("nota", "mean"), avaliadas=("nota", "count"), total=("nota", "size"))
+          r = r.reset_index().sort_values(["media", "modelo"], ascending=[False, True])
+          saida = r.to_dict("records")
+          for linha in saida:
+              if pd.isna(linha["media"]):
+                  linha["media"] = None
+          return saida
+    solution_explanation: |
+      Dividir, aplicar e combinar em uma expressão, com colunas que se explicam. Mostrar `avaliadas` ao lado de `total`
+      permite ao leitor desconfiar de uma média feita com poucas notas. O laço final percorre o resumo, que tem uma linha
+      por modelo, e não os dados.
+  - slug: limpar-tabela
+    title: Limpar e prestar contas
+    difficulty: medium
+    runtime: pyodide
+    packages: [pandas]
+    required: false
+    statement: |
+      Escreva `limpar(registros)`, que recebe dicionários com `cidade` e `temp`, ambos textos ou `None`, e devolve
+      `{"linhas": [...], "relatorio": {...}}`. Aplique nesta ordem:
+
+      1. remova os espaços das pontas de `cidade` e use a primeira letra de cada palavra em maiúscula (`str.title`);
+      2. converta `temp` em número; o que não for número vira ausente;
+      3. descarte linhas com `cidade` ou `temp` ausente;
+      4. descarte linhas repetidas, mantendo a primeira.
+
+      `linhas` são os registros finais, na ordem original. `relatorio` traz `lidas`, `ausentes` (descartadas no passo 3) e
+      `repetidas` (descartadas no passo 4).
+    constraints:
+      - Sem laço sobre as linhas
+      - Há sempre ao menos um registro, e nenhuma cidade é um texto vazio
+    examples:
+      - input: "limpar([{'cidade': ' recife', 'temp': '30'}, {'cidade': 'Recife', 'temp': '30.0'}])"
+        output: "{'linhas': [{'cidade': 'Recife', 'temp': 30.0}], 'relatorio': {'lidas': 2, 'ausentes': 0, 'repetidas': 1}}"
+        explanation: "Só depois da limpeza as duas linhas ficam iguais."
+    starter_code: |
+      import pandas as pd
+
+      def limpar(registros):
+          df = pd.DataFrame(registros)
+          relatorio = {"lidas": len(df), "ausentes": 0, "repetidas": 0}
+          # conte as linhas antes e depois de cada descarte
+          return {"linhas": df.to_dict("records"), "relatorio": relatorio}
+    entrypoint: limpar
+    tests:
+      - {name: repetida só depois de limpar, args: [[{cidade: " recife", temp: "30"}, {cidade: Recife, temp: "30.0"}]], expected: {linhas: [{cidade: Recife, temp: 30.0}], relatorio: {lidas: 2, ausentes: 0, repetidas: 1}}, tolerance: 1.0e-9, hidden: false}
+      - {name: número por extenso, args: [[{cidade: natal, temp: trinta}, {cidade: belém, temp: "28.5"}]], expected: {linhas: [{cidade: Belém, temp: 28.5}], relatorio: {lidas: 2, ausentes: 1, repetidas: 0}}, tolerance: 1.0e-9, hidden: false}
+      - {name: cidade ausente, args: [[{cidade: null, temp: "10"}, {cidade: são paulo, temp: "-1"}]], expected: {linhas: [{cidade: São Paulo, temp: -1.0}], relatorio: {lidas: 2, ausentes: 1, repetidas: 0}}, tolerance: 1.0e-9, hidden: true}
+      - {name: nada sobra, args: [[{cidade: a, temp: null}, {cidade: a, temp: x}]], expected: {linhas: [], relatorio: {lidas: 2, ausentes: 2, repetidas: 0}}, tolerance: null, hidden: true}
+      - {name: mesma cidade com outra temperatura fica, args: [[{cidade: a, temp: "1"}, {cidade: a, temp: "2"}, {cidade: a, temp: "1"}]], expected: {linhas: [{cidade: A, temp: 1.0}, {cidade: A, temp: 2.0}], relatorio: {lidas: 3, ausentes: 0, repetidas: 1}}, tolerance: 1.0e-9, hidden: true}
+    hints:
+      - "`.str.strip().str.title()` preserva os ausentes."
+      - "`pd.to_numeric(coluna, errors=\"coerce\")` transforma o que não é número em ausente."
+      - "A quantidade descartada é a diferença entre dois `len`."
+    reference_solution: |
+      import pandas as pd
+
+      def limpar(registros):
+          df = pd.DataFrame(registros)
+          lidas = len(df)
+          df["cidade"] = df["cidade"].str.strip().str.title()
+          df["temp"] = pd.to_numeric(df["temp"], errors="coerce").astype(float)
+          df = df.dropna(subset=["cidade", "temp"])
+          completas = len(df)
+          df = df.drop_duplicates()
+          return {
+              "linhas": df.to_dict("records"),
+              "relatorio": {"lidas": lidas, "ausentes": lidas - completas,
+                            "repetidas": completas - len(df)},
+          }
+    solution_explanation: |
+      A ordem dos passos muda o resultado: remover repetidas antes de limpar deixaria passar " recife" e "Recife". Contar
+      entre as etapas custa uma linha de código e permite explicar a diferença entre o arquivo recebido e a análise
+      entregue.

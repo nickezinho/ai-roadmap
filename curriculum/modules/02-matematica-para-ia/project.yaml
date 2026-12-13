@@ -1,0 +1,98 @@
+slug: laboratorio-otimizacao-probabilidade
+title: Laboratório interativo de otimização e probabilidade
+description: >-
+  Um laboratório com duas bancadas, uma de gradiente descendente e uma de Bayes, em que outra pessoa
+  altera parâmetros, prevê o resultado, observa o que acontece e entende por quê.
+motivation: >-
+  Quem consegue construir a visualização de um conceito não depende mais de decorá-lo. O laboratório
+  obriga você a ligar a fórmula, o código e a imagem, e deixa no portfólio algo que qualquer pessoa
+  pode experimentar.
+requirements:
+  - Bancada de otimização com ao menos três superfícies, entre elas uma parábola, um vale alongado e uma função com mais de um mínimo
+  - Controle de ponto inicial, taxa de aprendizado e número de passos, com o caminho desenhado sobre as curvas de nível e a curva de perda ao lado
+  - Gradientes escritos à mão e conferidos automaticamente por diferença central
+  - Diagnóstico do treino em palavras, distinguindo convergência, lentidão, oscilação e divergência
+  - Bancada de probabilidade com controle de priori, sensibilidade e alarme falso, mostrando a posteriori em número e em uma grade de pessoas
+  - Simulação com semente explícita que confirme a fórmula de Bayes, com a diferença observada
+  - Ao menos duas perguntas de previsão em cada bancada, feitas antes de mostrar o resultado
+architecture: |
+  Separe o modelo da interface:
+
+  - `otimizacao.py`: superfícies, gradientes, verificação numérica, descida e diagnóstico;
+  - `probabilidade.py`: posteriori por fórmula e por simulação;
+  - `visualizacao.py`: recebe resultados prontos e só desenha;
+  - `app` ou caderno interativo: liga os controles ao modelo;
+  - `tests/`: testes dos dois módulos de cálculo.
+
+  O cálculo é determinístico: mesmos parâmetros e mesma semente, mesmo resultado. A interface pode ser um
+  caderno com controles ou uma página local, à sua escolha, desde que o README explique como abrir.
+milestones:
+  - slug: nucleo-de-otimizacao
+    title: Núcleo de otimização
+    description: Implemente as superfícies, os gradientes e a descida, com a verificação numérica em vários pontos.
+  - slug: nucleo-de-probabilidade
+    title: Núcleo de probabilidade
+    description: Implemente a posteriori por fórmula e por simulação e mostre que a diferença diminui com mais amostras.
+  - slug: visualizacoes
+    title: Visualizações
+    description: Desenhe o caminho sobre as curvas de nível, a curva de perda e a grade de pessoas, com eixos e legendas claros.
+  - slug: interacao-e-previsao
+    title: Interação e previsão
+    description: Ligue os controles e acrescente as perguntas de previsão antes de cada resultado.
+  - slug: teste-com-pessoas
+    title: Teste com uma pessoa
+    description: Peça que alguém use o laboratório sem a sua ajuda, anote onde a pessoa travou e melhore um ponto.
+constraints:
+  - Os algoritmos são implementados por você; bibliotecas servem para arrays, gráficos e interface
+  - Toda simulação é identificada como simulação educacional
+  - Cores não são o único meio de transmitir informação
+  - Nenhum dado pessoal é coletado no teste com pessoas
+deliverables:
+  - Repositório com código, testes e README com capturas de tela
+  - Laboratório que abre localmente seguindo o README
+  - Três experimentos documentados, cada um com previsão, resultado e explicação
+  - Nota curta sobre o teste com uma pessoa e a melhoria feita
+testing:
+  - Gradientes analíticos comparados com a diferença central em pontos sorteados com semente fixa
+  - Descida na parábola comparada com o fator de contração previsto pela teoria
+  - Diagnóstico testado com uma taxa que converge, uma que oscila e uma que diverge
+  - Posteriori testada com teste inútil, priori 0, priori 1 e o exemplo de 1% com 90% e 5%
+  - Simulação comparada com a fórmula dentro de uma tolerância justificada pelo número de amostras
+metrics:
+  - Maior diferença entre gradiente analítico e numérico, por superfície
+  - Passos até a perda ficar abaixo de um limite, para cada taxa testada, com o mesmo ponto inicial
+  - Diferença entre simulação e fórmula para mil, dez mil e cem mil pessoas
+rubric:
+  - criterion: Correção matemática
+    weight: 35
+    levels:
+      - {score: 0, description: "Resultados errados ou sem verificação"}
+      - {score: 1, description: "Corretos no caso típico, com erros em extremos"}
+      - {score: 2, description: "Gradientes e probabilidades verificados por um segundo método"}
+      - {score: 3, description: "Verificação completa, com limites numéricos explicados"}
+  - criterion: Clareza da visualização
+    weight: 25
+    levels:
+      - {score: 0, description: "Gráficos ausentes ou ilegíveis"}
+      - {score: 1, description: "Gráficos sem eixos, legenda ou relação com os controles"}
+      - {score: 2, description: "Gráficos claros que respondem aos controles"}
+      - {score: 3, description: "Uma pessoa entende o fenômeno sem explicação do autor"}
+  - criterion: Interação e aprendizado
+    weight: 20
+    levels:
+      - {score: 0, description: "Sem interação"}
+      - {score: 1, description: "Controles sem orientação"}
+      - {score: 2, description: "Perguntas de previsão e diagnóstico em palavras"}
+      - {score: 3, description: "Melhorias feitas a partir do teste com uma pessoa"}
+  - criterion: Engenharia e documentação
+    weight: 20
+    levels:
+      - {score: 0, description: "Não abre seguindo as instruções"}
+      - {score: 1, description: "Abre, mas cálculo e interface estão misturados"}
+      - {score: 2, description: "Cálculo separado, testado e documentado"}
+      - {score: 3, description: "Inclui medições, decisões justificadas e limitações conhecidas"}
+extensions:
+  - Acrescentar momento e comparar o número de passos no vale alongado
+  - Simular minilotes em uma regressão linear e mostrar o ruído do caminho
+  - Encadear várias evidências na bancada de Bayes e mostrar a evolução da crença
+estimated_hours: 16

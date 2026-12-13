@@ -1,0 +1,36 @@
+slug: fundamentos-programacao
+number: 1
+title: Fundamentos de Programação
+category: foundations
+content_status: complete
+summary: >-
+  A base de código de toda a trilha: escrever Python legível, organizar dados, dividir
+  problemas em funções e classes, provar com testes que funcionam, investigar defeitos, usar
+  terminal, Git e APIs, e trabalhar com NumPy e pandas.
+objectives:
+  - Ler e escrever programas Python com variáveis, decisões e repetições
+  - Escolher a estrutura de dados adequada e justificar a escolha pelo custo das operações
+  - Dividir um problema em funções pequenas, com contrato claro e sem efeitos colaterais ocultos
+  - Escrever testes que detectam defeitos de verdade, inclusive em casos de borda
+  - Substituir laços numéricos por operações vetorizadas em NumPy
+  - Validar dados externos e localizar defeitos com método
+  - Modelar dados com classes e tipos e processá-los sob demanda, com custo previsível
+  - Entregar um projeto reproduzível usando ambiente virtual, terminal e Git
+  - Consumir uma API HTTP com tempo limite e política de repetição
+  - Limpar e resumir tabelas com pandas, relatando o que foi descartado
+estimated_hours: 50
+prerequisites: []
+skills:
+  - {slug: python-essencial, title: Python essencial}
+  - {slug: estruturas-de-dados, title: Estruturas de dados}
+  - {slug: funcoes-e-modularidade, title: Funções e modularidade}
+  - {slug: testes-automatizados, title: Testes automatizados}
+  - {slug: computacao-com-numpy, title: Computação numérica com NumPy}
+  - {slug: tratamento-de-erros, title: "Arquivos, erros e depuração"}
+  - {slug: modelagem-com-classes, title: Classes e tipos}
+  - {slug: eficiencia-de-codigo, title: Iteração e desempenho}
+  - {slug: ferramentas-de-desenvolvimento, title: "Ambientes, terminal e Git"}
+  - {slug: integracao-com-apis, title: Integração com APIs HTTP}
+  - {slug: analise-com-pandas, title: Análise de tabelas com pandas}
+labs: []
+outline: []

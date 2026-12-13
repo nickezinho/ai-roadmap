@@ -1,0 +1,598 @@
+challenges:
+  - slug: vetor-unitario
+    title: Só a direção
+    difficulty: easy
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Escreva `unitario(v)`, que recebe uma lista de números e devolve um vetor de mesma direção e
+      comprimento 1. Para o vetor nulo, que não tem direção, devolva uma lista de zeros do mesmo
+      tamanho.
+    constraints:
+      - Funciona em qualquer dimensão
+      - Não use NumPy; aqui o objetivo é escrever a conta
+    examples:
+      - input: "unitario([3, 4])"
+        output: "[0.6, 0.8]"
+        explanation: "O comprimento é 5, e cada coordenada é dividida por ele."
+    starter_code: |
+      import math
+
+      def unitario(v):
+          # 1. calcule o comprimento  2. divida cada coordenada
+          return v
+    entrypoint: unitario
+    tests:
+      - {name: caso do enunciado, args: [[3, 4]], expected: [0.6, 0.8], tolerance: 1.0e-9, hidden: false}
+      - {name: vetor nulo, args: [[0, 0, 0]], expected: [0, 0, 0], tolerance: 1.0e-9, hidden: false}
+      - {name: sinais preservados, args: [[0, -2]], expected: [0.0, -1.0], tolerance: 1.0e-9, hidden: true}
+      - {name: quatro dimensões, args: [[1, 1, 1, 1]], expected: [0.5, 0.5, 0.5, 0.5], tolerance: 1.0e-9, hidden: true}
+    hints:
+      - "O comprimento é a raiz da soma dos quadrados."
+      - "Trate o comprimento zero antes de dividir."
+    reference_solution: |
+      import math
+
+      def unitario(v):
+          comprimento = math.sqrt(sum(x * x for x in v))
+          if comprimento == 0:
+              return [0.0 for _ in v]
+          return [x / comprimento for x in v]
+    solution_explanation: |
+      Pitágoras dá o comprimento em qualquer dimensão. Dividir todas as coordenadas pelo mesmo número
+      positivo encolhe ou estica a seta sem girá-la, por isso a direção e os sinais se mantêm.
+  - slug: analogia-vetorial
+    title: Analogias com setas
+    difficulty: medium
+    runtime: pyodide
+    packages: [numpy]
+    required: false
+    statement: |
+      Se o deslocamento de `a` até `b` representa uma relação, aplicá-lo a `c` deve levar perto da
+      resposta da analogia "`a` está para `b` assim como `c` está para ...".
+
+      Escreva `analogia(vetores, a, b, c)`. `vetores` é um dicionário de palavra para lista de números.
+      Calcule o alvo $\mathbf{c} + (\mathbf{b} - \mathbf{a})$ e devolva a palavra cujo vetor está à
+      menor distância do alvo, sem considerar `a`, `b` e `c`.
+    constraints:
+      - Há sempre ao menos uma palavra candidata
+      - Em caso de empate, vale a primeira em ordem alfabética
+    examples:
+      - input: "analogia({'rei': [5, 1], 'rainha': [5, 3], 'homem': [1, 1], 'mulher': [1, 3], 'mesa': [9, 9]}, 'homem', 'mulher', 'rei')"
+        output: "'rainha'"
+        explanation: "O deslocamento é (0, 2) e o alvo é (5, 3). Os vetores foram inventados para o exemplo."
+    starter_code: |
+      import numpy as np
+
+      def analogia(vetores, a, b, c):
+          V = {p: np.array(v, dtype=float) for p, v in vetores.items()}
+          # 1. calcule o alvo  2. procure o candidato mais próximo
+          return c
+    entrypoint: analogia
+    tests:
+      - {name: caso do enunciado, args: [{rei: [5, 1], rainha: [5, 3], homem: [1, 1], mulher: [1, 3], mesa: [9, 9]}, homem, mulher, rei], expected: rainha, tolerance: null, hidden: false}
+      - {name: as palavras da pergunta não valem, args: [{a: [0, 0], b: [0.1, 0], c: [5, 5], d: [9, 9]}, a, b, c], expected: d, tolerance: null, hidden: false}
+      - {name: três dimensões, args: [{franca: [1, 0, 0], paris: [1, 0, 4], japao: [0, 1, 0], toquio: [0, 1, 5], gato: [3, 3, 3]}, franca, paris, japao], expected: toquio, tolerance: null, hidden: true}
+      - {name: empate alfabético, args: [{a: [0, 0], b: [1, 0], c: [0, 0], z: [2, 0], m: [0, 0]}, a, b, c], expected: m, tolerance: null, hidden: true}
+    hints:
+      - "`b - a` é a seta que vai de `a` até `b`. Confira o sentido antes de somar a `c`."
+      - "Percorrer os candidatos com `sorted` e guardar só melhorias estritas resolve o empate."
+    reference_solution: |
+      import numpy as np
+
+      def analogia(vetores, a, b, c):
+          V = {p: np.array(v, dtype=float) for p, v in vetores.items()}
+          alvo = V[c] + (V[b] - V[a])
+          candidatos = sorted(p for p in V if p not in (a, b, c))
+          return min(candidatos, key=lambda p: float(np.linalg.norm(V[p] - alvo)))
+    solution_explanation: |
+      A diferença captura a relação e a soma a aplica em outro ponto de partida. `min` devolve o
+      primeiro menor, e a ordenação prévia garante o desempate alfabético. Excluir as três palavras é
+      necessário porque, com deslocamentos pequenos, a própria `c` costuma ser a mais próxima do alvo.
+      Em embeddings reais, a analogia funciona para algumas relações e falha em muitas outras.
+  - slug: similaridade-cosseno
+    title: Similaridade de cosseno
+    difficulty: easy
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Escreva `cosseno(u, v)`, que devolve a similaridade de cosseno entre duas listas de mesmo
+      tamanho. Se algum dos vetores for nulo, devolva `0.0`.
+    constraints:
+      - O resultado deve ficar entre -1 e 1, mesmo com arredondamento
+      - Não use NumPy
+    examples:
+      - input: "cosseno([1, 0], [1, 1])"
+        output: "0.7071..."
+        explanation: "O ângulo é de 45 graus."
+    starter_code: |
+      import math
+
+      def cosseno(u, v):
+          produto = 0.0
+          # some os votos de cada coordenada e depois divida pelos comprimentos
+          return produto
+    entrypoint: cosseno
+    tests:
+      - {name: ângulo de 45 graus, args: [[1, 0], [1, 1]], expected: 0.7071067811865475, tolerance: 1.0e-9, hidden: false}
+      - {name: comprimento não importa, args: [[2, 1], [200, 100]], expected: 1.0, tolerance: 1.0e-9, hidden: false}
+      - {name: opostos, args: [[1, 2, 3], [-1, -2, -3]], expected: -1.0, tolerance: 1.0e-9, hidden: true}
+      - {name: ortogonais, args: [[2, 3], [-3, 2]], expected: 0.0, tolerance: 1.0e-9, hidden: true}
+      - {name: vetor nulo, args: [[0, 0], [1, 5]], expected: 0.0, tolerance: 1.0e-9, hidden: true}
+    hints:
+      - "`zip(u, v)` percorre as duas listas em paralelo."
+      - "São três somas: a dos produtos e a dos quadrados de cada vetor."
+      - "`max(-1.0, min(1.0, x))` mantém o valor no intervalo."
+    reference_solution: |
+      import math
+
+      def cosseno(u, v):
+          produto = sum(a * b for a, b in zip(u, v))
+          norma_u = math.sqrt(sum(a * a for a in u))
+          norma_v = math.sqrt(sum(b * b for b in v))
+          if norma_u == 0 or norma_v == 0:
+              return 0.0
+          return max(-1.0, min(1.0, produto / (norma_u * norma_v)))
+    solution_explanation: |
+      O produto escalar soma os votos, e a divisão pelos comprimentos retira o efeito do tamanho.
+      Devolver zero para o vetor nulo é uma convenção, anunciada no contrato. O corte final protege quem
+      for calcular o ângulo depois.
+  - slug: busca-por-cosseno
+    title: Uma busca vetorial
+    difficulty: medium
+    runtime: pyodide
+    packages: [numpy]
+    required: false
+    statement: |
+      Escreva `buscar(consulta, documentos, k)`. `documentos` é uma lista de vetores, um por linha.
+      Devolva os índices dos `k` documentos com maior similaridade de cosseno com a consulta, do mais
+      para o menos semelhante. Em empates, vale o menor índice.
+    constraints:
+      - Calcule todas as similaridades com uma multiplicação de matriz por vetor, sem laços
+      - Nenhum vetor é nulo
+      - Devolva uma lista de inteiros Python
+    examples:
+      - input: "buscar([1, 0], [[0, 1], [5, 5], [2, 0]], 2)"
+        output: "[2, 1]"
+        explanation: "O documento 2 tem cosseno 1 e o documento 1 tem cosseno de cerca de 0,707."
+    starter_code: |
+      import numpy as np
+
+      def buscar(consulta, documentos, k):
+          q = np.array(consulta, dtype=float)
+          D = np.array(documentos, dtype=float)
+          # normalize as linhas de D e a consulta antes de multiplicar
+          return []
+    entrypoint: buscar
+    tests:
+      - {name: caso do enunciado, args: [[1, 0], [[0, 1], [5, 5], [2, 0]], 2], expected: [2, 1], tolerance: null, hidden: false}
+      - {name: tamanho não vence direção, args: [[1, 1], [[100, 0], [1, 1]], 1], expected: [1], tolerance: null, hidden: false}
+      - {name: oposto fica por último, args: [[1, 2, 0], [[-1, -2, 0], [0, 0, 1], [1, 1, 0]], 3], expected: [2, 1, 0], tolerance: null, hidden: true}
+      - {name: empate pelo menor índice, args: [[1, 0], [[0, 1], [3, 0], [3, 0]], 2], expected: [1, 2], tolerance: null, hidden: true}
+    hints:
+      - "`np.linalg.norm(D, axis=1, keepdims=True)` tem formato `(n, 1)` e divide cada linha."
+      - "`np.argsort` ordena do menor para o maior. Ordene os valores negados."
+      - "`kind=\"stable\"` preserva a ordem original nos empates."
+    reference_solution: |
+      import numpy as np
+
+      def buscar(consulta, documentos, k):
+          q = np.array(consulta, dtype=float)
+          D = np.array(documentos, dtype=float)
+          q = q / np.linalg.norm(q)
+          D = D / np.linalg.norm(D, axis=1, keepdims=True)
+          semelhancas = D @ q
+          return np.argsort(-semelhancas, kind="stable")[:k].tolist()
+    solution_explanation: |
+      Com tudo normalizado, o cosseno é o produto escalar, e `D @ q` faz um por linha. Bancos vetoriais
+      seguem a mesma ideia, com índices que evitam comparar a consulta com todos os documentos.
+  - slug: transformar-pontos
+    title: Mover pontos com uma matriz
+    difficulty: easy
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Escreva `transformar(matriz, pontos)`, que aplica a matriz a cada ponto e devolve a lista dos
+      pontos transformados. A matriz é uma lista de linhas e pode não ser quadrada.
+    constraints:
+      - Não use NumPy; escreva os produtos
+      - Cada ponto tem tantas coordenadas quantas são as colunas da matriz
+    examples:
+      - input: "transformar([[0, -1], [1, 0]], [[1, 0], [3, 2]])"
+        output: "[[0, 1], [-2, 3]]"
+        explanation: "É um quarto de volta anti-horário."
+    starter_code: |
+      def transformar(matriz, pontos):
+          resultado = []
+          for ponto in pontos:
+              # cada coordenada nova é o produto escalar de uma linha com o ponto
+              resultado.append(ponto)
+          return resultado
+    entrypoint: transformar
+    tests:
+      - {name: quarto de volta, args: [[[0, -1], [1, 0]], [[1, 0], [3, 2]]], expected: [[0, 1], [-2, 3]], tolerance: 1.0e-9, hidden: false}
+      - {name: colunas são o destino dos eixos, args: [[[7, 8], [9, 10]], [[1, 0], [0, 1]]], expected: [[7, 9], [8, 10]], tolerance: 1.0e-9, hidden: false}
+      - {name: de três para duas dimensões, args: [[[1, 0, 2], [0, 1, 0]], [[1, 2, 3]]], expected: [[7, 2]], tolerance: 1.0e-9, hidden: true}
+      - {name: sem pontos, args: [[[1, 0], [0, 1]], []], expected: [], tolerance: null, hidden: true}
+    hints:
+      - "Quantas coordenadas tem o resultado? Uma para cada linha da matriz."
+      - "`sum(m * x for m, x in zip(linha, ponto))` é o produto escalar de uma linha com o ponto."
+    reference_solution: |
+      def transformar(matriz, pontos):
+          return [
+              [sum(m * x for m, x in zip(linha, ponto)) for linha in matriz]
+              for ponto in pontos
+          ]
+    solution_explanation: |
+      O laço externo percorre os pontos e o interno, as linhas da matriz. O segundo teste confirma a
+      leitura geométrica: aplicar a matriz às setas dos eixos devolve as colunas dela.
+  - slug: compor-transformacoes
+    title: Compor uma sequência de movimentos
+    difficulty: medium
+    runtime: pyodide
+    packages: [numpy]
+    required: false
+    statement: |
+      Escreva `compor(movimentos)`, que devolve a matriz $2 \times 2$ equivalente a aplicar os
+      movimentos **na ordem da lista**. Cada movimento é um par:
+
+      - `["girar", graus]`: rotação anti-horária;
+      - `["esticar", [sx, sy]]`: escala em cada eixo;
+      - `["inclinar", k]`: leva $(x, y)$ para $(x + ky,\ y)$.
+
+      Uma lista vazia corresponde à transformação que não move nada.
+    constraints:
+      - Devolva uma lista de linhas
+    examples:
+      - input: "compor([['girar', 90], ['esticar', [2, 1]]])"
+        output: "[[0.0, -2.0], [1.0, 0.0]]"
+        explanation: "Primeiro gira e depois estica, portanto a matriz da escala fica à esquerda."
+    starter_code: |
+      import numpy as np
+
+      def matriz_de(nome, parametro):
+          # devolva a matriz 2x2 do movimento
+          return np.eye(2)
+
+      def compor(movimentos):
+          total = np.eye(2)
+          for nome, parametro in movimentos:
+              pass  # de que lado entra a matriz do novo movimento?
+          return total.tolist()
+    entrypoint: compor
+    tests:
+      - {name: gira e depois estica, args: [[[girar, 90], [esticar, [2, 1]]]], expected: [[0.0, -2.0], [1.0, 0.0]], tolerance: 1.0e-9, hidden: false}
+      - {name: estica e depois gira, args: [[[esticar, [2, 1]], [girar, 90]]], expected: [[0.0, -1.0], [2.0, 0.0]], tolerance: 1.0e-9, hidden: false}
+      - {name: lista vazia, args: [[]], expected: [[1.0, 0.0], [0.0, 1.0]], tolerance: 1.0e-9, hidden: false}
+      - {name: três movimentos, args: [[[inclinar, 1], [girar, 180], [esticar, [1, 3]]]], expected: [[-1.0, -1.0], [0.0, -3.0]], tolerance: 1.0e-9, hidden: true}
+      - {name: girar em quatro quartos, args: [[[girar, 90], [girar, 90], [girar, 90], [girar, 90]]], expected: [[1.0, 0.0], [0.0, 1.0]], tolerance: 1.0e-9, hidden: true}
+    hints:
+      - "Monte cada matriz perguntando para onde vão $(1, 0)$ e $(0, 1)$: são as colunas."
+      - "As funções `np.cos` e `np.sin` recebem radianos. Converta com `np.radians`."
+      - "Quem age por último fica à esquerda: `total = nova @ total`."
+    reference_solution: |
+      import numpy as np
+
+      def matriz_de(nome, parametro):
+          if nome == "girar":
+              t = np.radians(parametro)
+              return np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]])
+          if nome == "esticar":
+              return np.diag(np.array(parametro, dtype=float))
+          if nome == "inclinar":
+              return np.array([[1.0, parametro], [0.0, 1.0]])
+          raise ValueError(f"movimento desconhecido: {nome}")
+
+      def compor(movimentos):
+          total = np.eye(2)
+          for nome, parametro in movimentos:
+              total = matriz_de(nome, parametro) @ total
+          return total.tolist()
+    solution_explanation: |
+      A identidade é o ponto de partida neutro, como o zero em uma soma. Cada novo movimento age sobre o
+      resultado dos anteriores, por isso multiplica pela esquerda. Trocar o lado inverte a ordem, e os
+      dois primeiros testes mostram que o resultado muda.
+  - slug: derivada-de-polinomio
+    title: Derivada exata contra numérica
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Um polinômio é dado pela lista de coeficientes em ordem crescente de potência: `[5, 0, 3]` é
+      $5 + 0x + 3x^2$. Escreva `derivadas(coefs, x, h)`, que devolve uma lista com dois números:
+
+      1. a derivada exata em `x`, pela regra da potência;
+      2. a estimativa por diferença central com passo `h`.
+    constraints:
+      - "Use $\\frac{f(x+h) - f(x-h)}{2h}$ na estimativa"
+      - A lista de coeficientes tem ao menos um item
+    examples:
+      - input: "derivadas([5, 0, 3], 2, 0.1)"
+        output: "[12, 12.0]"
+        explanation: "A derivada é 6x. Em polinômios de grau 2, a diferença central coincide com ela, a menos de arredondamento."
+    starter_code: |
+      def valor(coefs, x):
+          return sum(c * x ** i for i, c in enumerate(coefs))
+
+      def derivadas(coefs, x, h):
+          exata = 0.0
+          numerica = 0.0
+          return [exata, numerica]
+    entrypoint: derivadas
+    tests:
+      - {name: parábola, args: [[5, 0, 3], 2, 0.1], expected: [12, 12], tolerance: 1.0e-6, hidden: false}
+      - {name: constante, args: [[7], 10, 0.01], expected: [0, 0], tolerance: 1.0e-6, hidden: false}
+      - {name: cúbica com passo grande mostra o erro, args: [[0, 0, 0, 1], 1, 0.5], expected: [3, 3.25], tolerance: 1.0e-6, hidden: true}
+      - {name: derivada no zero, args: [[1, -4, 2], 0, 0.001], expected: [-4, -4], tolerance: 1.0e-6, hidden: true}
+    hints:
+      - "O termo $c\\,x^i$ tem derivada $i\\,c\\,x^{i-1}$. O que acontece com o termo constante?"
+      - "Comece a soma em `i = 1`: assim a constante some e não há potência negativa."
+    reference_solution: |
+      def valor(coefs, x):
+          return sum(c * x ** i for i, c in enumerate(coefs))
+
+      def derivadas(coefs, x, h):
+          exata = sum(i * c * x ** (i - 1) for i, c in enumerate(coefs) if i > 0)
+          numerica = (valor(coefs, x + h) - valor(coefs, x - h)) / (2 * h)
+          return [exata, numerica]
+    solution_explanation: |
+      Derivar termo a termo é usar a regra da soma. No teste da cúbica, a diferença central dá
+      $3 + h^2 = 3{,}25$: o erro cai com o **quadrado** do passo, e não com o passo, por isso ela é
+      preferida à diferença de um lado só.
+  - slug: gradiente-do-erro-quadratico
+    title: O gradiente de uma reta
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      O modelo $\hat{y} = wx + b$ tem perda $L = \frac{1}{n}\sum_i (w x_i + b - y_i)^2$. Escreva
+      `gradiente(w, b, xs, ys)`, que devolve a lista $[\partial L/\partial w,\ \partial L/\partial b]$.
+    constraints:
+      - Calcule pela fórmula, sem diferenças finitas
+      - As listas têm o mesmo tamanho e não são vazias
+    examples:
+      - input: "gradiente(0, 0, [1, 2], [2, 4])"
+        output: "[-10.0, -6.0]"
+        explanation: "Os erros são -2 e -4. Os gradientes negativos dizem que aumentar w e b reduz a perda."
+    starter_code: |
+      def gradiente(w, b, xs, ys):
+          n = len(xs)
+          grad_w = 0.0
+          grad_b = 0.0
+          # acumule a contribuição de cada exemplo
+          return [grad_w, grad_b]
+    entrypoint: gradiente
+    tests:
+      - {name: caso do enunciado, args: [0, 0, [1, 2], [2, 4]], expected: [-10.0, -6.0], tolerance: 1.0e-9, hidden: false}
+      - {name: no ajuste perfeito é zero, args: [2, 1, [0, 1, 5], [1, 3, 11]], expected: [0.0, 0.0], tolerance: 1.0e-9, hidden: false}
+      - {name: um único exemplo, args: [1, 1, [3], [0]], expected: [24.0, 8.0], tolerance: 1.0e-9, hidden: true}
+      - {name: média e não soma, args: [1, 0, [1, 1, 1, 1], [0, 0, 0, 0]], expected: [2.0, 2.0], tolerance: 1.0e-9, hidden: true}
+    hints:
+      - "Chame de `erro` a previsão menos o valor real. A derivada do quadrado é duas vezes o erro."
+      - "Pela regra da cadeia, falta multiplicar pela derivada de $wx + b$ em relação a cada parâmetro."
+    reference_solution: |
+      def gradiente(w, b, xs, ys):
+          n = len(xs)
+          grad_w = 0.0
+          grad_b = 0.0
+          for x, y in zip(xs, ys):
+              erro = w * x + b - y
+              grad_w += 2 * erro * x / n
+              grad_b += 2 * erro / n
+          return [grad_w, grad_b]
+    solution_explanation: |
+      Pela regra da cadeia, a derivada de $e^2$ é $2e$ vezes a derivada de $e$, que vale $x$ em relação
+      a $w$ e 1 em relação a $b$. Exemplos com $x$ grande puxam $w$ com mais força, o que antecipa por
+      que a escala dos atributos importa.
+  - slug: descida-passo-a-passo
+    title: Descer e diagnosticar
+    difficulty: easy
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Considere $L(x) = c\,(x - m)^2$, com $c > 0$. Escreva `descer(x, m, c, taxa, passos)`, que executa
+      o gradiente descendente e devolve a lista das posições, incluindo a inicial.
+    constraints:
+      - "A lista devolvida tem `passos + 1` itens"
+    examples:
+      - input: "descer(0, 3, 1, 0.5, 2)"
+        output: "[0, 3.0, 3.0]"
+        explanation: "Com esta taxa, o fator é zero e o mínimo é alcançado em um passo."
+    starter_code: |
+      def descer(x, m, c, taxa, passos):
+          caminho = [x]
+          # a derivada de c*(x - m)**2 em relação a x é ...
+          return caminho
+    entrypoint: descer
+    tests:
+      - {name: chega em um passo, args: [0, 3, 1, 0.5, 2], expected: [0, 3, 3], tolerance: 1.0e-9, hidden: false}
+      - {name: aproximação suave, args: [0, 10, 1, 0.1, 3], expected: [0, 2.0, 3.6, 4.88], tolerance: 1.0e-9, hidden: false}
+      - {name: oscila para sempre, args: [1, 0, 1, 1.0, 4], expected: [1, -1, 1, -1, 1], tolerance: 1.0e-9, hidden: true}
+      - {name: curvatura maior diverge, args: [1, 0, 10, 0.15, 3], expected: [1, -2, 4, -8], tolerance: 1.0e-9, hidden: true}
+      - {name: zero passos, args: [4, 0, 1, 0.1, 0], expected: [4], tolerance: 1.0e-9, hidden: true}
+    hints:
+      - "A derivada é $2c(x - m)$."
+      - "Subtraia a taxa vezes a derivada, e guarde cada nova posição."
+    reference_solution: |
+      def descer(x, m, c, taxa, passos):
+          caminho = [x]
+          for _ in range(passos):
+              x = x - taxa * 2 * c * (x - m)
+              caminho.append(x)
+          return caminho
+    solution_explanation: |
+      Cada passo multiplica a distância até o mínimo por $1 - 2c\,\eta$. Os testes percorrem os casos:
+      fator 0 chega na hora, 0,8 aproxima, −1 oscila e −2 diverge. A curvatura $c$ entra no fator, e por
+      isso a mesma taxa pode servir para um problema e explodir em outro.
+  - slug: regressao-por-gradiente
+    title: Regressão linear do zero
+    difficulty: hard
+    runtime: pyodide
+    packages: [numpy]
+    required: false
+    statement: |
+      Escreva `treinar(X, y, taxa, passos)`, que ajusta $\hat{\mathbf{y}} = X\mathbf{w} + b$ por
+      gradiente descendente sobre o erro quadrático médio. Comece com todos os parâmetros em zero.
+
+      Devolva um dicionário com `pesos` (lista), `vies` (número) e `melhorou` (`True` se a perda final for
+      menor que a inicial).
+    constraints:
+      - Calcule previsões e gradientes sem laço sobre os exemplos
+      - Use tipos nativos do Python na saída
+    examples:
+      - input: "treinar([[0], [1], [2]], [1, 3, 5], 0.1, 2000)"
+        output: "{'pesos': [2.0], 'vies': 1.0, 'melhorou': True}"
+        explanation: "Os dados seguem y = 2x + 1, e o resultado se aproxima desses valores."
+    starter_code: |
+      import numpy as np
+
+      def treinar(X, y, taxa, passos):
+          X = np.array(X, dtype=float)
+          y = np.array(y, dtype=float)
+          w = np.zeros(X.shape[1])
+          b = 0.0
+          for _ in range(passos):
+              pass  # previsão, erro, gradientes e atualização
+          return {"pesos": w.tolist(), "vies": float(b), "melhorou": False}
+    entrypoint: treinar
+    tests:
+      - {name: recupera a reta, args: [[[0], [1], [2]], [1, 3, 5], 0.1, 2000], expected: {pesos: [2.0], vies: 1.0, melhorou: true}, tolerance: 1.0e-4, hidden: false}
+      - {name: um passo conferido à mão, args: [[[1], [3]], [2, 6], 0.1, 1], expected: {pesos: [2.0], vies: 0.8, melhorou: true}, tolerance: 1.0e-9, hidden: false}
+      - {name: dois atributos, args: [[[1, 0], [0, 1], [1, 1], [0, 0]], [4, -1, 2, 1], 0.3, 3000], expected: {pesos: [3.0, -2.0], vies: 1.0, melhorou: true}, tolerance: 1.0e-4, hidden: true}
+      - {name: taxa grande demais piora, args: [[[1], [3]], [2, 6], 1.0, 5], expected: {pesos: [234644.0], vies: 97192.0, melhorou: false}, tolerance: 1.0e-6, hidden: true}
+    hints:
+      - "`erro = X @ w + b - y` tem um valor por exemplo. Confira que o formato é `(n,)`."
+      - "O gradiente dos pesos é `2 * X.T @ erro / n`: cada linha de `X.T` é um atributo."
+      - "Calcule os dois gradientes antes de atualizar qualquer parâmetro."
+    reference_solution: |
+      import numpy as np
+
+      def treinar(X, y, taxa, passos):
+          X = np.array(X, dtype=float)
+          y = np.array(y, dtype=float)
+          n = len(y)
+          w = np.zeros(X.shape[1])
+          b = 0.0
+
+          def perda():
+              return float(((X @ w + b - y) ** 2).mean())
+
+          inicial = perda()
+          for _ in range(passos):
+              erro = X @ w + b - y
+              grad_w = 2 * X.T @ erro / n
+              grad_b = 2 * erro.mean()
+              w = w - taxa * grad_w
+              b = b - taxa * grad_b
+          return {"pesos": w.tolist(), "vies": float(b), "melhorou": perda() < inicial}
+    solution_explanation: |
+      `X.T @ erro` faz um produto escalar entre cada atributo e o vetor de erros, perguntando quanto o
+      atributo concorda com o que está sobrando. Se concorda, o peso precisa mudar. O último teste
+      mostra a divergência: os valores explodem em cinco passos, e a perda final denuncia.
+  - slug: posterior-de-um-teste
+    title: Quanto vale um positivo?
+    difficulty: easy
+    runtime: pyodide
+    packages: []
+    required: true
+    statement: |
+      Escreva `posterior(priori, sensibilidade, alarme_falso, positivo)`, que devolve a probabilidade de
+      a condição estar presente depois do resultado do teste.
+
+      `sensibilidade` é $P(+ \mid \text{presente})$ e `alarme_falso` é $P(+ \mid \text{ausente})$. Se
+      `positivo` for `False`, o teste deu negativo. Se o resultado observado for impossível segundo os
+      números recebidos, devolva `None`.
+    constraints:
+      - Todas as probabilidades estão entre 0 e 1
+    examples:
+      - input: "posterior(0.01, 0.9, 0.05, True)"
+        output: "0.1538..."
+        explanation: "São 90 positivos verdadeiros para 495 falsos em 10.000 pessoas."
+    starter_code: |
+      def posterior(priori, sensibilidade, alarme_falso, positivo):
+          # quais são os dois caminhos que levam ao resultado observado?
+          return priori
+    entrypoint: posterior
+    tests:
+      - {name: positivo em condição rara, args: [0.01, 0.9, 0.05, true], expected: 0.15384615384615385, tolerance: 1.0e-9, hidden: false}
+      - {name: negativo tranquiliza, args: [0.01, 0.9, 0.05, false], expected: 0.0010621348911311737, tolerance: 1.0e-9, hidden: false}
+      - {name: teste inútil não muda a crença, args: [0.3, 0.5, 0.5, true], expected: 0.3, tolerance: 1.0e-9, hidden: true}
+      - {name: sem alarme falso há certeza, args: [0.2, 0.7, 0.0, true], expected: 1.0, tolerance: 1.0e-9, hidden: true}
+      - {name: resultado impossível, args: [0.0, 0.9, 0.0, true], expected: null, tolerance: null, hidden: true}
+    hints:
+      - "Com resultado negativo, use o complemento: $P(- \\mid \\text{presente}) = 1 - \\text{sensibilidade}$."
+      - "O denominador é a soma dos dois caminhos. Quando ele é zero, o resultado não poderia ter ocorrido."
+    reference_solution: |
+      def posterior(priori, sensibilidade, alarme_falso, positivo):
+          if positivo:
+              se_presente, se_ausente = sensibilidade, alarme_falso
+          else:
+              se_presente, se_ausente = 1 - sensibilidade, 1 - alarme_falso
+          com = se_presente * priori
+          sem = se_ausente * (1 - priori)
+          if com + sem == 0:
+              return None
+          return com / (com + sem)
+    solution_explanation: |
+      Escolhidas as verossimilhanças do resultado observado, a conta é a mesma para positivo e negativo:
+      o caminho com a condição presente dividido pela soma dos dois. O teste inútil confirma que, com
+      verossimilhanças iguais, a crença fica onde estava.
+  - slug: atualizar-com-evidencias
+    title: Um filtro que acumula evidências
+    difficulty: medium
+    runtime: pyodide
+    packages: []
+    required: false
+    statement: |
+      Um filtro de spam analisa palavras. Para cada uma, conhece-se o par
+      `[P(palavra | spam), P(palavra | legítimo)]`. Escreva `prob_spam(priori, evidencias)`, que devolve
+      a probabilidade de spam depois de todas as palavras observadas, supondo independência dentro de
+      cada classe.
+
+      Trabalhe com **logaritmos**, para que centenas de evidências não zerem o resultado.
+    constraints:
+      - A priori e todas as probabilidades são maiores que 0 e menores que 1
+      - A lista de evidências pode ser vazia ou ter milhares de itens
+    examples:
+      - input: "prob_spam(0.5, [[0.2, 0.1]])"
+        output: "0.6667"
+        explanation: "A evidência dobra as chances, que vão de 1 para 1 a 2 para 1."
+    starter_code: |
+      import math
+
+      def prob_spam(priori, evidencias):
+          # comece pelo logaritmo das chances e some o efeito de cada evidência
+          return priori
+    entrypoint: prob_spam
+    tests:
+      - {name: uma evidência, args: [0.5, [[0.2, 0.1]]], expected: 0.6666666666666666, tolerance: 1.0e-9, hidden: false}
+      - {name: sem evidências, args: [0.3, []], expected: 0.3, tolerance: 1.0e-9, hidden: false}
+      - {name: evidências opostas se anulam, args: [0.4, [[0.2, 0.1], [0.1, 0.2]]], expected: 0.4, tolerance: 1.0e-9, hidden: true}
+      - {name: dois testes positivos seguidos, args: [0.01, [[0.9, 0.05], [0.9, 0.05]]], expected: 0.7659574468085106, tolerance: 1.0e-9, hidden: true}
+      - {name: verossimilhanças minúsculas, args: [0.5, [[1.0e-200, 2.0e-200], [1.0e-200, 2.0e-200]]], expected: 0.2, tolerance: 1.0e-9, hidden: true}
+    hints:
+      - "Na forma de chances, cada evidência multiplica pela razão entre as duas probabilidades."
+      - "O logaritmo transforma o produto em soma: `math.log(p) - math.log(q)`."
+      - "Para voltar de log-chances $s$ a probabilidade, use $\\frac{1}{1 + e^{-s}}$."
+    reference_solution: |
+      import math
+
+      def prob_spam(priori, evidencias):
+          s = math.log(priori) - math.log(1 - priori)
+          for se_spam, se_legitimo in evidencias:
+              s += math.log(se_spam) - math.log(se_legitimo)
+          if s >= 0:
+              return 1 / (1 + math.exp(-s))
+          z = math.exp(s)
+          return z / (1 + z)
+    solution_explanation: |
+      O produto de `1e-200` por `1e-200` não cabe em um `float` e vira zero, o que produziria 0/0. A
+      soma de logaritmos não tem esse problema. A função que volta das log-chances para a probabilidade
+      é a sigmoide, que você reencontrará na regressão logística. Os dois ramos finais evitam o estouro
+      da exponencial quando $s$ é muito negativo.

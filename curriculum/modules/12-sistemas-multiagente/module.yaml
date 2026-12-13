@@ -1,0 +1,24 @@
+slug: sistemas-multiagente
+number: 12
+title: Sistemas Multiagente
+category: systems
+content_status: outline
+summary: Dividir trabalho entre agentes quando isso compensa, com coordenação, contratos e recuperação de falhas.
+objectives:
+  - Justificar com medição a escolha entre um e vários agentes
+  - Coordenar agentes com contratos, filas e limites de concorrência
+  - Recuperar o sistema de falhas parciais sem repetir efeitos
+estimated_hours: 35
+prerequisites: [agentes-ia]
+skills:
+  - {slug: coordenacao-de-agentes, title: Coordenação de agentes}
+  - {slug: contratos-entre-agentes, title: Contratos e comunicação}
+  - {slug: tolerancia-a-falhas, title: Tolerância a falhas}
+labs: [escalonador-multiagente]
+outline:
+  - {topic: "Quando vários agentes valem o custo", planned_lesson_slug: quando-usar-varios-agentes}
+  - {topic: "Padrões: supervisor, sequência e debate", planned_lesson_slug: padroes-multiagente}
+  - {topic: "Contratos de mensagens e estado compartilhado", planned_lesson_slug: contratos-de-mensagens}
+  - {topic: "Escalonamento, concorrência e orçamento", planned_lesson_slug: escalonamento-e-orcamento}
+  - {topic: "Falhas parciais, repetição e idempotência", planned_lesson_slug: falhas-parciais}
+  - {topic: "Rastreamento de execuções distribuídas", planned_lesson_slug: rastreamento-multiagente}

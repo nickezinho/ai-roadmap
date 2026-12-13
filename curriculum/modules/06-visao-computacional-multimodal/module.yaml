@@ -1,0 +1,25 @@
+slug: visao-computacional-multimodal
+number: 6
+title: Visão Computacional e Multimodalidade
+category: specialization
+content_status: outline
+summary: Como modelos enxergam imagens, da convolução aos codificadores que unem imagem e texto.
+objectives:
+  - Explicar e implementar a convolução e redes convolucionais
+  - Ajustar um modelo de visão pré-treinado a um conjunto próprio
+  - Descrever como imagem e texto compartilham um espaço de representação
+estimated_hours: 40
+prerequisites: [deep-learning]
+skills:
+  - {slug: redes-convolucionais, title: Redes convolucionais}
+  - {slug: transferencia-em-visao, title: Transferência de aprendizado em visão}
+  - {slug: modelos-multimodais, title: Modelos multimodais}
+labs: [convolucao]
+outline:
+  - {topic: "Imagens como tensores", planned_lesson_slug: imagens-como-tensores}
+  - {topic: "Convolução, passo e preenchimento", planned_lesson_slug: convolucao-e-filtros}
+  - {topic: "Arquiteturas convolucionais e conexões residuais", planned_lesson_slug: arquiteturas-convolucionais}
+  - {topic: "Transferência de aprendizado e aumento de dados", planned_lesson_slug: transferencia-de-aprendizado}
+  - {topic: "Detecção e segmentação", planned_lesson_slug: deteccao-e-segmentacao}
+  - {topic: "Vision Transformers", planned_lesson_slug: vision-transformers}
+  - {topic: "Aprendizado contrastivo entre imagem e texto", planned_lesson_slug: imagem-e-texto-contrastivo}

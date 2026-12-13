@@ -1,0 +1,26 @@
+slug: fine-tuning-alinhamento
+number: 13
+title: Fine-Tuning e Alinhamento
+category: specialization
+content_status: outline
+summary: Adaptar modelos abertos a uma tarefa e a preferências, sabendo quando isso supera um bom prompt ou RAG.
+objectives:
+  - Decidir entre prompt, RAG e ajuste fino com base em evidência
+  - Preparar dados de instrução e ajustar um modelo com LoRA
+  - Comparar o modelo ajustado com o original sem contaminação do teste
+estimated_hours: 45
+prerequisites: [engenharia-llm]
+skills:
+  - {slug: ajuste-fino-eficiente, title: Ajuste fino eficiente}
+  - {slug: dados-de-instrucao, title: Dados de instrução}
+  - {slug: alinhamento-por-preferencias, title: Alinhamento por preferências}
+labs: [metricas-fine-tuning]
+outline:
+  - {topic: "Prompt, RAG ou ajuste fino", planned_lesson_slug: prompt-rag-ou-ajuste-fino}
+  - {topic: "Curadoria de dados de instrução", planned_lesson_slug: curadoria-de-instrucoes}
+  - {topic: "LoRA e ajuste de poucos parâmetros", planned_lesson_slug: lora}
+  - {topic: "Quantização e treino com pouca memória", planned_lesson_slug: quantizacao-no-treino}
+  - {topic: "Aprendizado por reforço com feedback humano", planned_lesson_slug: rlhf}
+  - {topic: "Otimização direta de preferências", planned_lesson_slug: otimizacao-direta-de-preferencias}
+  - {topic: "Destilação e modelos pequenos", planned_lesson_slug: destilacao-de-modelos}
+  - {topic: "Esquecimento, contaminação e avaliação do ajuste", planned_lesson_slug: avaliacao-do-ajuste-fino}

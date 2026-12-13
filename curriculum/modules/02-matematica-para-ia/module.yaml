@@ -1,0 +1,31 @@
+slug: matematica-para-ia
+number: 2
+title: Matemática para IA
+category: foundations
+content_status: partial
+summary: >-
+  A matemática que aparece dentro dos modelos, na ordem da intuição para a notação: vetores e
+  matrizes como geometria, gradiente como direção de subida e probabilidade como revisão de crenças.
+objectives:
+  - Enxergar dados como vetores e medir semelhança com o produto escalar
+  - Interpretar uma matriz como transformação do espaço e compor transformações
+  - Calcular e conferir numericamente derivadas e gradientes
+  - Implementar o gradiente descendente e diagnosticar a taxa de aprendizado
+  - Atualizar probabilidades com o teorema de Bayes sem cair na armadilha da taxa base
+estimated_hours: 45
+prerequisites: [fundamentos-programacao]
+skills:
+  - {slug: algebra-vetorial, title: Vetores e produto escalar}
+  - {slug: transformacoes-lineares, title: Matrizes e transformações lineares}
+  - {slug: calculo-diferencial, title: Derivadas e gradientes}
+  - {slug: otimizacao-numerica, title: Otimização por gradiente}
+  - {slug: probabilidade-condicional, title: Probabilidade condicional e Bayes}
+labs: [vetores, transformacao-matrizes, gradiente-descendente, teorema-bayes, distribuicoes-probabilidade]
+outline:
+  - {topic: "Regra da cadeia e grafos de computação", planned_lesson_slug: regra-da-cadeia}
+  - {topic: "Distribuições de probabilidade, esperança e variância", planned_lesson_slug: distribuicoes-de-probabilidade}
+  - {topic: "Amostragem, estimação e intervalos de confiança", planned_lesson_slug: estimacao-e-incerteza}
+  - {topic: "Máxima verossimilhança", planned_lesson_slug: maxima-verossimilhanca}
+  - {topic: "Entropia, entropia cruzada e divergência KL", planned_lesson_slug: teoria-da-informacao}
+  - {topic: "Autovalores, autovetores e SVD", planned_lesson_slug: autovalores-e-svd}
+  - {topic: "Sistemas lineares, posto e mínimos quadrados", planned_lesson_slug: sistemas-lineares-e-minimos-quadrados}

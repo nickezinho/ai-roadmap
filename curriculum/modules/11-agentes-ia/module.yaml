@@ -1,0 +1,25 @@
+slug: agentes-ia
+number: 11
+title: Agentes de IA
+category: systems
+content_status: outline
+summary: Modelos que escolhem e executam ações em laço, com limites, memória e pontos de controle humano.
+objectives:
+  - Implementar o laço de um agente sem depender de framework
+  - Projetar ferramentas com permissões mínimas e erros informativos
+  - Limitar passos, custo e danos, com aprovação humana onde for preciso
+estimated_hours: 40
+prerequisites: [engenharia-llm]
+skills:
+  - {slug: laco-de-agente, title: Laço de agente}
+  - {slug: projeto-de-ferramentas, title: Projeto de ferramentas}
+  - {slug: controle-de-agentes, title: Controle e limites de agentes}
+labs: [grafo-execucao-agente]
+outline:
+  - {topic: "Fluxo fixo ou agente: quando cada um serve", planned_lesson_slug: fluxo-fixo-ou-agente}
+  - {topic: "O laço de observar, decidir e agir", planned_lesson_slug: laco-observar-decidir-agir}
+  - {topic: "Projeto e contrato de ferramentas", planned_lesson_slug: contrato-de-ferramentas}
+  - {topic: "Memória de curto e longo prazo", planned_lesson_slug: memoria-de-agentes}
+  - {topic: "Planejamento e estado em grafo", planned_lesson_slug: planejamento-em-grafo}
+  - {topic: "Protocolos de integração de ferramentas", planned_lesson_slug: protocolos-de-ferramentas}
+  - {topic: "Isolamento, permissões e aprovação humana", planned_lesson_slug: permissoes-e-aprovacao-humana}

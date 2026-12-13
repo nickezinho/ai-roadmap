@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Forge: protótipo de roadmap e aula</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--line-strong) var(--bg); scroll-padding-top: calc(var(--topbar-h) + var(--sp-6)); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: var(--fw-regular) var(--fs-14)/var(--lh-14) var(--ff-sans); }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+a { color: inherit; }
+svg { flex: none; }
+:focus-visible { outline: var(--focus-w) solid var(--brand); outline-offset: var(--focus-offset); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mono { white-space: nowrap; font-family: var(--ff-mono); font-size: var(--fs-12); line-height: var(--lh-12); }
+.muted { color: var(--fg-muted); }
+.subtle { color: var(--fg-subtle); }
+.skip { position: fixed; top: var(--sp-2); left: var(--sp-2); z-index: var(--z-toast); padding: var(--sp-2) var(--sp-3); background: var(--fg); color: var(--bg); border-radius: var(--r-md); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* Controles */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: var(--control-h); padding: 0 var(--sp-3); border: 1px solid var(--line-strong); border-radius: var(--r-md); font-weight: var(--fw-medium); text-decoration: none; white-space: nowrap; transition: background var(--dur-fast); }
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.btn.primary:hover { background: var(--fg-muted); border-color: var(--fg-muted); }
+.btn.ghost { border-color: transparent; }
+.btn.icon { width: var(--control-h); padding: 0; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r-md); overflow: clip; }
+.seg button { min-height: calc(var(--control-h) - 2px); padding: 0 var(--sp-3); color: var(--fg-muted); }
+.seg button[aria-pressed="true"] { background: var(--hover); color: var(--fg); font-weight: var(--fw-medium); box-shadow: inset 0 -2px 0 var(--fg); }
+.seg button:focus-visible { outline-offset: -3px; }
+.field { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--control-h); padding: 0 var(--sp-3); border: 1px solid var(--line-strong); border-radius: var(--r-md); }
+.field:focus-within { outline: var(--focus-w) solid var(--brand); outline-offset: var(--focus-offset); }
+.field input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; }
+.field input::placeholder { color: var(--fg-subtle); opacity: 1; }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--fg); }
+
+/* Estado e categoria */
+.state { display: inline-flex; align-items: center; gap: 6px; color: var(--c); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: var(--fw-medium); white-space: nowrap; }
+[data-state="locked"] { --c: var(--state-locked); }
+[data-state="available"] { --c: var(--state-available); }
+[data-state="in_progress"] { --c: var(--state-in-progress); }
+[data-state="completed"] { --c: var(--state-completed); }
+[data-state="mastered"] { --c: var(--state-mastered); }
+.cat { display: inline-flex; align-items: center; gap: 6px; color: var(--k); }
+.cat::before { content: ""; width: 8px; height: 8px; background: var(--k); border-radius: 1px; }
+.bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--c); }
+
+/* Casca */
+.shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100dvh; }
+.side { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: var(--sp-6); padding: var(--sp-4) var(--sp-3); border-right: 1px solid var(--line); overflow-y: auto; }
+.logo { display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-2); font-weight: var(--fw-semibold); font-size: var(--fs-16); line-height: var(--lh-16); letter-spacing: -0.01em; }
+.nav a { display: flex; align-items: center; min-height: 2rem; padding: 0 var(--sp-2); border-radius: var(--r-md); color: var(--fg-muted); text-decoration: none; }
+.nav a:hover { background: var(--hover); color: var(--fg); }
+.nav a[aria-current] { color: var(--fg); background: var(--hover); font-weight: var(--fw-medium); }
+.nav li + li { margin-top: 2px; }
+.side footer { margin-top: auto; padding: 0 var(--sp-2); display: grid; gap: var(--sp-3); color: var(--fg-subtle); font-size: var(--fs-12); line-height: var(--lh-12); }
+.tabbar { display: none; }
+
+/* Roadmap */
+.roadmap { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100dvh; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: var(--topbar-h); padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); }
+.head h1 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-semibold); margin-right: auto; }
+.head .field { width: 17rem; }
+.filters { display: grid; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); }
+.filters fieldset { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); align-items: center; }
+.filters legend { float: left; width: 5.5rem; color: var(--fg-subtle); }
+.filters label { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 1.75rem; cursor: pointer; }
+.work { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 0; }
+.canvas { position: relative; overflow: hidden; touch-action: none; cursor: grab; background: radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px; }
+.canvas.drag { cursor: grabbing; }
+.world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.world.glide { transition: transform var(--dur-slow) var(--ease-out); }
+.world > svg { position: absolute; overflow: visible; pointer-events: none; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+.edge.unmet { stroke-dasharray: 5 5; }
+.edge.on { stroke: var(--edge-active); stroke-width: 2.5; }
+.node { position: absolute; width: var(--node-w); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-md); }
+.node:hover { background: var(--hover); }
+.node[data-state="locked"] { border-style: dashed; background: var(--bg); }
+.node[data-state="mastered"] { border: 3px double var(--c); }
+.node.sel { outline: 2px solid var(--fg); outline-offset: 0; }
+.node-main { position: relative; display: grid; grid-template-rows: 16px 20px 16px; gap: 6px; width: 100%; height: calc(var(--node-h) - 2px); padding: 9px 12px; border-radius: inherit; }
+.node[data-state="mastered"] .node-main { height: calc(var(--node-h) - 6px); padding: 7px 10px; }
+.node:has(.node-main:focus-visible) { outline: 2px solid var(--brand); outline-offset: 3px; }
+.node-main:focus-visible { outline: none; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.node-title { font-weight: var(--fw-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.node-exp { position: absolute; right: 6px; top: 50px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: var(--r-sm); color: var(--fg-muted); }
+.node-exp:hover { color: var(--fg); background: var(--line); }
+.node-exp[aria-expanded="true"] svg { transform: rotate(180deg); }
+.node .pct { margin-right: 24px; }
+.lessons { border-top: 1px solid var(--line); margin: 0 12px; padding: 4px 0; }
+.lessons a, .lessons span.l { display: flex; gap: var(--sp-2); align-items: center; height: 28px; font-size: var(--fs-13); text-decoration: none; overflow: hidden; white-space: nowrap; color: var(--fg-muted); }
+.lessons a:hover { color: var(--fg); }
+.next { position: absolute; top: -22px; left: 0; color: var(--brand); font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-semibold); }
+.node.dim { background: transparent; border-color: var(--line); }
+.node.dim * { color: var(--fg-subtle) !important; font-weight: var(--fw-regular); }
+.node.dim .cat::before { background: var(--fg-subtle); }
+.zoom { position: absolute; left: var(--sp-4); bottom: var(--sp-4); display: flex; align-items: center; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-md); }
+.zoom button { min-width: var(--control-h); height: calc(var(--control-h) - 2px); padding: 0 var(--sp-2); text-align: center; border-radius: 5px; }
+.zoom button:hover { background: var(--hover); }
+.zoom output { width: 3.25rem; text-align: center; color: var(--fg-muted); }
+
+/* Lista */
+.list { overflow: auto; padding: 0 var(--sp-4) var(--sp-12); }
+.list table { width: 100%; border-collapse: collapse; }
+.list th { position: sticky; top: 0; z-index: 1; background: var(--bg); font-weight: var(--fw-medium); color: var(--fg-subtle); text-align: left; font-size: var(--fs-12); }
+.list th, .list td { padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.list td button { font-weight: var(--fw-semibold); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; min-height: 24px; }
+.only-sm { display: none; }
+.list tr.sel td { background: var(--hover); }
+.empty { padding: var(--sp-12) var(--sp-4); max-width: 32rem; }
+.empty h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin-bottom: var(--sp-2); }
+.empty .btn { margin-top: var(--sp-4); }
+
+/* Painel */
+.panel { width: var(--panel-w); border-left: 1px solid var(--line); background: var(--surface); overflow-y: auto; padding: var(--sp-4) var(--sp-6) var(--sp-8); }
+.panel h2 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-semibold); letter-spacing: -0.01em; margin: var(--sp-2) 0; text-wrap: balance; }
+.panel h2:focus { outline: none; }
+.panel h3 { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-semibold); margin: var(--sp-6) 0 var(--sp-2); }
+.panel .act { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); }
+.panel li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 2rem; }
+.panel li a, .panel li button { text-underline-offset: 4px; text-decoration: underline; text-decoration-color: var(--line-strong); min-height: 24px; }
+.panel .bar { margin: var(--sp-3) 0 var(--sp-1); }
+.note { border-radius: var(--r-md); padding: var(--sp-3); background: var(--hover); color: var(--fg-muted); margin-top: var(--sp-4); }
+
+/* Aula */
+.lesson-top { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; gap: var(--sp-3); height: var(--topbar-h); padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); background: var(--bg); }
+.lesson-top nav { margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg-subtle); }
+.lesson-top nav a { color: var(--fg-muted); text-underline-offset: 4px; }
+.lesson-grid { display: grid; grid-template-columns: minmax(0, var(--measure)) 13rem; justify-content: center; gap: var(--sp-16); padding: var(--sp-12) var(--sp-6) var(--sp-24); }
+.toc { position: sticky; top: calc(var(--topbar-h) + var(--sp-12)); align-self: start; font-size: var(--fs-13); line-height: var(--lh-13); }
+.toc h2 { font-size: inherit; font-weight: var(--fw-semibold); margin-bottom: var(--sp-2); }
+.toc a { display: block; padding: 4px 0; color: var(--fg-muted); text-decoration: none; }
+.toc a:hover { color: var(--fg); text-decoration: underline; }
+.toc h2:not(:first-child) { margin-top: var(--sp-6); }
+.outline a { display: grid; grid-template-columns: 16px 1fr; gap: var(--sp-2); padding: 6px var(--sp-2); border-radius: var(--r-md); color: var(--fg-muted); text-decoration: none; font-size: var(--fs-13); }
+.outline a:hover { background: var(--hover); color: var(--fg); }
+.outline a[aria-current] { color: var(--fg); background: var(--hover); font-weight: var(--fw-medium); }
+.outline svg { margin-top: 2px; }
+.prose { font-size: var(--fs-17); line-height: var(--lh-17); }
+.prose h1 { font-size: var(--fs-34); line-height: var(--lh-34); font-weight: var(--fw-semibold); letter-spacing: -0.022em; text-wrap: balance; }
+.prose .lede { font-size: var(--fs-20); line-height: 1.875rem; color: var(--fg-muted); margin: var(--sp-4) 0; }
+.prose .meta { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-6); font-size: var(--fs-13); line-height: var(--lh-13); color: var(--fg-muted); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); }
+.prose h2 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-semibold); letter-spacing: -0.015em; margin: var(--sp-12) 0 var(--sp-3); }
+.prose > p + p { margin-top: var(--sp-4); }
+.prose .ul li { position: relative; padding-left: var(--sp-6); margin-top: var(--sp-2); }
+.prose .ul li::before { content: ""; position: absolute; left: 4px; top: 0.8em; width: 8px; height: 1px; background: var(--fg-subtle); }
+.prose code { font-family: var(--ff-mono); font-size: 0.9em; }
+math { font-size: 1.1em; }
+math[display="block"] { margin: var(--sp-6) 0; font-size: 1.3em; overflow-x: auto; }
+pre { margin: var(--sp-6) 0; padding: var(--sp-4); overflow-x: auto; background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--r-md); font: var(--fs-14)/1.5rem var(--ff-mono); tab-size: 4; }
+.k { color: var(--syn-keyword); } .n { color: var(--syn-number); } .f { color: var(--syn-function); } .c { color: var(--syn-comment); }
+.lab, .check { margin: var(--sp-8) 0; border-block: 1px solid var(--line-strong); padding: var(--sp-4) 0 var(--sp-6); font-size: var(--fs-14); line-height: var(--lh-14); }
+.lab h3, .check legend { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-semibold); }
+.lab .sub { color: var(--fg-muted); margin: 2px 0 var(--sp-4); }
+.lab svg { display: block; width: 100%; height: auto; }
+.lab svg text { font: 13px var(--ff-mono); fill: var(--fg-muted); }
+.lab .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-3); }
+.lab .ctl label { display: flex; align-items: center; gap: var(--sp-3); flex: 1 1 16rem; }
+.lab input[type="range"] { flex: 1; min-width: 0; height: 24px; }
+.lab .read { margin-top: var(--sp-4); min-height: 2.5rem; }
+.check label { display: flex; align-items: center; gap: var(--sp-3); min-height: 2.75rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+.check label:hover { background: var(--hover); }
+.check .btn { margin-top: var(--sp-4); }
+.feed { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); }
+.feed.ok { background: var(--success-soft); } .feed.no { background: var(--danger-soft); }
+.feed strong { display: block; } .feed.ok strong { color: var(--success); } .feed.no strong { color: var(--danger); }
+.end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); margin-top: var(--sp-12); padding-top: var(--sp-6); border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: var(--lh-14); }
+.end p { flex: 1 1 14rem; color: var(--fg-muted); }
+
+@media (max-width: 1279px) {
+  .lesson-grid { grid-template-columns: minmax(0, var(--measure)); }
+  .toc { display: none; }
+}
+@media (max-width: 1099px) {
+  .panel { position: absolute; inset: 0 0 0 auto; z-index: var(--z-panel); box-shadow: var(--shadow-overlay); }
+}
+@media (max-width: 767px) {
+  .shell { display: block; padding-bottom: 3.75rem; }
+  .side { display: none; }
+  .tabbar { display: flex; position: fixed; inset: auto 0 0; z-index: var(--z-sticky); height: 3.75rem; background: var(--surface); border-top: 1px solid var(--line); }
+  .tabbar a { flex: 1; display: grid; place-items: center; text-decoration: none; color: var(--fg-muted); font-size: var(--fs-13); }
+  .tabbar a[aria-current] { color: var(--fg); font-weight: var(--fw-semibold); box-shadow: inset 0 2px 0 var(--fg); }
+  .tabbar a:focus-visible { outline-offset: -3px; }
+  .roadmap { height: calc(100dvh - 3.75rem); }
+  .head .field { width: auto; flex: 1 1 100%; order: 9; }
+  .field input { font-size: var(--fs-16); }
+  .panel { width: 100%; border-left: 0; }
+  .filters legend { float: none; width: 100%; }
+  .list thead { position: absolute; clip-path: inset(50%); }
+  .list tr { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-1) var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+  .list td { border: 0; padding: 0; }
+  .only-sm { display: inline; }
+  .list td:nth-child(1), .list td:nth-child(4) { grid-column: 1 / -1; }
+  .lesson-top { padding: 0 var(--sp-4); }
+  .lesson-grid { padding: var(--sp-8) var(--sp-4) var(--sp-16); }
+  .prose h1 { font-size: 1.75rem; line-height: 2.125rem; }
+  .prose .lede { font-size: 1.125rem; line-height: 1.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-locked" viewBox="0 0 16 16"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="s-available" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+  <symbol id="s-in_progress" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M8 2.25a5.75 5.75 0 0 1 0 11.5z" fill="currentColor"/></symbol>
+  <symbol id="s-completed" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m5.3 8.2 1.9 1.9 3.5-4" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+  <symbol id="s-mastered" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 .6 15.4 8 8 15.4.6 8zM8 5 5 8l3 3 3-3z" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" stroke-width="1.75"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><path d="M10.5 10.5 14 14M12 7A5 5 0 1 1 2 7a5 5 0 0 1 10 0z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
+<div class="shell">
+  <aside class="side">
+    <div class="logo"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 4h16v4h-5l-1 3h3v3H4v-3h3L6 8H1z" fill="currentColor"/></svg>AI Forge</div>
+    <nav class="nav" id="nav-app" aria-label="Principal"><ul>
+      <li><a href="#roadmap">Painel</a></li><li><a href="#roadmap" aria-current="page">Roadmap</a></li><li><a href="#roadmap">Laboratórios</a></li><li><a href="#roadmap">Desafios</a></li><li><a href="#roadmap">Projetos</a></li><li><a href="#roadmap">Revisão</a></li><li><a href="#roadmap">Biblioteca</a></li><li><a href="#roadmap">Portfólio</a></li>
+    </ul></nav>
+    <nav class="outline" id="nav-lesson" aria-label="Aulas do módulo" hidden></nav>
+    <footer>
+      <button class="btn" type="button" data-theme-toggle>Usar tema claro</button>
+      <p>Protótipo estático. Módulos, progresso e aulas são ilustrativos.</p>
+    </footer>
+  </aside>
+
+  <main id="conteudo" tabindex="-1" style="outline:0">
+    <section class="roadmap" id="v-roadmap" aria-labelledby="t-roadmap">
+      <header class="head">
+        <h1 id="t-roadmap">Roadmap</h1>
+        <div class="field"><svg width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="text" role="searchbox" aria-label="Buscar módulo ou aula" placeholder="Buscar módulo ou aula" autocomplete="off"></div>
+        <button class="btn" type="button" id="b-filter" aria-expanded="false" aria-controls="filters">Filtros</button>
+        <div class="seg" role="group" aria-label="Visualização"><button type="button" id="b-map" aria-pressed="true">Mapa</button><button type="button" id="b-list" aria-pressed="false">Lista</button></div>
+      </header>
+      <div>
+        <div class="filters" id="filters" hidden></div>
+        <p class="sr" role="status" id="live"></p>
+      </div>
+      <div class="work">
+        <div class="canvas" id="canvas" role="region" aria-label="Mapa de módulos" aria-describedby="map-help">
+          <p class="sr" id="map-help">Use as setas para andar entre módulos, Enter para abrir detalhes e E para mostrar as aulas. A visualização em lista traz o mesmo conteúdo.</p>
+          <div class="world" id="world"></div>
+          <div class="zoom" role="group" aria-label="Zoom"><button type="button" id="z-out" aria-label="Diminuir zoom">−</button><output id="z-val" class="mono">100%</output><button type="button" id="z-in" aria-label="Aumentar zoom">+</button><button type="button" id="z-fit">Ver tudo</button></div>
+        </div>
+        <div class="list" id="list" hidden></div>
+        <aside class="panel" id="panel" aria-label="Detalhes do módulo" hidden></aside>
+      </div>
+    </section>
+
+    <section id="v-lesson" hidden>
+      <header class="lesson-top">
+        <nav aria-label="Trilha de navegação"><a href="#roadmap">Roadmap</a> / Matemática para IA</nav>
+        <span class="mono muted">Aula 4 de 6</span>
+      </header>
+      <div class="lesson-grid">
+        <article class="prose">
+          <h1>Gradiente descendente</h1>
+          <p class="lede">Ao final, você implementa o algoritmo do zero e explica por que a taxa de aprendizado decide se ele converge.</p>
+          <div class="meta"><span>45 min</span><span>Obrigatória</span><span class="state" data-state="in_progress"><svg width="16" height="16" aria-hidden="true"><use href="#s-in_progress"/></svg>Em andamento</span></div>
+
+          <h2 id="intuicao">Intuição</h2>
+          <p>Imagine descer uma encosta com neblina. Você não vê o vale, mas sente a inclinação sob os pés. A cada passo, anda na direção em que o chão mais desce.</p>
+          <p>Treinar um modelo segue a mesma ideia: a altura é o erro, a posição são os parâmetros e a inclinação é o gradiente.</p>
+
+          <h2 id="tecnica">Explicação técnica</h2>
+          <p>A cada passo, o parâmetro anda no sentido contrário ao da derivada, na proporção da taxa de aprendizado <math><mi>η</mi></math>:</p>
+          <math display="block"><msub><mi>w</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>w</mi><mi>t</mi></msub><mo>−</mo><mi>η</mi><mspace width="0.2em"/><mi>f</mi><mo lspace="0" rspace="0">′</mo><mo>(</mo><msub><mi>w</mi><mi>t</mi></msub><mo>)</mo></math>
+          <p>No laboratório, a função é <math><mi>f</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></math>, com mínimo em <math><mi>w</mi><mo>=</mo><mn>3</mn></math>. Compare uma taxa de 0,10 com uma de 1,05.</p>
+
+          <section class="lab" aria-labelledby="lab-t">
+            <h3 id="lab-t">Laboratório: gradiente descendente</h3>
+            <p class="sub">Simulação educacional, calculada no seu navegador.</p>
+            <svg viewBox="0 0 688 290" role="img" aria-labelledby="lab-t" aria-describedby="lab-read"><g id="plot"></g></svg>
+            <div class="ctl">
+              <label for="eta">Taxa η <input id="eta" type="range" min="0.05" max="1.1" step="0.05" value="0.1"><output id="eta-v" class="mono" for="eta">0,10</output></label>
+              <button type="button" class="btn" id="l-step">Dar 1 passo</button><button type="button" class="btn" id="l-ten">Dar 10 passos</button><button type="button" class="btn ghost" id="l-reset">Reiniciar</button>
+            </div>
+            <p class="read" id="lab-read" role="status"></p>
+          </section>
+
+          <h2 id="exemplos">Exemplos práticos</h2>
+          <p>A versão mínima em Python cabe em poucas linhas:</p>
+<pre tabindex="0" aria-label="Exemplo em Python"><code><span class="k">def</span> <span class="f">descer</span>(derivada, w, taxa, passos):
+    <span class="k">for</span> _ <span class="k">in</span> <span class="f">range</span>(passos):
+        w = w - taxa * derivada(w)
+    <span class="k">return</span> w
+
+<span class="c"># f(w) = (w - 3)**2, logo f'(w) = 2 * (w - 3)</span>
+<span class="f">descer</span>(<span class="k">lambda</span> w: <span class="n">2</span> * (w - <span class="n">3</span>), w=<span class="n">-2.0</span>, taxa=<span class="n">0.1</span>, passos=<span class="n">50</span>)</code></pre>
+
+          <form class="check" id="check">
+            <fieldset><legend>Nessa função, o que acontece quando a taxa passa de 1?</legend>
+              <label><input type="radio" name="a" value="a">Converge, porém mais devagar</label>
+              <label><input type="radio" name="a" value="b">Cada passo termina mais longe do mínimo</label>
+              <label><input type="radio" name="a" value="c">Para no mínimo em um único passo</label>
+            </fieldset>
+            <button class="btn" type="submit">Verificar resposta</button>
+            <div id="feed" role="status"></div>
+          </form>
+
+          <h2 id="erros">Erros comuns</h2>
+          <ul class="ul"><li>Aumentar a taxa para acelerar o treino e não notar que o erro passou a subir.</li><li>Somar o gradiente em vez de subtrair, o que leva ao topo da encosta.</li></ul>
+
+          <h2 id="resumo">Resumo</h2>
+          <p>O gradiente dá a direção e a taxa dá o tamanho do passo. Uma taxa pequena demais desperdiça passos; uma grande demais afasta do mínimo.</p>
+
+          <div class="end"><p id="end-msg" role="status">Concluir a aula registra a leitura e soma 20 XP. Domínio depende do quiz, dos desafios e do projeto.</p><button type="button" class="btn primary" id="done">Concluir aula</button></div>
+        </article>
+        <aside class="toc" aria-label="Apoio da aula">
+          <h2>Nesta aula</h2>
+          <ul><li><a href="#intuicao">Intuição</a></li><li><a href="#tecnica">Explicação técnica</a></li><li><a href="#exemplos">Exemplos práticos</a></li><li><a href="#erros">Erros comuns</a></li><li><a href="#resumo">Resumo</a></li></ul>
+          <h2>Depois da aula</h2>
+          <ul><li class="muted">Desafio: descida com parada</li><li class="muted">Quiz da aula</li></ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="tabbar" aria-label="Principal, celular"><a href="#roadmap">Painel</a><a href="#roadmap" aria-current="page">Roadmap</a><a href="#roadmap">Revisão</a><a href="#roadmap">Mais</a></nav>
+
+<script>
+const $ = s => document.querySelector(s);
+const STATE = { locked: 'Bloqueado', available: 'Disponível', in_progress: 'Em andamento', completed: 'Concluído', mastered: 'Dominado' };
+const CAT = { foundations: ['FUN', 'Fundamentos'], data: ['DAD', 'Dados'], ml: ['ML', 'Machine learning'], 'deep-learning': ['DL', 'Deep learning'], language: ['LIN', 'Linguagem'], systems: ['SIS', 'Sistemas'], production: ['PRD', 'Produção'], specialization: ['ESP', 'Especialização'] };
+const M = (n, title, category, state, progress, prereq, lessons, outline) => ({ n, title, category, state, progress, prereq, lessons, outline });
+// Dados ilustrativos. Formato real: GET /roadmap.
+const mods = [
+  M(1, 'Fundamentos de Programação', 'foundations', 'mastered', 1, [], ['Variáveis e tipos', 'Funções', 'Coleções', 'Arquivos e erros']),
+  M(3, 'Engenharia de Software', 'foundations', 'completed', 1, [1], ['Controle de versão', 'Testes', 'APIs HTTP']),
+  M(2, 'Matemática para IA', 'foundations', 'in_progress', .5, [1], ['Vetores', 'Matrizes', 'Derivadas', 'Gradiente descendente', 'Probabilidade', 'Teorema de Bayes']),
+  M(4, 'Dados e SQL', 'data', 'available', 0, [1], ['Consultas', 'Modelagem', 'Limpeza de dados']),
+  M(5, 'Machine Learning', 'ml', 'locked', 0, [2, 4], ['Regressão linear', 'Classificação', 'Agrupamento']),
+  M(6, 'Avaliação de Modelos', 'ml', 'locked', 0, [5], ['Métricas', 'Validação cruzada']),
+  M(7, 'Redes Neurais', 'deep-learning', 'locked', 0, [5], ['Neurônio', 'Ativações', 'Retropropagação']),
+  M(15, 'MLOps e Observabilidade', 'production', 'locked', 0, [3, 6], ['Versionar modelos', 'Monitorar']),
+  M(8, 'Visão Computacional', 'deep-learning', 'locked', 0, [7], ['Convolução', 'Arquiteturas']),
+  M(9, 'Texto e Embeddings', 'language', 'locked', 0, [7], ['Tokenização', 'Similaridade']),
+  M(10, 'Transformers', 'language', 'locked', 0, [9], ['Atenção', 'Arquitetura', 'Amostragem']),
+  M(13, 'Fine-tuning', 'language', 'locked', 0, [10], ['Preparar dados', 'LoRA']),
+  M(11, 'Busca e RAG', 'systems', 'locked', 0, [10], ['Indexação', 'Recuperação', 'Avaliação']),
+  M(14, 'Inferência', 'production', 'locked', 0, [10], ['Latência', 'Quantização']),
+  M(12, 'Agentes', 'systems', 'locked', 0, [11], ['Ferramentas', 'Grafo de execução']),
+  M(17, 'Sistemas Multiagente', 'specialization', 'locked', 0, [12], [], true),
+  M(16, 'IA em Produção', 'production', 'locked', 0, [12, 14], ['Arquitetura', 'Implantação'])
+];
+const by = n => mods.find(m => m.n === n);
+const depth = m => m.depth ??= m.prereq.length ? 1 + Math.max(...m.prereq.map(p => depth(by(p)))) : 0;
+const rows = []; mods.forEach(m => (rows[depth(m)] ??= []).push(m));
+const RECOMMENDED = 2, W = 264, H = 84, GX = 40, GY = 60;
+const open = new Set(); let sel = null, cursor = 2, view = { x: 0, y: 0, k: 1 }, size = { w: 0, h: 0 }, query = '';
+const fs = new Set(), fc = new Set();
+const pad = n => String(n).padStart(2, '0');
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const icon = id => `<svg width="16" height="16" aria-hidden="true"><use href="#${id}"/></svg>`;
+const state = s => `<span class="state" data-state="${s}">${icon('s-' + s)}${STATE[s]}</span>`;
+const cat = (m, full) => `<span class="cat mono" style="--k:var(--cat-${m.category})">${full ? CAT[m.category][1] : CAT[m.category][0]}</span>`;
+const doneCount = m => Math.round(m.progress * m.lessons.length);
+const match = m => (!fs.size || fs.has(m.state)) && (!fc.size || fc.has(m.category)) && (!query || [m.title, ...m.lessons].some(t => norm(t).includes(query)));
+const filtering = () => fs.size || fc.size || query;
+
+function layout() {
+  const maxW = Math.max(...rows.map(r => r.length * W + (r.length - 1) * GX)); let y = 30;
+  rows.forEach(r => {
+    let x = (maxW - (r.length * W + (r.length - 1) * GX)) / 2, tall = 0;
+    r.forEach(m => { m.x = x; m.y = y; m.h = H + (open.has(m.n) ? 10 + 28 * Math.max(1, m.lessons.length) : 0); tall = Math.max(tall, m.h); x += W + GX; });
+    r.bottom = y + tall; y += tall + GY;
+  });
+  size = { w: maxW, h: y - GY };
+}
+function ancestors(n, set = new Set()) { by(n)?.prereq.forEach(p => { set.add(p + '>' + n); ancestors(p, set); }); return set; }
+function edges() {
+  const on = sel ? ancestors(sel) : new Set();
+  return mods.flatMap(m => m.prereq.map(p => {
+    const a = by(p), x1 = a.x + W / 2, x2 = m.x + W / 2, y1 = a.y + a.h, mid = rows[a.depth].bottom + GY / 2 - 8, r = Math.min(8, Math.abs(x2 - x1) / 2), d = Math.sign(x2 - x1);
+    const path = r < 1 ? `M${x1} ${y1}V${m.y}` : `M${x1} ${y1}V${mid - r}Q${x1} ${mid} ${x1 + d * r} ${mid}H${x2 - d * r}Q${x2} ${mid} ${x2} ${mid + r}V${m.y}`;
+    const met = ['completed', 'mastered'].includes(a.state), hot = on.has(p + '>' + m.n);
+    return { hot, s: `<path class="edge${met ? '' : ' unmet'}${hot ? ' on' : ''}" d="${path}"/>` };
+  })).sort((a, b) => a.hot - b.hot).map(e => e.s).join('');
+}
+function draw() {
+  layout();
+  $('#world').innerHTML = `<svg width="${size.w}" height="${size.h}" aria-hidden="true">${edges()}</svg>` + mods.map(m => {
+    const isOpen = open.has(m.n);
+    const lessons = m.lessons.map((l, i) => `<li><a href="#aula" tabindex="${isOpen ? 0 : -1}">${i < doneCount(m) ? icon('s-completed') + '<span class="sr">Concluída: </span>' : icon('s-available')}${l}</a></li>`).join('') || '<li><span class="l">Aulas em preparação</span></li>';
+    return `<div class="node${sel === m.n ? ' sel' : ''}${filtering() && !match(m) ? ' dim' : ''}" data-state="${m.state}" style="left:${m.x}px;top:${m.y}px;height:${m.h}px">
+      ${m.n === RECOMMENDED ? '<span class="next" aria-hidden="true">Próximo passo</span>' : ''}
+      <button type="button" class="node-main" data-n="${m.n}" tabindex="${cursor === m.n ? 0 : -1}" aria-label="Módulo ${m.n}: ${m.title}. ${CAT[m.category][1]}. ${STATE[m.state]}${m.state === 'in_progress' ? ', ' + m.progress * 100 + '%' : ''}${m.outline ? '. Esboço' : ''}${m.n === RECOMMENDED ? '. Próximo passo recomendado' : ''}" aria-expanded="${sel === m.n}" aria-controls="panel">
+        <span class="row"><span class="mono subtle">${pad(m.n)}</span>${cat(m)}</span><span class="node-title">${m.title}</span>
+        <span class="row">${state(m.state)}<span class="mono muted pct">${m.outline ? 'Esboço' : m.state === 'in_progress' ? m.progress * 100 + '%' : ''}</span></span></button>
+      <button type="button" class="node-exp" data-exp="${m.n}" tabindex="${cursor === m.n ? 0 : -1}" aria-expanded="${isOpen}" aria-label="Aulas de ${m.title}">${icon('i-down')}</button>
+      ${isOpen ? `<ul class="lessons">${lessons}</ul>` : ''}</div>`;
+  }).join('');
+  const shown = mods.filter(match).sort((a, b) => a.n - b.n);
+  $('#list').innerHTML = shown.length ? `<table><caption class="sr">Módulos do roadmap e seus pré-requisitos</caption><thead><tr><th scope="col">Módulo</th><th scope="col">Estado</th><th scope="col">Categoria</th><th scope="col">Pré-requisitos</th></tr></thead><tbody>${shown.map(m => `<tr class="${sel === m.n ? 'sel' : ''}"><td><span class="mono subtle">${pad(m.n)}</span> <button type="button" data-n="${m.n}">${m.title}</button>${m.outline ? ' <span class="mono muted">Esboço</span>' : ''}</td><td>${state(m.state)}${m.state === 'in_progress' ? ` <span class="mono muted">${m.progress * 100}%</span>` : ''}</td><td>${cat(m, true)}</td><td class="muted"><span class="only-sm">Pré-requisitos: </span>${m.prereq.map(p => by(p).title).join(', ') || 'nenhum'}</td></tr>`).join('')}</tbody></table>`
+    : '<div class="empty"><h2>Nenhum módulo corresponde à busca</h2><p class="muted">Revise o termo ou remova os filtros ativos.</p><button type="button" class="btn" data-clear>Limpar busca e filtros</button></div>';
+  $('#live').textContent = filtering() ? `${shown.length} de ${mods.length} módulos correspondem` : '';
+  const n = fs.size + fc.size; $('#b-filter').textContent = n ? `Filtros (${n})` : 'Filtros';
+}
+function apply(glide) {
+  $('#world').classList.toggle('glide', !!glide);
+  $('#world').style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`;
+  $('#canvas').style.backgroundPosition = `${view.x}px ${view.y}px`;
+  $('#z-val').textContent = Math.round(view.k * 100) + '%';
+}
+const box = () => $('#canvas').getBoundingClientRect();
+function center(n, k = view.k) { const m = by(n), b = box(); view = { k, x: b.width / 2 - (m.x + W / 2) * k, y: b.height / 2 - (m.y + m.h / 2) * k }; apply(true); }
+function start() { const b = box(), k = Math.max(.75, Math.min(1, (b.width - 48) / size.w)), m = by(cursor); view = { k, x: size.w * k <= b.width - 48 ? (b.width - size.w * k) / 2 : b.width / 2 - (m.x + W / 2) * k, y: Math.min(16, b.height / 2 - (m.y + m.h / 2) * k) }; apply(); }
+function reveal(n) { const m = by(n), b = box(), l = m.x * view.k + view.x, t = m.y * view.k + view.y; if (l < 24 || t < 32 || l + W * view.k > b.width - 24 || t + m.h * view.k > b.height - 72) center(n); }
+function fit() { const b = box(), k = Math.min(1, (b.width - 48) / size.w, (b.height - 112) / size.h); view = { k, x: (b.width - size.w * k) / 2, y: 16 }; apply(true); }
+function zoom(f, cx, cy) { const b = box(); cx ??= b.width / 2; cy ??= b.height / 2; const k = Math.min(1.75, Math.max(.35, view.k * f)), r = k / view.k; view = { k, x: cx - (cx - view.x) * r, y: cy - (cy - view.y) * r }; apply(); }
+const focusNode = n => $(`.node-main[data-n="${n}"]`)?.focus({ preventScroll: true });
+const isList = () => !$('#list').hidden;
+
+function select(n, move = true) {
+  sel = n; if (n) cursor = n; draw();
+  const p = $('#panel'); p.hidden = !n; if (!n) return;
+  const m = by(n), miss = m.prereq.map(by).filter(x => !['completed', 'mastered'].includes(x.state));
+  const why = { locked: `Falta concluir ${miss.map(x => x.title).join(' e ')}. Você pode ler o conteúdo, mas o progresso só conta após o desbloqueio.`, available: 'Pré-requisitos concluídos. Você pode começar.', in_progress: `${doneCount(m)} de ${m.lessons.length} aulas concluídas.`, completed: 'Aulas obrigatórias e quiz concluídos. O domínio ainda está em aberto.', mastered: 'Avaliação de domínio, desafios e projeto concluídos.' }[m.state];
+  const act = m.outline ? '' : { locked: '<a class="btn primary" href="#aula">Ler conteúdo</a><button type="button" class="btn">Fazer teste de nivelamento</button>', available: '<a class="btn primary" href="#aula">Começar módulo</a>', in_progress: '<a class="btn primary" href="#aula">Continuar: Gradiente descendente</a>', completed: '<button type="button" class="btn primary">Fazer avaliação de domínio</button>', mastered: '<a class="btn" href="#aula">Rever conteúdo</a>' }[m.state];
+  p.innerHTML = `<div class="row"><span class="mono subtle">${pad(m.n)}</span>${cat(m, true)}<button type="button" class="btn ghost icon" style="margin:0 -10px 0 auto" id="p-x" aria-label="Fechar detalhes">${icon('i-x')}</button></div>
+    <h2 tabindex="-1">${m.title}</h2>${state(m.state)}
+    ${m.state === 'in_progress' ? `<div class="bar" data-state="in_progress" role="progressbar" aria-label="Progresso do módulo" aria-valuenow="${m.progress * 100}" aria-valuemin="0" aria-valuemax="100"><i style="width:${m.progress * 100}%"></i></div>` : ''}
+    <p class="muted" style="margin-top:var(--sp-2)">${why}</p>
+    ${m.outline ? '<p class="note">Este módulo é um esboço. Os tópicos estão definidos, e as aulas ainda não foram escritas.</p>' : `<div class="act">${act}</div>`}
+    <h3>Pré-requisitos</h3><ul>${m.prereq.map(x => `<li><button type="button" data-go="${x}">${by(x).title}</button>${state(by(x).state)}</li>`).join('') || '<li class="muted">Nenhum</li>'}</ul>
+    ${m.lessons.length ? `<h3>Aulas</h3><ul>${m.lessons.map((l, i) => `<li><a href="#aula">${l}</a><span class="mono muted">${i < doneCount(m) ? 'Concluída' : ''}</span></li>`).join('')}</ul>` : ''}
+    <h3>Para dominar</h3><ul class="muted"><li>Quiz do módulo <span class="mono">70%</span></li><li>Avaliação de domínio <span class="mono">85%</span></li><li>Desafios obrigatórios <span class="mono">aprovados</span></li><li>Projeto com rubrica <span class="mono">entregue</span></li></ul>`;
+  $('#p-x').onclick = close; p.scrollTop = 0;
+  if (move) { p.querySelector('h2').focus(); if (!isList()) reveal(n); }
+}
+function close() { const n = sel; select(null); isList() ? $(`#list [data-n="${n}"]`)?.focus() : focusNode(n); }
+function mode(list) { $('#list').hidden = !list; $('#canvas').hidden = list; $('#b-list').setAttribute('aria-pressed', list); $('#b-map').setAttribute('aria-pressed', !list); if (!list) start(); }
+function expand(n) { open.has(n) ? open.delete(n) : open.add(n); cursor = n; draw(); if (open.has(n)) reveal(n); }
+
+$('#v-roadmap').addEventListener('click', e => {
+  const t = e.target.closest('[data-n],[data-exp],[data-go],[data-clear]'); if (!t) return;
+  if (t.dataset.exp) { expand(+t.dataset.exp); $(`[data-exp="${t.dataset.exp}"]`).focus({ preventScroll: true }); }
+  else if ('clear' in t.dataset) { fs.clear(); fc.clear(); query = $('#q').value = ''; document.querySelectorAll('#filters input').forEach(i => i.checked = false); draw(); $('#q').focus(); }
+  else select(+(t.dataset.n || t.dataset.go));
+});
+$('#world').addEventListener('keydown', e => {
+  const t = e.target.closest('.node-main'); if (!t || e.ctrlKey || e.metaKey || e.altKey) return;
+  const m = by(+t.dataset.n), row = rows[m.depth], i = row.indexOf(m);
+  const near = a => a.sort((p, q) => Math.abs(p.x - m.x) - Math.abs(q.x - m.x))[0];
+  const to = { ArrowUp: () => near(m.prereq.map(by)), ArrowDown: () => near(mods.filter(x => x.prereq.includes(m.n))), ArrowLeft: () => row[i - 1], ArrowRight: () => row[i + 1], Home: () => by(1), End: () => rows.at(-1).at(-1) }[e.key];
+  if (to) { e.preventDefault(); const x = to(); if (x) { cursor = x.n; draw(); reveal(x.n); focusNode(x.n); } }
+  else if (e.key.toLowerCase() === 'e') { expand(m.n); focusNode(m.n); }
+  else if (e.key === '+' || e.key === '=') zoom(1.2); else if (e.key === '-') zoom(1 / 1.2); else if (e.key === '0') fit();
+  else if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && sel && !$('#v-roadmap').hidden && e.target !== $('#q')) close(); });
+const cv = $('#canvas'); let drag = null;
+cv.addEventListener('pointerdown', e => { if (e.button || e.target.closest('button,a')) return; drag = { x: e.clientX - view.x, y: e.clientY - view.y }; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
+cv.addEventListener('pointermove', e => { if (drag) { view.x = e.clientX - drag.x; view.y = e.clientY - drag.y; apply(); } });
+['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { drag = null; cv.classList.remove('drag'); }));
+cv.addEventListener('wheel', e => { e.preventDefault(); const b = box(); if (e.ctrlKey || e.metaKey) zoom(Math.exp(-e.deltaY * .002), e.clientX - b.left, e.clientY - b.top); else { view.x -= e.deltaX; view.y -= e.deltaY; apply(); } }, { passive: false });
+$('#z-in').onclick = () => zoom(1.2); $('#z-out').onclick = () => zoom(1 / 1.2); $('#z-fit').onclick = fit;
+$('#b-map').onclick = () => mode(false); $('#b-list').onclick = () => mode(true);
+$('#b-filter').onclick = e => { const f = $('#filters'); f.hidden = !f.hidden; e.currentTarget.setAttribute('aria-expanded', !f.hidden); };
+$('#q').oninput = e => { query = norm(e.target.value.trim()); draw(); };
+$('#q').onkeydown = e => { if (e.key === 'Enter') { const m = mods.filter(match).sort((a, b) => a.n - b.n)[0]; if (m) select(m.n); } if (e.key === 'Escape') { e.target.value = query = ''; draw(); } };
+$('#filters').innerHTML = `<fieldset><legend>Estado</legend>${Object.keys(STATE).map(s => `<label><input type="checkbox" data-f="s" value="${s}">${state(s)}</label>`).join('')}</fieldset><fieldset><legend>Categoria</legend>${Object.keys(CAT).map(c => `<label><input type="checkbox" data-f="c" value="${c}">${cat({ category: c }, true)}</label>`).join('')}</fieldset>`;
+$('#filters').onchange = e => { const s = e.target.dataset.f === 's' ? fs : fc; e.target.checked ? s.add(e.target.value) : s.delete(e.target.value); draw(); };
+
+/* Aula */
+$('#nav-lesson').innerHTML = `<p class="mono subtle" style="padding:0 var(--sp-2) var(--sp-2)">Módulo 02</p><ul>${by(2).lessons.map((l, i) => `<li><a href="#aula"${i === 3 ? ' aria-current="page"' : ''}><span class="state" data-state="${i < 3 ? 'completed' : i === 3 ? 'in_progress' : 'available'}">${icon(i < 3 ? 's-completed' : i === 3 ? 's-in_progress' : 's-available')}</span><span>${l}${i < 3 ? '<span class="sr"> (concluída)</span>' : ''}</span></a></li>`).join('')}</ul>`;
+const f = w => (w - 3) ** 2, br = (x, d = 2) => x.toFixed(d).replace('.', ',').replace('-', '−');
+let path = [-2];
+const X = w => 44 + (w + 4) / 14 * 632, Y = v => 250 - v / 50 * 232;
+function plot() {
+  const eta = +$('#eta').value; $('#eta-v').textContent = br(eta);
+  let d = ''; for (let w = -4; w <= 10.001; w += .1) d += `${d ? 'L' : 'M'}${X(w).toFixed(1)} ${Y(f(w)).toFixed(1)}`;
+  const vis = path.filter(w => w >= -4 && w <= 10), last = path.at(-1);
+  $('#plot').innerHTML = `<path d="M44 18V250H676" fill="none" stroke="var(--line-strong)"/>${[-4, 0, 3, 6, 10].map(w => `<text x="${X(w)}" y="272" text-anchor="middle">${br(w, 0)}</text>`).join('')}${[0, 25, 50].map(v => `<text x="34" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('')}<text x="676" y="240" text-anchor="end">w</text><text x="54" y="28">f(w)</text>
+    <path d="${d}" fill="none" stroke="var(--chart-1)" stroke-width="2"/><path d="${vis.map((w, i) => `${i ? 'L' : 'M'}${X(w)} ${Y(f(w))}`).join('')}" fill="none" stroke="var(--chart-2)" stroke-dasharray="3 4" stroke-width="1.5"/>
+    ${vis.map(w => `<circle cx="${X(w)}" cy="${Y(f(w))}" r="${w === last ? 7 : 3.5}" fill="${w === last ? 'var(--chart-2)' : 'var(--bg)'}" stroke="var(--chart-2)" stroke-width="1.5"/>`).join('')}`;
+  const q = Math.abs(1 - 2 * eta), msg = path.length === 1 ? 'Escolha uma taxa e dê o primeiro passo.' : q > 1.0001 ? 'O erro cresce a cada passo: a taxa está alta demais e o algoritmo diverge.' : Math.abs(q - 1) < .0001 ? 'Com taxa 1, o ponto salta de um lado para o outro sem se aproximar.' : f(last) < .001 ? 'Chegou muito perto do mínimo.' : 'O erro cai a cada passo: o algoritmo converge.';
+  $('#lab-read').innerHTML = `<span class="mono">passo ${path.length - 1}, w = ${br(last, 3)}, f(w) = ${br(f(last), 3)}</span><br>${msg}${vis.at(-1) !== last ? ' O ponto atual saiu da área do gráfico.' : ''}`;
+}
+const step = n => { while (n--) { const w = path.at(-1); path.push(w - +$('#eta').value * 2 * (w - 3)); } plot(); };
+$('#l-step').onclick = () => step(1); $('#l-ten').onclick = () => step(10);
+$('#l-reset').onclick = $('#eta').oninput = () => { path = [-2]; plot(); };
+$('#check').onsubmit = e => { e.preventDefault(); const a = new FormData(e.target).get('a'), o = $('#feed'); o.className = 'feed ' + (a === 'b' ? 'ok' : 'no'); o.innerHTML = !a ? '<strong>Escolha uma alternativa</strong>Depois verifique a resposta.' : (a === 'b' ? '<strong>Correto</strong>' : '<strong>Ainda não</strong>') + 'A distância até o mínimo é multiplicada por 1 − 2η a cada passo. Com η acima de 1, esse fator passa de 1 em módulo e o erro cresce.'; };
+$('#done').onclick = e => { e.target.textContent = 'Aula concluída'; e.target.setAttribute('aria-disabled', 'true'); e.target.onclick = null; $('#end-msg').textContent = 'Aula concluída. 20 XP somados. Próxima aula: Probabilidade.'; };
+
+function theme(t) { document.documentElement.dataset.theme = t; document.querySelectorAll('[data-theme-toggle]').forEach(b => b.textContent = t === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'); }
+$('[data-theme-toggle]').onclick = () => theme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+let current = null;
+function route() {
+  const h = location.hash.slice(1), lesson = h === 'aula' || !!document.getElementById(h)?.closest('#v-lesson');
+  if (current === lesson) return; const first = current === null; current = lesson;
+  $('#v-lesson').hidden = !lesson; $('#v-roadmap').hidden = lesson; $('#nav-lesson').hidden = !lesson; $('#nav-app').hidden = lesson;
+  document.title = (lesson ? 'Gradiente descendente' : 'Roadmap') + ' · AI Forge (protótipo)';
+  if (!first) { scrollTo(0, 0); $('#conteudo').focus({ preventScroll: true }); }
+  if (!lesson && !isList()) start();
+}
+theme(new URLSearchParams(location.search).get('theme') === 'light' ? 'light' : 'dark');
+draw(); plot(); addEventListener('hashchange', route); route();
+if (innerWidth < 768) mode(true); else { if (innerWidth >= 1100) select(RECOMMENDED, false); start(); }
+</script>
+</body>
+</html>

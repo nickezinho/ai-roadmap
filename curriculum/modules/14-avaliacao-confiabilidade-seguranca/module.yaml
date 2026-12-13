@@ -1,0 +1,26 @@
+slug: avaliacao-confiabilidade-seguranca
+number: 14
+title: Avaliação, Confiabilidade e Segurança
+category: production
+content_status: outline
+summary: Saber se um sistema de IA funciona, falha com segurança e resiste a uso hostil antes que o usuário descubra.
+objectives:
+  - Construir conjuntos de avaliação e regressão para sistemas de RAG e agentes
+  - Usar um modelo como avaliador com calibração contra julgamento humano
+  - Modelar ameaças e mitigar injeção de prompt e vazamento de dados
+estimated_hours: 35
+prerequisites: [rag-avancado, agentes-ia]
+skills:
+  - {slug: avaliacao-de-sistemas-ia, title: Avaliação de sistemas de IA}
+  - {slug: confiabilidade-de-ia, title: Confiabilidade}
+  - {slug: seguranca-de-ia, title: Segurança de aplicações de IA}
+labs: []
+outline:
+  - {topic: "Conjuntos de avaliação e testes de regressão", planned_lesson_slug: conjuntos-de-avaliacao}
+  - {topic: "Modelo como avaliador e concordância humana", planned_lesson_slug: modelo-como-avaliador}
+  - {topic: "Incerteza estatística ao comparar sistemas", planned_lesson_slug: comparacao-estatistica-de-sistemas}
+  - {topic: "Avaliação de trajetórias de agentes", planned_lesson_slug: avaliacao-de-trajetorias}
+  - {topic: "Alucinação e detecção de respostas sem base", planned_lesson_slug: alucinacao-e-fundamentacao}
+  - {topic: "Injeção de prompt e modelagem de ameaças", planned_lesson_slug: injecao-de-prompt}
+  - {topic: "Barreiras de proteção e degradação controlada", planned_lesson_slug: barreiras-de-protecao}
+  - {topic: "Viés, impacto e documentação de modelos", planned_lesson_slug: vies-e-documentacao}

@@ -1,0 +1,47 @@
+version: "1.0.0"
+paths:
+  - slug: zero-a-producao
+    title: Do zero à produção
+    description: A trilha completa, dos primeiros programas ao projeto final Nexus AI.
+    modules:
+      - fundamentos-programacao
+      - matematica-para-ia
+      - engenharia-de-dados
+      - machine-learning
+      - deep-learning
+      - visao-computacional-multimodal
+      - nlp-embeddings
+      - transformers-modelos-linguagem
+      - engenharia-llm
+      - rag-avancado
+      - agentes-ia
+      - sistemas-multiagente
+      - fine-tuning-alinhamento
+      - avaliacao-confiabilidade-seguranca
+      - mlops-infraestrutura
+      - capstone-nexus-ai
+  - slug: base-de-machine-learning
+    title: Base de Machine Learning
+    description: Programação, matemática, dados e modelos, até treinar redes neurais com segurança.
+    modules:
+      - fundamentos-programacao
+      - matematica-para-ia
+      - engenharia-de-dados
+      - machine-learning
+      - deep-learning
+  - slug: aplicacoes-com-llms
+    title: Aplicações com LLMs
+    description: O caminho mais curto até sistemas de RAG e agentes avaliados e em produção, sem pular a base.
+    modules:
+      - fundamentos-programacao
+      - matematica-para-ia
+      - engenharia-de-dados
+      - machine-learning
+      - deep-learning
+      - nlp-embeddings
+      - transformers-modelos-linguagem
+      - engenharia-llm
+      - rag-avancado
+      - agentes-ia
+      - avaliacao-confiabilidade-seguranca
+      - mlops-infraestrutura

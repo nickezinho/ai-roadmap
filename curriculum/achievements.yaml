@@ -1,0 +1,46 @@
+# target nulo: a regra vale para qualquer item do tipo. count: quantos são necessários.
+achievements:
+  - slug: primeiro-desafio
+    title: Primeiro teste verde
+    description: Passe em todos os testes de um desafio.
+    rule: {type: challenges_passed, target: null, count: 1}
+  - slug: dez-desafios
+    title: Mão na massa
+    description: Passe em dez desafios diferentes.
+    rule: {type: challenges_passed, target: null, count: 10}
+  - slug: fundamentos-concluido
+    title: Fundação firme
+    description: Conclua o módulo Fundamentos de Programação.
+    rule: {type: module_completed, target: fundamentos-programacao, count: 1}
+  - slug: matematica-concluido
+    title: Intuição antes da fórmula
+    description: Conclua o módulo Matemática para IA.
+    rule: {type: module_completed, target: matematica-para-ia, count: 1}
+  - slug: fundamentos-dominado
+    title: Código de confiança
+    description: Domine o módulo Fundamentos de Programação.
+    rule: {type: module_mastered, target: fundamentos-programacao, count: 1}
+  - slug: matematica-dominado
+    title: Geometria das ideias
+    description: Domine o módulo Matemática para IA.
+    rule: {type: module_mastered, target: matematica-para-ia, count: 1}
+  - slug: primeiro-projeto
+    title: Do exercício à obra
+    description: Entregue o seu primeiro projeto com a rubrica preenchida.
+    rule: {type: project_submitted, target: null, count: 1}
+  - slug: biblioteca-entregue
+    title: Biblioteca publicada
+    description: Entregue a biblioteca de processamento de dados do módulo 1.
+    rule: {type: project_submitted, target: biblioteca-processamento-dados, count: 1}
+  - slug: laboratorio-entregue
+    title: Laboratório próprio
+    description: Entregue o laboratório de otimização e probabilidade do módulo 2.
+    rule: {type: project_submitted, target: laboratorio-otimizacao-probabilidade, count: 1}
+  - slug: sequencia-7
+    title: Uma semana de forja
+    description: Estude por sete dias seguidos.
+    rule: {type: streak_days, target: null, count: 7}
+  - slug: sequencia-30
+    title: Hábito formado
+    description: Estude por trinta dias seguidos.
+    rule: {type: streak_days, target: null, count: 30}

@@ -1,0 +1,27 @@
+slug: capstone-nexus-ai
+number: 16
+title: "Capstone: Nexus AI"
+category: production
+content_status: outline
+summary: >-
+  Projeto final integrador: o Nexus AI, uma plataforma de conhecimento com RAG, agentes coordenados,
+  avaliação contínua e operação em produção, construída e defendida pelo aluno.
+objectives:
+  - Especificar um sistema de IA completo com critérios de aceite mensuráveis
+  - Integrar recuperação, agentes, avaliação e operação em um produto único
+  - Defender decisões técnicas com medições e registrar limites conhecidos
+estimated_hours: 80
+prerequisites: [sistemas-multiagente, fine-tuning-alinhamento, avaliacao-confiabilidade-seguranca, mlops-infraestrutura]
+skills:
+  - {slug: arquitetura-de-sistemas-ia, title: Arquitetura de sistemas de IA}
+  - {slug: integracao-ponta-a-ponta, title: Integração de ponta a ponta}
+  - {slug: comunicacao-tecnica, title: Comunicação técnica}
+labs: []
+outline:
+  - {topic: "Especificação, escopo e critérios de aceite", planned_lesson_slug: nexus-especificacao}
+  - {topic: "Arquitetura e registro de decisões", planned_lesson_slug: nexus-arquitetura}
+  - {topic: "Base de conhecimento e recuperação", planned_lesson_slug: nexus-base-de-conhecimento}
+  - {topic: "Agentes coordenados e ferramentas", planned_lesson_slug: nexus-agentes}
+  - {topic: "Avaliação contínua e segurança", planned_lesson_slug: nexus-avaliacao}
+  - {topic: "Implantação, observabilidade e custo", planned_lesson_slug: nexus-implantacao}
+  - {topic: "Defesa técnica e publicação no portfólio", planned_lesson_slug: nexus-defesa}

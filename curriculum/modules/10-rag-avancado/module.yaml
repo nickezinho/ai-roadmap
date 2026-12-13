@@ -1,0 +1,26 @@
+slug: rag-avancado
+number: 10
+title: RAG Avançado
+category: systems
+content_status: outline
+summary: Responder com base em documentos próprios, medindo separadamente a recuperação e a geração.
+objectives:
+  - Construir um pipeline de RAG com citações verificáveis
+  - Combinar busca lexical, vetorial e reordenação com ganho medido
+  - Localizar a etapa responsável por uma resposta ruim
+estimated_hours: 40
+prerequisites: [engenharia-llm]
+skills:
+  - {slug: indexacao-de-documentos, title: Indexação de documentos}
+  - {slug: recuperacao-de-informacao, title: Recuperação de informação}
+  - {slug: geracao-fundamentada, title: Geração fundamentada}
+labs: [pipeline-rag]
+outline:
+  - {topic: "Anatomia de um pipeline de RAG", planned_lesson_slug: anatomia-do-rag}
+  - {topic: "Extração e divisão de documentos", planned_lesson_slug: divisao-de-documentos}
+  - {topic: "Índices vetoriais e busca aproximada", planned_lesson_slug: indices-vetoriais}
+  - {topic: "Busca híbrida e reordenação", planned_lesson_slug: busca-hibrida-e-reordenacao}
+  - {topic: "Reescrita e decomposição de consultas", planned_lesson_slug: reescrita-de-consultas}
+  - {topic: "Citações, recusa e resposta fundamentada", planned_lesson_slug: citacoes-e-recusa}
+  - {topic: "Métricas de recuperação e de fidelidade", planned_lesson_slug: metricas-de-rag}
+  - {topic: "Grafos de conhecimento e RAG", planned_lesson_slug: rag-com-grafos}

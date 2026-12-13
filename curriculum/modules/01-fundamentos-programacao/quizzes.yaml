@@ -1,0 +1,1636 @@
+quizzes:
+  - slug: quiz-python-fundamentos
+    kind: lesson
+    lesson: python-fundamentos
+    title: "Verificação: valores, decisões e repetições"
+    pass_score: 70
+    questions:
+      - slug: fundamentos-range-final
+        type: numeric
+        prompt: "Qual é o último valor que `i` assume em `for i in range(8):`?"
+        answer: {value: 7, tolerance: 0}
+        explanation: "`range(8)` produz 0, 1, ..., 7. São oito valores, e o 8 fica de fora."
+        skill: python-essencial
+      - slug: fundamentos-reatribuicao
+        type: single
+        prompt: "Depois de `a = 5`, `b = a` e `a = a + 1`, quanto valem `a` e `b`?"
+        options:
+          - {id: a, text: "`a` vale 6 e `b` vale 6"}
+          - {id: b, text: "`a` vale 5 e `b` vale 6"}
+          - {id: c, text: "`a` vale 6 e `b` vale 5"}
+          - {id: d, text: "Ocorre um erro, pois `a` não é igual a `a + 1`"}
+        answer: [c]
+        explanation: "`b = a` cola a etiqueta `b` no valor 5. Depois, `a` passa a apontar para 6, e `b` continua no 5."
+        skill: python-essencial
+      - slug: fundamentos-ordem-elif
+        type: single
+        prompt: |
+          Com `x = 50`, o que este código imprime?
+
+          ```python
+          if x > 10:
+              print("médio")
+          elif x > 40:
+              print("grande")
+          else:
+              print("pequeno")
+          ```
+        options:
+          - {id: a, text: "médio"}
+          - {id: b, text: "grande"}
+          - {id: c, text: "médio e depois grande"}
+          - {id: d, text: "pequeno"}
+        answer: [a]
+        explanation: "Só o primeiro caminho verdadeiro é executado. Como 50 > 10, a segunda pergunta nem é feita. Para classificar direito, a condição mais restritiva deve vir antes."
+        skill: python-essencial
+      - slug: fundamentos-valores-falsos
+        type: multiple
+        prompt: "Quais destes valores contam como falsos em uma condição `if`?"
+        options:
+          - {id: a, text: "`0`"}
+          - {id: b, text: "`\"0\"`"}
+          - {id: c, text: "`[]`"}
+          - {id: d, text: "`None`"}
+          - {id: e, text: "`[0]`"}
+        answer: [a, c, d]
+        explanation: "Zero, coleções vazias e `None` são falsos. O texto `\"0\"` tem um caractere e a lista `[0]` tem um item: nenhum dos dois está vazio."
+        skill: python-essencial
+      - slug: fundamentos-comparar-float
+        type: single
+        prompt: "Um teste verifica `perda == 0.3`, mas `perda` foi calculada como `0.1 + 0.2`. Qual é a correção adequada?"
+        options:
+          - {id: a, text: "Trocar `==` por `=`"}
+          - {id: b, text: "Converter os dois lados para `int` antes de comparar"}
+          - {id: c, text: "Repetir a soma até o resultado ficar exato"}
+          - {id: d, text: "Verificar se a diferença absoluta é menor que uma tolerância pequena"}
+        answer: [d]
+        explanation: "`0.1 + 0.2` resulta em 0.30000000000000004. Repetir a conta dá o mesmo valor, e converter para `int` destrói a informação. A comparação com tolerância aceita o erro de arredondamento."
+        skill: python-essencial
+  - slug: quiz-estruturas-de-dados-python
+    kind: lesson
+    lesson: estruturas-de-dados-python
+    title: "Verificação: escolher a estrutura"
+    pass_score: 70
+    questions:
+      - slug: estruturas-chave-valida
+        type: single
+        prompt: "Qual destes valores **não** pode ser chave de um dicionário?"
+        options:
+          - {id: a, text: "`(3, 4)`"}
+          - {id: b, text: "`[3, 4]`"}
+          - {id: c, text: "`\"3,4\"`"}
+          - {id: d, text: "`34`"}
+        answer: [b]
+        explanation: "Listas são mutáveis. Se a chave mudasse, o `hash` apontaria para outra gaveta e o valor ficaria perdido. A tupla de números é imutável e serve como chave."
+        skill: estruturas-de-dados
+      - slug: estruturas-pertencimento
+        type: single
+        prompt: "Um programa verifica, para cada um de 100 mil documentos novos, se o identificador já está entre 1 milhão de identificadores vistos. Qual estrutura deve guardar os vistos?"
+        options:
+          - {id: a, text: "Uma lista, porque preserva a ordem de chegada"}
+          - {id: b, text: "Uma tupla, porque é imutável e portanto mais rápida de procurar"}
+          - {id: c, text: "Uma lista ordenada com `sort` a cada inserção"}
+          - {id: d, text: "Um conjunto, porque a busca não percorre os itens"}
+        answer: [d]
+        explanation: "A pergunta é de pertencimento. No conjunto, o custo médio da busca não cresce com o tamanho; em lista e tupla, cada busca pode percorrer um milhão de itens."
+        skill: estruturas-de-dados
+      - slug: estruturas-apelido
+        type: numeric
+        prompt: "Depois de `a = [1, 2]`, `b = a`, `c = a.copy()` e `b.append(3)`, quanto vale `len(a) + len(c)`?"
+        answer: {value: 5, tolerance: 0}
+        explanation: "`b` e `a` são a mesma lista, que fica com 3 itens. `c` é uma cópia feita antes e continua com 2. A soma é 5."
+        skill: estruturas-de-dados
+      - slug: estruturas-dict-get
+        type: single
+        prompt: "Em `contagem[t] = contagem.get(t, 0) + 1`, qual é o papel do `0`?"
+        options:
+          - {id: a, text: "É o valor usado quando `t` ainda não está no dicionário"}
+          - {id: b, text: "É o índice da primeira ocorrência de `t`"}
+          - {id: c, text: "Zera a contagem de `t` a cada volta"}
+          - {id: d, text: "Remove `t` do dicionário se a contagem for zero"}
+        answer: [a]
+        explanation: "`get` devolve o valor guardado ou, na falta da chave, o padrão informado. Assim a primeira ocorrência resulta em 0 + 1."
+        skill: estruturas-de-dados
+      - slug: estruturas-conjuntos-operacoes
+        type: multiple
+        prompt: "Com `treino = {1, 2, 3}` e `teste = {3, 4}`, quais afirmações são verdadeiras?"
+        options:
+          - {id: a, text: "`treino & teste` é `{3}`"}
+          - {id: b, text: "`treino - teste` é `{4}`"}
+          - {id: c, text: "`treino | teste` tem 4 itens"}
+          - {id: d, text: "`treino | teste` tem 5 itens"}
+        answer: [a, c]
+        explanation: "A interseção contém o que está nos dois. A diferença `treino - teste` é `{1, 2}`. A união não repete o 3, por isso tem 4 itens."
+        skill: estruturas-de-dados
+  - slug: quiz-funcoes-e-contratos
+    kind: lesson
+    lesson: funcoes-e-contratos
+    title: "Verificação: funções e contratos"
+    pass_score: 70
+    questions:
+      - slug: funcoes-padrao-mutavel
+        type: single
+        prompt: |
+          O que a segunda chamada devolve?
+
+          ```python
+          def registrar(x, historico=[]):
+              historico.append(x)
+              return historico
+
+          registrar(1)
+          registrar(2)
+          ```
+        options:
+          - {id: a, text: "`[2]`"}
+          - {id: b, text: "`[1, 2]`"}
+          - {id: c, text: "`None`"}
+          - {id: d, text: "Um erro, pois a lista padrão não pode ser alterada"}
+        answer: [b]
+        explanation: "O valor padrão é criado uma vez, quando a função é definida. As duas chamadas alteram a mesma lista. O remédio é usar `None` como padrão e criar a lista dentro da função."
+        skill: funcoes-e-modularidade
+      - slug: funcoes-print-ou-return
+        type: single
+        prompt: "Uma função termina com `print(resultado)` e não tem `return`. O que `y = f(3)` guarda em `y`?"
+        options:
+          - {id: a, text: "O texto impresso na tela"}
+          - {id: b, text: "O valor de `resultado`"}
+          - {id: c, text: "`None`"}
+          - {id: d, text: "`0`"}
+        answer: [c]
+        explanation: "Sem `return`, a função devolve `None`. Imprimir mostra o valor para uma pessoa, mas não o entrega ao programa."
+        skill: funcoes-e-modularidade
+      - slug: funcoes-efeito-colateral
+        type: single
+        prompt: "Qual versão de uma função que dobra os valores **não** altera a lista de quem chamou?"
+        options:
+          - {id: a, text: "`for i in range(len(v)): v[i] *= 2`, seguido de `return v`"}
+          - {id: b, text: "`v.extend(v)`, seguido de `return v`"}
+          - {id: c, text: "`w = v`, depois `w[i] *= 2` em um laço, seguido de `return w`"}
+          - {id: d, text: "`return [x * 2 for x in v]`"}
+        answer: [d]
+        explanation: "A compreensão cria uma lista nova. Em `w = v`, `w` é só um apelido, e alterar `w` altera a lista original."
+        skill: funcoes-e-modularidade
+      - slug: funcoes-entrada-invalida
+        type: single
+        prompt: "`taxa_de_acerto(acertos, total)` recebe `total = 0`. Qual comportamento ajuda mais a encontrar o defeito?"
+        options:
+          - {id: a, text: "Levantar `ValueError` informando o valor recebido"}
+          - {id: b, text: "Devolver `0`, para o relatório não parar"}
+          - {id: c, text: "Imprimir um aviso e devolver `None`"}
+          - {id: d, text: "Trocar o total por `1` em silêncio"}
+        answer: [a]
+        explanation: "As outras opções produzem um valor plausível que segue adiante e aparece como erro longe da causa. A exceção para o programa no lugar certo, com a informação necessária."
+        skill: funcoes-e-modularidade
+      - slug: funcoes-como-valores
+        type: numeric
+        prompt: "Com `etapas = [abs, lambda x: x + 1, lambda x: x * 2]` aplicadas em ordem, qual é o resultado para `-4`?"
+        answer: {value: 10, tolerance: 0}
+        explanation: "`abs(-4)` é 4, mais 1 é 5, vezes 2 é 10. A saída de cada etapa alimenta a seguinte."
+        skill: funcoes-e-modularidade
+  - slug: quiz-testes-automatizados-python
+    kind: lesson
+    lesson: testes-automatizados-python
+    title: "Verificação: testes que protegem"
+    pass_score: 70
+    questions:
+      - slug: testes-tolerancia-zero
+        type: single
+        prompt: "O valor esperado é `0.0` e o obtido é `1e-12`. Por que uma tolerância só relativa rejeita essa comparação?"
+        options:
+          - {id: a, text: "Porque números menores que `1e-9` não podem ser representados"}
+          - {id: b, text: "Porque a tolerância relativa só funciona com inteiros"}
+          - {id: c, text: "Porque a margem é proporcional ao maior dos valores, e aqui fica menor que a própria diferença"}
+          - {id: d, text: "Porque a tolerância relativa ignora o sinal dos números"}
+        answer: [c]
+        explanation: "Com tolerância relativa de 1%, a margem é 1% de `1e-12`, ou seja, `1e-14`, menor que a diferença de `1e-12`. Perto de zero, é preciso uma tolerância absoluta."
+        skill: testes-automatizados
+      - slug: testes-classe-de-entrada
+        type: single
+        prompt: "`normalizar` já é testada com `[10, 20, 30]`. Qual caso novo acrescenta mais proteção?"
+        options:
+          - {id: a, text: "`[7, 7, 7]`"}
+          - {id: b, text: "`[20, 40, 60]`"}
+          - {id: c, text: "`[11, 21, 31]`"}
+          - {id: d, text: "`[100, 200, 300]`"}
+        answer: [a]
+        explanation: "Valores iguais exercitam outro caminho, o da divisão por zero. Os demais repetem a mesma classe de entrada."
+        skill: testes-automatizados
+      - slug: testes-propriedades
+        type: multiple
+        prompt: "Quais propriedades valem para **qualquer** entrada não vazia da normalização para o intervalo de 0 a 1 estudada na aula?"
+        options:
+          - {id: a, text: "A saída tem o mesmo tamanho da entrada"}
+          - {id: b, text: "A média da saída é 0.5"}
+          - {id: c, text: "Todo valor da saída está entre 0 e 1"}
+          - {id: d, text: "A soma da saída é 1"}
+        answer: [a, c]
+        explanation: "A média e a soma dependem da distribuição dos dados: `[0, 0, 10]` vira `[0, 0, 1]`, com média de um terço. Tamanho e limites valem sempre."
+        skill: testes-automatizados
+      - slug: testes-mutacao
+        type: single
+        prompt: "Você troca `>=` por `>` no código de propósito, e todos os testes continuam passando. O que isso indica?"
+        options:
+          - {id: a, text: "Que os dois operadores são equivalentes em Python"}
+          - {id: b, text: "Que falta um caso exatamente no limite da condição"}
+          - {id: c, text: "Que os testes estão bons, pois são estáveis"}
+          - {id: d, text: "Que a cobertura de linhas está abaixo de 100%"}
+        answer: [b]
+        explanation: "Os dois operadores só diferem quando os valores são iguais. Se nenhum teste percebeu a troca, nenhum usa esse valor. A linha pode ter sido executada, e a cobertura não denuncia o problema."
+        skill: testes-automatizados
+      - slug: testes-independencia
+        type: single
+        prompt: "Um teste passa sozinho, mas falha quando a suíte inteira roda. Qual é a causa mais provável?"
+        options:
+          - {id: a, text: "O `assert` é lento demais"}
+          - {id: b, text: "O nome do teste é longo"}
+          - {id: c, text: "Há testes parametrizados na suíte"}
+          - {id: d, text: "Outro teste altera um estado que os dois compartilham"}
+        answer: [d]
+        explanation: "Dados globais, arquivos e sementes compartilhadas fazem a ordem importar. Cada teste deve preparar o próprio cenário."
+        skill: testes-automatizados
+  - slug: quiz-numpy-basico
+    kind: lesson
+    lesson: numpy-basico
+    title: "Verificação: formatos e blocos"
+    pass_score: 70
+    questions:
+      - slug: numpy-formato-broadcast
+        type: single
+        prompt: "Qual é o resultado de subtrair um array de formato `(4,)` de outro de formato `(5, 4)`?"
+        options:
+          - {id: a, text: "Um array `(5, 4)`: os 4 valores são subtraídos de cada linha"}
+          - {id: b, text: "Um array `(4,)`"}
+          - {id: c, text: "Um erro, porque os formatos são diferentes"}
+          - {id: d, text: "Um array `(5, 4, 4)`"}
+        answer: [a]
+        explanation: "Alinhados pela direita, 4 combina com 4. O eixo que falta no segundo é tratado como tamanho 1 e esticado para 5."
+        skill: computacao-com-numpy
+      - slug: numpy-eixo-media
+        type: single
+        prompt: "`X` tem formato `(100, 8)`: 100 exemplos e 8 atributos. Qual expressão dá a média de cada atributo?"
+        options:
+          - {id: a, text: "`X.mean()`"}
+          - {id: b, text: "`X.mean(axis=1)`"}
+          - {id: c, text: "`X.mean(axis=0)`"}
+          - {id: d, text: "`X[0].mean()`"}
+        answer: [c]
+        explanation: "O eixo indicado desaparece. Queremos 8 valores, então o eixo de tamanho 100, que é o 0, deve sumir."
+        skill: computacao-com-numpy
+      - slug: numpy-armadilha-formato
+        type: numeric
+        prompt: "`a` tem formato `(10,)` e `b` tem formato `(10, 1)`. Quantos elementos tem `a - b`?"
+        answer: {value: 100, tolerance: 0}
+        explanation: "`(10,)` é tratado como `(1, 10)`. Combinado com `(10, 1)`, resulta em `(10, 10)`, com 100 elementos. Nenhum erro é levantado, e é isso que torna o engano perigoso."
+        skill: computacao-com-numpy
+      - slug: numpy-vista-ou-copia
+        type: single
+        prompt: "Depois de `X = np.zeros((2, 2))`, `linha = X[0]` e `linha[0] = 5`, quanto vale `X[0, 0]`?"
+        options:
+          - {id: a, text: "`0.0`, porque `linha` é uma cópia"}
+          - {id: b, text: "`5.0`, porque `linha` é uma vista da mesma memória"}
+          - {id: c, text: "`nan`"}
+          - {id: d, text: "Depende do tamanho do array"}
+        answer: [b]
+        explanation: "Fatias compartilham memória com o original. Para trabalhar sem alterar `X`, use `X[0].copy()`."
+        skill: computacao-com-numpy
+      - slug: numpy-mascara
+        type: single
+        prompt: "Como selecionar em `x` os valores maiores que 0 e menores que 5?"
+        options:
+          - {id: a, text: "`x[x > 0 and x < 5]`"}
+          - {id: b, text: "`x[0 < x < 5]`"}
+          - {id: c, text: "`x[x > 0 & x < 5]`"}
+          - {id: d, text: "`x[(x > 0) & (x < 5)]`"}
+        answer: [d]
+        explanation: "`and` e a comparação encadeada tentam reduzir o array a um único verdadeiro ou falso. Sem parênteses, `&` é avaliado antes das comparações. Com eles, as máscaras são combinadas posição a posição."
+        skill: computacao-com-numpy
+  - slug: quiz-arquivos-e-excecoes
+    kind: lesson
+    lesson: arquivos-e-excecoes
+    title: "Verificação: arquivos e exceções"
+    pass_score: 70
+    questions:
+      - slug: arquivos-try-minimo
+        type: single
+        prompt: "Por que o bloco `try` deve conter o menor trecho possível?"
+        options:
+          - {id: a, text: "Porque `try` deixa o código mais lento"}
+          - {id: b, text: "Porque Python limita o número de linhas dentro dele"}
+          - {id: c, text: "Para que o `finally` seja executado"}
+          - {id: d, text: "Para não confundir o erro esperado com outro defeito que levante o mesmo tipo de exceção"}
+        answer: [d]
+        explanation: "Se dez linhas estão no `try`, um `ValueError` vindo de um engano seu em qualquer uma delas será tratado como dado ruim."
+        skill: tratamento-de-erros
+      - slug: arquivos-modo-w
+        type: single
+        prompt: "O que acontece com um arquivo existente quando se executa `open(\"log.txt\", \"w\")` e nada é escrito?"
+        options:
+          - {id: a, text: "Fica vazio"}
+          - {id: b, text: "Continua como estava"}
+          - {id: c, text: "Python levanta `FileExistsError`"}
+          - {id: d, text: "O novo texto seria acrescentado no fim"}
+        answer: [a]
+        explanation: "O modo `w` descarta o conteúdo na abertura. Para acrescentar, use `a`; para se recusar a sobrescrever, use `x`."
+        skill: tratamento-de-erros
+      - slug: arquivos-hierarquia
+        type: single
+        prompt: |
+          O que este código imprime se o arquivo não existir?
+
+          ```python
+          try:
+              open("nao_existe.txt")
+          except OSError:
+              print("sistema")
+          except FileNotFoundError:
+              print("ausente")
+          ```
+        options:
+          - {id: a, text: "ausente"}
+          - {id: b, text: "sistema e depois ausente"}
+          - {id: c, text: "sistema"}
+          - {id: d, text: "Nada, pois a exceção não é capturada"}
+        answer: [c]
+        explanation: "`FileNotFoundError` é um tipo de `OSError`, e vale o primeiro `except` compatível. O segundo nunca é alcançado: os tipos específicos devem vir antes."
+        skill: tratamento-de-erros
+      - slug: arquivos-csv-texto
+        type: single
+        prompt: "Um CSV lido com `csv.DictReader` tem a coluna `nota` com os valores 9 e 10. Qual é o resultado de `max` sobre esses valores sem conversão?"
+        options:
+          - {id: a, text: "`10`, pois o módulo converte números"}
+          - {id: b, text: "`\"9\"`, pois a comparação é entre textos"}
+          - {id: c, text: "Um erro de tipo"}
+          - {id: d, text: "`\"10\"`, pois tem mais caracteres"}
+        answer: [b]
+        explanation: "O módulo `csv` entrega textos. Na comparação alfabética, \"9\" vem depois de \"1\". Converta na fronteira."
+        skill: tratamento-de-erros
+      - slug: arquivos-gravacao-segura
+        type: single
+        prompt: "Por que gravar em um arquivo provisório e depois usar `replace`?"
+        options:
+          - {id: a, text: "Para economizar espaço em disco"}
+          - {id: b, text: "Para que o arquivo seja compactado"}
+          - {id: c, text: "Para que uma queda no meio da escrita não destrua a versão anterior"}
+          - {id: d, text: "Para evitar informar a codificação"}
+        answer: [c]
+        explanation: "Se o programa parar durante a escrita, só o provisório fica incompleto. A troca final substitui o antigo de uma vez."
+        skill: tratamento-de-erros
+  - slug: quiz-depuracao-sistematica
+    kind: lesson
+    lesson: depuracao-sistematica
+    title: "Verificação: investigar defeitos"
+    pass_score: 70
+    questions:
+      - slug: depuracao-ler-rastro
+        type: single
+        prompt: "Em um *traceback* do Python, onde estão o tipo e a mensagem da exceção que interrompeu o programa?"
+        options:
+          - {id: a, text: "Na primeira linha"}
+          - {id: b, text: "Na última linha"}
+          - {id: c, text: "Na linha com o nome do arquivo principal"}
+          - {id: d, text: "Espalhados, um pedaço em cada chamada"}
+        answer: [b]
+        explanation: "Leia de baixo para cima: a última linha traz o tipo e a mensagem, e logo acima está o ponto da falha. Subindo, aparecem as chamadas que levaram até ali."
+        skill: tratamento-de-erros
+      - slug: depuracao-metades
+        type: numeric
+        prompt: "Um pipeline tem 16 etapas e uma delas corrompe os dados, que continuam corrompidos até o fim. Examinando o estado sempre na metade do trecho suspeito, quantas verificações bastam para achar a etapa?"
+        answer: {value: 4, tolerance: 0}
+        explanation: "Cada verificação elimina metade: 16, 8, 4, 2, 1. São quatro, pois $2^4 = 16$."
+        skill: tratamento-de-erros
+      - slug: depuracao-sintoma
+        type: single
+        prompt: "`media([])` falha por divisão por zero porque um filtro descartou todos os registros por engano. Qual correção ataca a causa?"
+        options:
+          - {id: a, text: "Corrigir o filtro e acrescentar um teste com esse caso"}
+          - {id: b, text: "Fazer `media` devolver 0 para lista vazia"}
+          - {id: c, text: "Envolver a chamada em `try` com `pass`"}
+          - {id: d, text: "Somar 1 ao denominador"}
+        answer: [a]
+        explanation: "As outras opções escondem o sintoma e produzem um número falso. O defeito está no filtro, e o teste impede que ele volte."
+        skill: tratamento-de-erros
+      - slug: depuracao-assert-entrada
+        type: single
+        prompt: "Por que não se deve usar `assert` para validar dados enviados por um usuário?"
+        options:
+          - {id: a, text: "Porque `assert` só aceita números"}
+          - {id: b, text: "Porque `assert` não mostra mensagem"}
+          - {id: c, text: "Porque `assert` encerra o computador"}
+          - {id: d, text: "Porque os asserts são ignorados quando Python roda com `-O`"}
+        answer: [d]
+        explanation: "O `assert` documenta crenças internas e pode ser desligado. Para entrada externa, levante uma exceção explicitamente."
+        skill: tratamento-de-erros
+      - slug: depuracao-uma-mudanca
+        type: single
+        prompt: "Você alterou três coisas de uma vez e o defeito sumiu. Qual é o problema?"
+        options:
+          - {id: a, text: "Nenhum, o defeito sumiu"}
+          - {id: b, text: "Três mudanças sempre deixam o código mais lento"}
+          - {id: c, text: "Não se sabe qual delas resolveu, nem se as outras criaram defeitos novos"}
+          - {id: d, text: "O Python só aplica a última mudança"}
+        answer: [c]
+        explanation: "Sem isolar a causa, você não entende o defeito e carrega mudanças desnecessárias. Volte atrás e aplique uma por vez."
+        skill: tratamento-de-erros
+  - slug: quiz-orientacao-a-objetos
+    kind: lesson
+    lesson: orientacao-a-objetos
+    title: "Verificação: classes"
+    pass_score: 70
+    questions:
+      - slug: classes-atributo-compartilhado
+        type: single
+        prompt: |
+          O que é impresso?
+
+          ```python
+          class Turma:
+              alunos = []
+              def entrar(self, nome):
+                  self.alunos.append(nome)
+
+          a, b = Turma(), Turma()
+          a.entrar("Ana")
+          print(b.alunos)
+          ```
+        options:
+          - {id: a, text: "`['Ana']`"}
+          - {id: b, text: "`[]`"}
+          - {id: c, text: "`None`"}
+          - {id: d, text: "Um erro, pois `b` não tem alunos"}
+        answer: [a]
+        explanation: "`alunos` pertence à classe, e existe uma lista só para todas as turmas. Crie a lista em `__init__`, com `self.alunos = []`."
+        skill: modelagem-com-classes
+      - slug: classes-self
+        type: single
+        prompt: "Ao escrever `conta.depositar(50)`, o que o parâmetro `self` recebe?"
+        options:
+          - {id: a, text: "O valor 50"}
+          - {id: b, text: "A classe `Conta`"}
+          - {id: c, text: "O objeto `conta`"}
+          - {id: d, text: "Uma cópia do objeto `conta`"}
+        answer: [c]
+        explanation: "Python passa o próprio objeto como primeiro argumento. Alterações em `self` alteram esse objeto, e não uma cópia."
+        skill: modelagem-com-classes
+      - slug: classes-quando-usar
+        type: single
+        prompt: "Em qual situação uma classe se justifica mais?"
+        options:
+          - {id: a, text: "Uma conta que recebe dois números e devolve um"}
+          - {id: b, text: "Vários valores que precisam mudar juntos, respeitando uma regra"}
+          - {id: c, text: "Um texto que precisa ser convertido para minúsculas"}
+          - {id: d, text: "Um programa com mais de cem linhas"}
+        answer: [b]
+        explanation: "Classes protegem estado com invariantes. Sem estado, uma função é mais simples. O tamanho do programa não é critério."
+        skill: modelagem-com-classes
+      - slug: classes-frozen
+        type: single
+        prompt: "Uma dataclass com `frozen=True` tem um campo `tags: list[str]`. O que é verdade?"
+        options:
+          - {id: a, text: "Nada no objeto pode mudar, inclusive o conteúdo da lista"}
+          - {id: b, text: "O campo é transformado em tupla"}
+          - {id: c, text: "O objeto não pode ser comparado com `==`"}
+          - {id: d, text: "`obj.tags = []` falha, mas `obj.tags.append(\"x\")` funciona"}
+        answer: [d]
+        explanation: "O congelamento impede reatribuir campos. A lista que está dentro continua mutável. Para impedir também isso, use uma tupla."
+        skill: modelagem-com-classes
+      - slug: classes-composicao
+        type: single
+        prompt: "Uma `FilaDeTarefas` herda de `list` só para aproveitar `append`. Qual é o principal problema?"
+        options:
+          - {id: a, text: "Ela também ganha `insert`, `sort` e outros métodos que quebram a regra de fila"}
+          - {id: b, text: "Herdar de `list` é proibido em Python"}
+          - {id: c, text: "Ela fica sem o método `len`"}
+          - {id: d, text: "Ela ocupa o dobro de memória"}
+        answer: [a]
+        explanation: "Herança promete que o objeto serve em todo lugar em que uma lista serve. Guardar uma lista dentro dela expõe só as operações que fazem sentido."
+        skill: modelagem-com-classes
+  - slug: quiz-anotacoes-de-tipo
+    kind: lesson
+    lesson: anotacoes-de-tipo
+    title: "Verificação: tipos"
+    pass_score: 70
+    questions:
+      - slug: tipos-execucao
+        type: single
+        prompt: "Com `def dobrar(n: int) -> int: return n * 2`, o que acontece em `dobrar(\"ab\")` quando o programa roda?"
+        options:
+          - {id: a, text: "Python levanta `TypeError` na chamada"}
+          - {id: b, text: "Python converte o texto para inteiro"}
+          - {id: c, text: "O programa nem começa"}
+          - {id: d, text: "A função devolve `\"abab\"`"}
+        answer: [d]
+        explanation: "Anotações não são verificadas na execução. Quem acusa o engano é uma ferramenta como o mypy, que lê o código sem executá-lo."
+        skill: modelagem-com-classes
+      - slug: tipos-none
+        type: single
+        prompt: "`buscar(nome)` devolve `float | None`. Qual verificação separa corretamente a ausência de um valor válido?"
+        options:
+          - {id: a, text: "`if not resultado:`"}
+          - {id: b, text: "`if resultado is None:`"}
+          - {id: c, text: "`if resultado == 0:`"}
+          - {id: d, text: "`if isinstance(resultado, bool):`"}
+        answer: [b]
+        explanation: "`not resultado` também é verdadeiro para `0.0`, que é um valor legítimo."
+        skill: modelagem-com-classes
+      - slug: tipos-parametro-geral
+        type: single
+        prompt: "Uma função só percorre os valores uma vez e os soma. Qual anotação de parâmetro aceita listas, tuplas e geradores?"
+        options:
+          - {id: a, text: "`list[float]`"}
+          - {id: b, text: "`tuple[float, ...]`"}
+          - {id: c, text: "`Iterable[float]`"}
+          - {id: d, text: "`Any`"}
+        answer: [c]
+        explanation: "Peça o mínimo de que a função precisa. `Any` também aceitaria tudo, mas desligaria a verificação."
+        skill: modelagem-com-classes
+      - slug: tipos-protocolo
+        type: single
+        prompt: "O que uma classe precisa fazer para ser aceita onde se pede um `Protocol` com o método `prever`?"
+        options:
+          - {id: a, text: "Ter o método `prever` com tipos compatíveis"}
+          - {id: b, text: "Herdar do protocolo obrigatoriamente"}
+          - {id: c, text: "Estar no mesmo arquivo que o protocolo"}
+          - {id: d, text: "Usar o decorador `@dataclass`"}
+        answer: [a]
+        explanation: "Protocolos descrevem comportamento. A conformidade é pela estrutura, e não pela árvore de herança."
+        skill: modelagem-com-classes
+      - slug: tipos-dado-externo
+        type: single
+        prompt: "Um JSON vindo da rede é atribuído a uma variável anotada como `Exemplo`. Por que isso não basta?"
+        options:
+          - {id: a, text: "Porque JSON não pode ser anotado"}
+          - {id: b, text: "Porque a anotação torna a leitura mais lenta"}
+          - {id: c, text: "Porque a anotação exige que a variável seja global"}
+          - {id: d, text: "Porque nada confere o conteúdo na execução, e a anotação pode estar errada"}
+        answer: [d]
+        explanation: "O verificador acredita na anotação. Dados externos precisam de conferência durante a execução, na fronteira."
+        skill: modelagem-com-classes
+  - slug: quiz-iteradores-e-geradores
+    kind: lesson
+    lesson: iteradores-e-geradores
+    title: "Verificação: geradores"
+    pass_score: 70
+    questions:
+      - slug: geradores-segunda-volta
+        type: single
+        prompt: |
+          O que é impresso?
+
+          ```python
+          g = (x for x in [1, 2, 3])
+          a = sum(g)
+          b = sum(g)
+          print(a, b)
+          ```
+        options:
+          - {id: a, text: "6 6"}
+          - {id: b, text: "6 0"}
+          - {id: c, text: "0 6"}
+          - {id: d, text: "Um erro na segunda soma"}
+        answer: [b]
+        explanation: "A primeira soma esgota o gerador. A segunda não encontra nada, e a soma de nada é 0. Não há erro, e por isso o defeito passa despercebido."
+        skill: eficiencia-de-codigo
+      - slug: geradores-criacao
+        type: single
+        prompt: "Uma função com `yield` imprime \"começou\" na primeira linha. Quando essa mensagem aparece?"
+        options:
+          - {id: a, text: "Na definição da função"}
+          - {id: b, text: "Quando a função é chamada"}
+          - {id: c, text: "Quando o gerador é apagado da memória"}
+          - {id: d, text: "No primeiro `next` sobre o gerador"}
+        answer: [d]
+        explanation: "A chamada só cria o gerador. O corpo começa a rodar quando alguém pede o primeiro valor."
+        skill: eficiencia-de-codigo
+      - slug: geradores-quando-lista
+        type: single
+        prompt: "Em qual caso uma lista é a escolha melhor do que um gerador?"
+        options:
+          - {id: a, text: "Quando os dados serão percorridos várias vezes e acessados por índice"}
+          - {id: b, text: "Quando o arquivo é maior do que a memória"}
+          - {id: c, text: "Quando só os três primeiros resultados interessam"}
+          - {id: d, text: "Quando os valores chegam aos poucos pela rede"}
+        answer: [a]
+        explanation: "Geradores permitem uma única passagem, sem índice nem tamanho. Nos outros casos, produzir sob demanda é a vantagem."
+        skill: eficiencia-de-codigo
+      - slug: geradores-lotes
+        type: numeric
+        prompt: "Quantos lotes são gerados ao agrupar 1.000 exemplos em lotes de 64, mantendo o último incompleto?"
+        answer: {value: 16, tolerance: 0}
+        explanation: "$15 \\times 64 = 960$ e sobram 40 exemplos, que formam o 16º lote."
+        skill: eficiencia-de-codigo
+      - slug: geradores-arquivo-fechado
+        type: single
+        prompt: "Uma função faz `with open(c) as f: return (l.strip() for l in f)`. Percorrer o resultado dá erro. Por quê?"
+        options:
+          - {id: a, text: "Porque geradores não leem arquivos"}
+          - {id: b, text: "Porque falta a codificação"}
+          - {id: c, text: "Porque o `with` fecha o arquivo no `return`, antes de o gerador começar a ler"}
+          - {id: d, text: "Porque `strip` não funciona em linhas de arquivo"}
+        answer: [c]
+        explanation: "O gerador só lê quando é percorrido, e nesse momento o arquivo já foi fechado. Transforme a função em um gerador, com o `yield` dentro do `with`."
+        skill: eficiencia-de-codigo
+  - slug: quiz-complexidade-e-desempenho
+    kind: lesson
+    lesson: complexidade-e-desempenho
+    title: "Verificação: crescimento e medição"
+    pass_score: 70
+    questions:
+      - slug: desempenho-dobrar-entrada
+        type: numeric
+        prompt: "Um algoritmo $O(n^2)$ leva 3 segundos para 10 mil itens. Estime, em segundos, o tempo para 40 mil itens."
+        answer: {value: 48, tolerance: 0.5}
+        explanation: "A entrada ficou 4 vezes maior, e o tempo cresce $4^2 = 16$ vezes: $3 \\times 16 = 48$."
+        skill: eficiencia-de-codigo
+      - slug: desempenho-laco-escondido
+        type: single
+        prompt: |
+          Qual é o custo deste trecho, se `vistos` é uma **lista** que pode chegar a `n` itens?
+
+          ```python
+          for x in itens:
+              if x not in vistos:
+                  vistos.append(x)
+          ```
+        options:
+          - {id: a, text: "$O(1)$"}
+          - {id: b, text: "$O(n)$"}
+          - {id: c, text: "$O(n^2)$"}
+          - {id: d, text: "$O(\\log n)$"}
+        answer: [c]
+        explanation: "O `not in` percorre a lista a cada volta: é um laço escondido dentro de outro. Com um conjunto, o custo cai para $O(n)$ em média."
+        skill: eficiencia-de-codigo
+      - slug: desempenho-amdahl
+        type: single
+        prompt: "Uma função ocupa 10% do tempo total. Se ela ficar infinitamente rápida, quanto do tempo total se economiza no máximo?"
+        options:
+          - {id: a, text: "10%"}
+          - {id: b, text: "50%"}
+          - {id: c, text: "90%"}
+          - {id: d, text: "100%"}
+        answer: [a]
+        explanation: "Os outros 90% continuam iguais. É a lei de Amdahl: meça primeiro e ataque o que domina."
+        skill: eficiencia-de-codigo
+      - slug: desempenho-menor-tempo
+        type: single
+        prompt: "Por que usar o menor tempo entre várias repetições do `timeit`?"
+        options:
+          - {id: a, text: "Porque o primeiro resultado é sempre o maior"}
+          - {id: b, text: "Porque a média não pode ser calculada"}
+          - {id: c, text: "Porque deixa o programa mais rápido"}
+          - {id: d, text: "Porque os valores maiores refletem interferência de outros programas"}
+        answer: [d]
+        explanation: "O código não fica mais rápido por sorte, mas fica mais lento por interferência. O mínimo se aproxima do custo real."
+        skill: eficiencia-de-codigo
+      - slug: desempenho-busca-binaria
+        type: single
+        prompt: "O que é indispensável para usar busca binária?"
+        options:
+          - {id: a, text: "Que os itens sejam números inteiros"}
+          - {id: b, text: "Que os dados estejam ordenados"}
+          - {id: c, text: "Que não haja itens repetidos"}
+          - {id: d, text: "Que a lista tenha tamanho potência de dois"}
+        answer: [b]
+        explanation: "Só se pode descartar metade porque a ordem garante onde o alvo não está. Em dados fora de ordem, o resultado é errado e sem aviso."
+        skill: eficiencia-de-codigo
+  - slug: quiz-modulos-pacotes-ambientes
+    kind: lesson
+    lesson: modulos-pacotes-ambientes
+    title: "Verificação: módulos e ambientes"
+    pass_score: 70
+    questions:
+      - slug: modulos-guarda-main
+        type: single
+        prompt: "Para que serve `if __name__ == \"__main__\":`?"
+        options:
+          - {id: a, text: "Para executar um trecho só quando o arquivo é rodado diretamente, e não quando é importado"}
+          - {id: b, text: "Para definir a função principal exigida pelo Python"}
+          - {id: c, text: "Para acelerar a importação"}
+          - {id: d, text: "Para impedir que o módulo seja importado"}
+        answer: [a]
+        explanation: "`__name__` vale `\"__main__\"` na execução direta e o nome do módulo na importação. O guarda separa programa de biblioteca."
+        skill: ferramentas-de-desenvolvimento
+      - slug: modulos-nome-sombra
+        type: single
+        prompt: "Depois de criar `random.py` na pasta do projeto, `import random` passou a falhar em outros arquivos. Por quê?"
+        options:
+          - {id: a, text: "O módulo `random` original foi apagado"}
+          - {id: b, text: "Arquivos com nomes curtos não podem ser importados"}
+          - {id: c, text: "A pasta do programa é procurada antes da biblioteca padrão, e o seu arquivo foi carregado"}
+          - {id: d, text: "Falta um `__init__.py`"}
+        answer: [c]
+        explanation: "O seu arquivo faz sombra ao original. Renomeie-o e apague a pasta `__pycache__`, se houver."
+        skill: ferramentas-de-desenvolvimento
+      - slug: modulos-ambiente
+        type: single
+        prompt: "Qual problema um ambiente virtual resolve?"
+        options:
+          - {id: a, text: "Protege o código contra cópia"}
+          - {id: b, text: "Isola os pacotes de cada projeto, evitando conflito de versões"}
+          - {id: c, text: "Substitui a instalação do Python"}
+          - {id: d, text: "Faz o programa rodar em qualquer sistema operacional"}
+        answer: [b]
+        explanation: "Cada projeto tem sua própria pasta de pacotes. Ele não isola o sistema operacional. Para isso existem os contêineres, vistos no módulo 15."
+        skill: ferramentas-de-desenvolvimento
+      - slug: modulos-travamento
+        type: single
+        prompt: "Qual é o papel do arquivo de travamento, em comparação com as faixas do `pyproject.toml`?"
+        options:
+          - {id: a, text: "Eles são a mesma coisa em formatos diferentes"}
+          - {id: b, text: "Impede que outras pessoas alterem o projeto"}
+          - {id: c, text: "Lista só as dependências diretas"}
+          - {id: d, text: "Registra as versões exatas usadas, incluindo as dependências das dependências"}
+        answer: [d]
+        explanation: "As faixas dizem com o que o código deve funcionar. O travamento diz com o que ele rodou, e é o que permite repetir um experimento."
+        skill: ferramentas-de-desenvolvimento
+      - slug: modulos-venv-git
+        type: single
+        prompt: "Por que não guardar a pasta `.venv` no Git?"
+        options:
+          - {id: a, text: "Porque ela se recria a partir da lista de dependências e contém caminhos da sua máquina"}
+          - {id: b, text: "Porque o Git não aceita pastas ocultas"}
+          - {id: c, text: "Porque ela contém o seu código-fonte"}
+          - {id: d, text: "Porque isso apagaria os pacotes"}
+        answer: [a]
+        explanation: "Ela é um produto, grande e dependente da máquina. Versione o `pyproject.toml` e o travamento."
+        skill: ferramentas-de-desenvolvimento
+  - slug: quiz-terminal-linux
+    kind: lesson
+    lesson: terminal-linux
+    title: "Verificação: terminal"
+    pass_score: 70
+    questions:
+      - slug: linux-redirecionamento
+        type: single
+        prompt: "Qual comando acrescenta uma linha a `notas.txt` sem apagar o que já existe?"
+        options:
+          - {id: a, text: "`echo ok > notas.txt`"}
+          - {id: b, text: "`echo ok | notas.txt`"}
+          - {id: c, text: "`echo ok >> notas.txt`"}
+          - {id: d, text: "`echo ok 2> notas.txt`"}
+        answer: [c]
+        explanation: "`>>` acrescenta e `>` substitui. `|` liga dois programas, e `2>` redireciona os erros."
+        skill: ferramentas-de-desenvolvimento
+      - slug: linux-caminho-relativo
+        type: single
+        prompt: "Você está em `/home/ana/projeto/src`. Aonde leva `cd ../../dados`?"
+        options:
+          - {id: a, text: "`/home/ana/dados`"}
+          - {id: b, text: "`/home/ana/projeto/dados`"}
+          - {id: c, text: "`/dados`"}
+          - {id: d, text: "`/home/dados`"}
+        answer: [a]
+        explanation: "O primeiro `..` sobe para `projeto` e o segundo, para `/home/ana`. De lá, desce para `dados`."
+        skill: ferramentas-de-desenvolvimento
+      - slug: linux-uniq
+        type: single
+        prompt: "`cat nomes.txt | uniq -c` mostrou o mesmo nome em três linhas diferentes da saída. O que faltou?"
+        options:
+          - {id: a, text: "A opção `-r`"}
+          - {id: b, text: "Permissão de leitura"}
+          - {id: c, text: "Aspas no nome do arquivo"}
+          - {id: d, text: "Ordenar antes, com `sort`"}
+        answer: [d]
+        explanation: "`uniq` junta apenas linhas vizinhas iguais. Ordenar coloca as repetições lado a lado."
+        skill: ferramentas-de-desenvolvimento
+      - slug: linux-codigo-saida
+        type: single
+        prompt: "Em `python testes.py && ./implantar.sh`, quando a implantação acontece?"
+        options:
+          - {id: a, text: "Sempre, depois dos testes"}
+          - {id: b, text: "Só se os testes terminarem com código de saída 0"}
+          - {id: c, text: "Só se os testes falharem"}
+          - {id: d, text: "Ao mesmo tempo que os testes"}
+        answer: [b]
+        explanation: "`&&` executa o segundo comando apenas se o primeiro teve sucesso, sinalizado pelo código 0."
+        skill: ferramentas-de-desenvolvimento
+      - slug: linux-permissoes
+        type: single
+        prompt: "Um arquivo com uma chave de acesso tem permissões `-rw-r--r--`. Qual comando o deixa acessível só para o dono?"
+        options:
+          - {id: a, text: "`chmod 600 chave`"}
+          - {id: b, text: "`chmod 777 chave`"}
+          - {id: c, text: "`chmod u+x chave`"}
+          - {id: d, text: "`sudo chave`"}
+        answer: [a]
+        explanation: "O 6 dá leitura e escrita ao dono, e os dois zeros retiram o acesso do grupo e dos outros."
+        skill: ferramentas-de-desenvolvimento
+  - slug: quiz-git-e-colaboracao
+    kind: lesson
+    lesson: git-e-colaboracao
+    title: "Verificação: Git"
+    pass_score: 70
+    questions:
+      - slug: git-area-preparacao
+        type: single
+        prompt: "Você executou `git add a.py`, depois editou `a.py` de novo e fez `git commit`. O que entra no commit?"
+        options:
+          - {id: a, text: "A versão mais recente de `a.py`"}
+          - {id: b, text: "As duas versões"}
+          - {id: c, text: "Nada, pois o arquivo mudou"}
+          - {id: d, text: "A versão de `a.py` no momento do `git add`"}
+        answer: [d]
+        explanation: "A área de preparação guarda o conteúdo daquele instante. A edição posterior continua na pasta, à espera de outro `git add`."
+        skill: ferramentas-de-desenvolvimento
+      - slug: git-ramo
+        type: single
+        prompt: "O que é um ramo no Git?"
+        options:
+          - {id: a, text: "Uma cópia completa da pasta do projeto"}
+          - {id: b, text: "Um nome móvel que aponta para um commit"}
+          - {id: c, text: "Um servidor remoto"}
+          - {id: d, text: "Um arquivo compactado com a história"}
+        answer: [b]
+        explanation: "Por ser só uma etiqueta, criar um ramo é imediato e não duplica os arquivos."
+        skill: ferramentas-de-desenvolvimento
+      - slug: git-conflito
+        type: single
+        prompt: "Quando uma junção gera conflito?"
+        options:
+          - {id: a, text: "Sempre que dois ramos alteram o projeto"}
+          - {id: b, text: "Quando os ramos têm nomes parecidos"}
+          - {id: c, text: "Quando os dois lados mudaram o mesmo trecho de modos diferentes desde a base comum"}
+          - {id: d, text: "Quando um dos ramos tem mais commits"}
+        answer: [c]
+        explanation: "Mudanças em lugares distintos são combinadas sozinhas. Só o mesmo trecho, com versões incompatíveis, exige decisão humana."
+        skill: ferramentas-de-desenvolvimento
+      - slug: git-segredo
+        type: single
+        prompt: "Uma chave de API foi registrada e enviada a um repositório público. Qual é a **primeira** medida?"
+        options:
+          - {id: a, text: "Revogar a chave no serviço que a emitiu"}
+          - {id: b, text: "Apagar a linha e fazer outro commit"}
+          - {id: c, text: "Tornar o repositório privado"}
+          - {id: d, text: "Adicionar o arquivo ao `.gitignore`"}
+        answer: [a]
+        explanation: "A chave já pode ter sido copiada e continua na história. Só a revogação a torna inútil. As outras medidas vêm depois."
+        skill: ferramentas-de-desenvolvimento
+      - slug: git-reverter-publico
+        type: single
+        prompt: "Um commit já compartilhado com a equipe precisa ser desfeito. Qual é o caminho seguro?"
+        options:
+          - {id: a, text: "`git commit --amend`"}
+          - {id: b, text: "`git push --force` depois de apagar o commit"}
+          - {id: c, text: "Clonar o projeto de novo"}
+          - {id: d, text: "`git revert`, que cria um commit com a mudança inversa"}
+        answer: [d]
+        explanation: "Reescrever história compartilhada atrapalha quem já a recebeu. O `revert` acrescenta em vez de apagar."
+        skill: ferramentas-de-desenvolvimento
+  - slug: quiz-apis-http-e-json
+    kind: lesson
+    lesson: apis-http-e-json
+    title: "Verificação: APIs HTTP"
+    pass_score: 70
+    questions:
+      - slug: http-repetir-ou-corrigir
+        type: single
+        prompt: "Uma chamada devolveu 422, dados inválidos. O que fazer?"
+        options:
+          - {id: a, text: "Repetir com espera exponencial"}
+          - {id: b, text: "Corrigir os dados enviados antes de tentar de novo"}
+          - {id: c, text: "Aumentar o tempo limite"}
+          - {id: d, text: "Trocar o método para `GET`"}
+        answer: [b]
+        explanation: "Os códigos 4xx, com exceção do 429, dizem que o problema está no pedido. Repetir o mesmo pedido dá a mesma resposta."
+        skill: integracao-com-apis
+      - slug: http-idempotencia
+        type: single
+        prompt: "Por que é arriscado repetir automaticamente um `POST` que ficou sem resposta?"
+        options:
+          - {id: a, text: "Porque `POST` não aceita corpo na segunda vez"}
+          - {id: b, text: "Porque a conexão não pode ser reaberta"}
+          - {id: c, text: "Porque o servidor pode já ter executado o pedido, e a repetição o executaria outra vez"}
+          - {id: d, text: "Porque `POST` sempre devolve erro"}
+        answer: [c]
+        explanation: "Sem resposta, não se sabe se a falha foi na ida ou na volta. Uma chave de idempotência, quando a API oferece, resolve a dúvida."
+        skill: integracao-com-apis
+      - slug: http-espera
+        type: numeric
+        prompt: "Com esperas de 1, 2, 4, 8... segundos entre tentativas, quanto tempo se espera ao todo até a quinta tentativa?"
+        answer: {value: 15, tolerance: 0}
+        explanation: "Há quatro esperas antes da quinta tentativa: $1 + 2 + 4 + 8 = 15$ segundos."
+        skill: integracao-com-apis
+      - slug: http-timeout
+        type: single
+        prompt: "O que pode acontecer em uma chamada HTTP sem tempo limite?"
+        options:
+          - {id: a, text: "O programa pode ficar parado indefinidamente esperando uma resposta"}
+          - {id: b, text: "O servidor recusa o pedido com 400"}
+          - {id: c, text: "A resposta chega sem corpo"}
+          - {id: d, text: "O JSON é lido com erro"}
+        answer: [a]
+        explanation: "Se o outro lado aceita a conexão e não responde, nada interrompe a espera. Toda chamada de rede precisa de um limite."
+        skill: integracao-com-apis
+      - slug: http-chave
+        type: single
+        prompt: "Onde uma chave de API deve ficar?"
+        options:
+          - {id: a, text: "Em uma constante no código"}
+          - {id: b, text: "Na URL, como parâmetro"}
+          - {id: c, text: "No README, para a equipe encontrar"}
+          - {id: d, text: "Em uma variável de ambiente, fora do repositório"}
+        answer: [d]
+        explanation: "Código e README vão para o repositório, e URLs aparecem em registros e históricos."
+        skill: integracao-com-apis
+  - slug: quiz-pandas-basico
+    kind: lesson
+    lesson: pandas-basico
+    title: "Verificação: tabelas"
+    pass_score: 70
+    questions:
+      - slug: pandas-media-ausentes
+        type: numeric
+        prompt: "Uma coluna tem os valores 10, 20 e um ausente. O que `df[\"x\"].mean()` devolve?"
+        answer: {value: 15, tolerance: 0.001}
+        explanation: "O pandas ignora ausentes por padrão: $30/2 = 15$. Informe também quantos valores foram usados."
+        skill: analise-com-pandas
+      - slug: pandas-count-size
+        type: single
+        prompt: "Em um `groupby`, qual é a diferença entre `count` e `size`?"
+        options:
+          - {id: a, text: "`count` conta os valores presentes e `size` conta as linhas"}
+          - {id: b, text: "`count` conta as linhas e `size` conta os valores presentes"}
+          - {id: c, text: "São sinônimos"}
+          - {id: d, text: "`size` mede a memória ocupada"}
+        answer: [a]
+        explanation: "A diferença entre os dois é justamente a quantidade de ausentes no grupo."
+        skill: analise-com-pandas
+      - slug: pandas-merge-multiplica
+        type: single
+        prompt: "Depois de um `merge` à esquerda, a tabela passou de 1.000 para 1.300 linhas. Qual é a causa mais provável?"
+        options:
+          - {id: a, text: "Havia ausentes na tabela da esquerda"}
+          - {id: b, text: "O `merge` sempre acrescenta 30%"}
+          - {id: c, text: "Há chaves repetidas na tabela da direita"}
+          - {id: d, text: "A ordem das colunas mudou"}
+        answer: [c]
+        explanation: "Cada correspondência gera uma linha. O parâmetro `validate=\"many_to_one\"` transforma essa surpresa em erro."
+        skill: analise-com-pandas
+      - slug: pandas-loc-atribuicao
+        type: single
+        prompt: "Qual forma altera de fato a tabela, marcando as notas acima de 7?"
+        options:
+          - {id: a, text: "`df[df[\"nota\"] > 7][\"ok\"] = True`"}
+          - {id: b, text: "`df.loc[df[\"nota\"] > 7, \"ok\"] = True`"}
+          - {id: c, text: "`df[\"nota\"] > 7 = True`"}
+          - {id: d, text: "`df.copy()[\"ok\"] = True`"}
+        answer: [b]
+        explanation: "A primeira opção seleciona e depois atribui em uma cópia temporária. O `loc` seleciona linhas e coluna em uma única operação."
+        skill: analise-com-pandas
+      - slug: pandas-coerce
+        type: single
+        prompt: "O que é preciso fazer depois de `pd.to_numeric(coluna, errors=\"coerce\")`?"
+        options:
+          - {id: a, text: "Converter a coluna de volta para texto"}
+          - {id: b, text: "Reordenar a tabela"}
+          - {id: c, text: "Nada, pois os erros foram corrigidos"}
+          - {id: d, text: "Contar quantos valores viraram ausentes e decidir o que fazer com eles"}
+        answer: [d]
+        explanation: "O `coerce` não corrige: troca por ausente o que não entendeu. Sem a contagem, a perda é silenciosa."
+        skill: analise-com-pandas
+  - slug: quiz-modulo-fundamentos-programacao
+    kind: module
+    title: "Quiz do módulo: Fundamentos de Programação"
+    pass_score: 70
+    questions:
+      - slug: m1-resto-divisao
+        type: numeric
+        prompt: "Um treino salva um ponto de controle quando `passo % 250 == 0`, com `passo` em `range(1, 1001)`. Quantos pontos são salvos?"
+        answer: {value: 4, tolerance: 0}
+        explanation: "Os múltiplos de 250 entre 1 e 1000 são 250, 500, 750 e 1000. O intervalo vai até 1000, porque o fim 1001 fica de fora."
+        skill: python-essencial
+      - slug: m1-acumulador
+        type: single
+        prompt: |
+          O que há de errado neste cálculo do total?
+
+          ```python
+          for preco in precos:
+              total = 0
+              total += preco
+          print(total)
+          ```
+        options:
+          - {id: a, text: "`+=` não funciona com números decimais"}
+          - {id: b, text: "`total` é reiniciado a cada volta, então só o último preço conta"}
+          - {id: c, text: "`print` deveria estar dentro do laço"}
+          - {id: d, text: "Nada, o código está correto"}
+        answer: [b]
+        explanation: "O acumulador precisa nascer antes do laço. Dentro dele, cada volta apaga a soma anterior."
+        skill: python-essencial
+      - slug: m1-curto-circuito
+        type: single
+        prompt: "Por que `n > 0 and soma / n > 10` não falha quando `n` é `0`?"
+        options:
+          - {id: a, text: "Porque dividir por zero devolve `0` em Python"}
+          - {id: b, text: "Porque o `and` avalia o lado direito primeiro"}
+          - {id: c, text: "Porque comparações nunca levantam exceções"}
+          - {id: d, text: "Porque o `and` para no primeiro valor falso e a divisão não é calculada"}
+        answer: [d]
+        explanation: "É o curto-circuito. Se o lado esquerdo é falso, o resultado já está decidido. Invertida a ordem, a expressão levantaria `ZeroDivisionError`."
+        skill: python-essencial
+      - slug: m1-escolha-dicionario
+        type: single
+        prompt: "Você precisa obter o embedding de uma palavra muitas vezes durante o treino. Qual estrutura é a mais adequada?"
+        options:
+          - {id: a, text: "Um dicionário de palavra para vetor"}
+          - {id: b, text: "Uma lista de pares palavra e vetor"}
+          - {id: c, text: "Um conjunto de vetores"}
+          - {id: d, text: "Uma tupla com todas as palavras seguidas dos vetores"}
+        answer: [a]
+        explanation: "A pergunta é uma busca por nome. O dicionário vai direto à chave; a lista de pares exigiria percorrer os itens."
+        skill: estruturas-de-dados
+      - slug: m1-matriz-apelido
+        type: numeric
+        prompt: "Depois de `m = [[0] * 2] * 3` e `m[0][0] = 1`, qual é a soma de todos os elementos de `m`?"
+        answer: {value: 3, tolerance: 0}
+        explanation: "As três linhas são a mesma lista. Alterar uma altera todas, e o 1 aparece três vezes."
+        skill: estruturas-de-dados
+      - slug: m1-funcao-pura
+        type: multiple
+        prompt: "Quais características tornam uma função mais fácil de testar?"
+        options:
+          - {id: a, text: "Receber como parâmetro tudo de que depende"}
+          - {id: b, text: "Ler a configuração de uma variável global"}
+          - {id: c, text: "Devolver um valor novo em vez de alterar o argumento"}
+          - {id: d, text: "Imprimir o resultado em vez de devolvê-lo"}
+        answer: [a, c]
+        explanation: "Com entradas explícitas e um valor devolvido, o teste só prepara, chama e compara. Estado global e impressão obrigam o teste a controlar o ambiente."
+        skill: funcoes-e-modularidade
+      - slug: m1-argumento-nomeado
+        type: single
+        prompt: "Para que serve o `*` em `def dividir(texto, *, tamanho=4)`?"
+        options:
+          - {id: a, text: "Multiplica o texto pelo tamanho"}
+          - {id: b, text: "Aceita qualquer quantidade de textos"}
+          - {id: c, text: "Obriga `tamanho` a ser informado pelo nome"}
+          - {id: d, text: "Torna `tamanho` obrigatório"}
+        answer: [c]
+        explanation: "Os parâmetros depois do `*` só aceitam argumento nomeado. `dividir(t, 8)` é recusado e `dividir(t, tamanho=8)` é aceito. O padrão continua valendo."
+        skill: funcoes-e-modularidade
+      - slug: m1-teste-copia-formula
+        type: single
+        prompt: "Um teste calcula o valor esperado com a mesma expressão usada no código. Qual é o problema?"
+        options:
+          - {id: a, text: "O teste fica lento"}
+          - {id: b, text: "Se a expressão estiver errada, o código e o teste erram juntos e o teste passa"}
+          - {id: c, text: "O pytest não permite expressões em `assert`"}
+          - {id: d, text: "O teste deixa de ser independente dos outros"}
+        answer: [b]
+        explanation: "O esperado precisa vir de outra fonte: uma conta feita à mão, um caso conhecido ou uma propriedade."
+        skill: testes-automatizados
+      - slug: m1-formato-reducao
+        type: single
+        prompt: "`X` tem formato `(6, 4)`. Qual é o formato de `X.sum(axis=1, keepdims=True)`?"
+        options:
+          - {id: a, text: "`(6,)`"}
+          - {id: b, text: "`(4,)`"}
+          - {id: c, text: "`(1, 4)`"}
+          - {id: d, text: "`(6, 1)`"}
+        answer: [d]
+        explanation: "O eixo 1, de tamanho 4, é somado. `keepdims=True` o mantém com tamanho 1, e o resultado ainda combina com `X` por broadcasting."
+        skill: computacao-com-numpy
+      - slug: m1-coluna-constante
+        type: single
+        prompt: "Ao padronizar uma tabela, uma coluna inteira virou `nan`. Qual é a causa mais provável?"
+        options:
+          - {id: a, text: "A coluna é constante, e o desvio padrão usado na divisão é zero"}
+          - {id: b, text: "A coluna tem valores negativos"}
+          - {id: c, text: "A média foi calculada com `axis=0`"}
+          - {id: d, text: "O array tem mais linhas do que colunas"}
+        answer: [a]
+        explanation: "Em uma coluna constante, o numerador e o desvio são zero, e 0/0 resulta em `nan`. Trocar o desvio zero por 1 resolve."
+        skill: computacao-com-numpy
+      - slug: m1-try-fronteira
+        type: single
+        prompt: "Onde a validação dos dados de um arquivo deve se concentrar?"
+        options:
+          - {id: a, text: "Em cada função que usa os dados"}
+          - {id: b, text: "No ponto em que os dados entram no programa"}
+          - {id: c, text: "Só nos testes"}
+          - {id: d, text: "No final, antes de mostrar o resultado"}
+        answer: [b]
+        explanation: "Validando na fronteira, o restante do código trabalha com dados confiáveis, e fica claro o que já foi conferido."
+        skill: tratamento-de-erros
+      - slug: m1-hipotese
+        type: single
+        prompt: "Qual destas é uma boa hipótese de depuração?"
+        options:
+          - {id: a, text: "O código está estranho"}
+          - {id: b, text: "Deve ser a biblioteca"}
+          - {id: c, text: "A lista chega a `media` já vazia quando o filtro usa a data de hoje"}
+          - {id: d, text: "Às vezes não funciona"}
+        answer: [c]
+        explanation: "Ela é específica e pode ser desmentida com uma única observação."
+        skill: tratamento-de-erros
+      - slug: m1-invariante
+        type: single
+        prompt: "O que é a invariante de uma classe?"
+        options:
+          - {id: a, text: "Uma regra que vale antes e depois de cada método público"}
+          - {id: b, text: "Um atributo que nunca muda de valor"}
+          - {id: c, text: "Um método que não pode ser herdado"}
+          - {id: d, text: "O nome da classe"}
+        answer: [a]
+        explanation: "Os valores podem mudar, e a regra que os liga não. Os métodos existem para preservá-la."
+        skill: modelagem-com-classes
+      - slug: m1-literal
+        type: single
+        prompt: "Qual anotação faz o verificador acusar `carregar(\"trieno\")`, com erro de digitação?"
+        options:
+          - {id: a, text: "`parte: str`"}
+          - {id: b, text: "`parte: Any`"}
+          - {id: c, text: "`parte: object`"}
+          - {id: d, text: "`parte: Literal[\"treino\", \"teste\"]`"}
+        answer: [d]
+        explanation: "`Literal` restringe aos textos listados. Para `str`, qualquer texto serve."
+        skill: modelagem-com-classes
+      - slug: m1-preguica
+        type: single
+        prompt: "Um pipeline de geradores filtra um arquivo de 10 milhões de linhas, e só se pedem os 5 primeiros resultados. O que é verdade?"
+        options:
+          - {id: a, text: "O arquivo inteiro é lido antes do primeiro resultado"}
+          - {id: b, text: "São lidas apenas as linhas necessárias para produzir os 5 resultados"}
+          - {id: c, text: "São lidas exatamente 5 linhas"}
+          - {id: d, text: "Nada é lido, pois geradores não executam"}
+        answer: [b]
+        explanation: "Cada pedido puxa linhas até que uma passe no filtro. Podem ser 5 ou mais, conforme quantas forem descartadas."
+        skill: eficiencia-de-codigo
+      - slug: m1-log
+        type: numeric
+        prompt: "Uma busca binária leva no máximo 20 passos em 1 milhão de itens. Quantos passos leva, no máximo, em 2 milhões?"
+        answer: {value: 21, tolerance: 0}
+        explanation: "Dobrar a entrada acrescenta um passo, porque cada passo corta o problema pela metade."
+        skill: eficiencia-de-codigo
+      - slug: m1-reproduzir
+        type: single
+        prompt: "Qual conjunto permite que outra pessoa recrie o ambiente de um experimento?"
+        options:
+          - {id: a, text: "O código e uma captura de tela"}
+          - {id: b, text: "A pasta `.venv` compactada"}
+          - {id: c, text: "Só o nome das bibliotecas"}
+          - {id: d, text: "O código, a versão do Python e o arquivo com as versões exatas das dependências"}
+        answer: [d]
+        explanation: "Nomes sem versões mudam com o tempo, e o ambiente virtual copiado carrega caminhos da máquina original."
+        skill: ferramentas-de-desenvolvimento
+      - slug: m1-apagar-seguro
+        type: single
+        prompt: "Antes de `rm -r resultados/*`, qual é a verificação mais útil?"
+        options:
+          - {id: a, text: "`ls resultados/*`, para ver exatamente o que será apagado"}
+          - {id: b, text: "`sudo su`, para garantir a permissão"}
+          - {id: c, text: "`chmod 777 resultados`"}
+          - {id: d, text: "`history`"}
+        answer: [a]
+        explanation: "O shell expande o `*` do mesmo modo nos dois comandos, e a lista mostra o que o `rm` receberia."
+        skill: ferramentas-de-desenvolvimento
+      - slug: m1-commit-mensagem
+        type: single
+        prompt: "Qual mensagem de commit ajuda mais quem ler daqui a um ano?"
+        options:
+          - {id: a, text: "Ajustes"}
+          - {id: b, text: "Corrige bug"}
+          - {id: c, text: "Recusa CSV sem cabeçalho, que trocava as colunas em silêncio"}
+          - {id: d, text: "Mudanças de terça-feira"}
+        answer: [c]
+        explanation: "Ela diz o que mudou e por quê. O conteúdo da mudança já está no próprio commit, mas o motivo, não."
+        skill: ferramentas-de-desenvolvimento
+      - slug: m1-status-429
+        type: single
+        prompt: "O que indica a resposta 429?"
+        options:
+          - {id: a, text: "O recurso não existe"}
+          - {id: b, text: "Houve pedidos demais, e convém esperar antes de tentar de novo"}
+          - {id: c, text: "A senha está errada"}
+          - {id: d, text: "O servidor foi desligado"}
+        answer: [b]
+        explanation: "É um 4xx que se resolve com espera. O cabeçalho `Retry-After`, se houver, informa quanto."
+        skill: integracao-com-apis
+      - slug: m1-linhas-antes-depois
+        type: single
+        prompt: "Qual hábito revela tanto descartes quanto multiplicações inesperadas de linhas?"
+        options:
+          - {id: a, text: "Comparar o número de linhas antes e depois de cada passo"}
+          - {id: b, text: "Ordenar a tabela"}
+          - {id: c, text: "Arredondar os números"}
+          - {id: d, text: "Renomear as colunas"}
+        answer: [a]
+        explanation: "Limpezas diminuem e junções podem aumentar. A contagem denuncia os dois casos na hora."
+        skill: analise-com-pandas
+  - slug: dominio-fundamentos-programacao
+    kind: mastery
+    title: "Avaliação de domínio: Fundamentos de Programação"
+    pass_score: 85
+    questions:
+      - slug: d1-simular-while
+        type: numeric
+        prompt: |
+          Qual número é impresso?
+
+          ```python
+          n, passos = 40, 0
+          while n > 1:
+              n = n // 3
+              passos += 1
+          print(passos)
+          ```
+        answer: {value: 3, tolerance: 0}
+        explanation: "Uma linha por volta: 40 // 3 é 13, 13 // 3 é 4 e 4 // 3 é 1. Com `n` igual a 1, a condição `n > 1` é falsa e o laço termina depois de três passos."
+        skill: python-essencial
+      - slug: d1-remover-durante-laco
+        type: single
+        prompt: |
+          O que é impresso?
+
+          ```python
+          x = [1, 2, 2, 3]
+          for v in x:
+              if v == 2:
+                  x.remove(v)
+          print(x)
+          ```
+        options:
+          - {id: a, text: "`[1, 3]`"}
+          - {id: b, text: "`[1, 2, 2, 3]`"}
+          - {id: c, text: "`[1, 2, 3]`"}
+          - {id: d, text: "Ocorre um `RuntimeError`"}
+        answer: [c]
+        explanation: "Ao remover o primeiro 2, os seguintes recuam uma posição e o laço avança, pulando o segundo 2. Listas não avisam: só dicionários e conjuntos levantam erro ao mudar de tamanho."
+        skill: python-essencial
+      - slug: d1-custo-aninhado
+        type: single
+        prompt: "`[p for p in novos if p not in vistos]` ficou lento com `vistos` sendo uma lista de 200 mil itens. Qual mudança ataca a causa?"
+        options:
+          - {id: a, text: "Trocar a compreensão por um laço `for`"}
+          - {id: b, text: "Ordenar `novos` antes"}
+          - {id: c, text: "Transformar `novos` em tupla"}
+          - {id: d, text: "Criar `vistos_set = set(vistos)` antes e consultar esse conjunto"}
+        answer: [d]
+        explanation: "Cada `not in` percorre até 200 mil itens. Com o conjunto, paga-se uma passagem para criá-lo e cada consulta passa a ter custo constante em média. Criar o conjunto dentro da compreensão perderia o ganho."
+        skill: estruturas-de-dados
+      - slug: d1-copia-rasa
+        type: single
+        prompt: "Depois de `a = [[1], [2]]`, `b = a.copy()`, `b[0].append(9)` e `b.append([3])`, quanto vale `a`?"
+        options:
+          - {id: a, text: "`[[1], [2]]`"}
+          - {id: b, text: "`[[1, 9], [2]]`"}
+          - {id: c, text: "`[[1, 9], [2], [3]]`"}
+          - {id: d, text: "`[[1], [2], [3]]`"}
+        answer: [b]
+        explanation: "A cópia é rasa: a lista externa é nova, então o `append([3])` só afeta `b`. As listas internas são compartilhadas, e o 9 aparece nas duas."
+        skill: estruturas-de-dados
+      - slug: d1-funcoes-contrato-estavel
+        type: single
+        prompt: "`carregar(caminho)` devolve uma lista de registros, mas devolve `None` quando o arquivo está vazio. Por que esse contrato é ruim?"
+        options:
+          - {id: a, text: "Quem chama precisa lembrar de um caso especial, quando a lista vazia já representaria a situação"}
+          - {id: b, text: "`None` ocupa mais memória que uma lista vazia"}
+          - {id: c, text: "Funções não podem devolver `None`"}
+          - {id: d, text: "Arquivos vazios sempre devem levantar exceção"}
+        answer: [a]
+        explanation: "Com uma lista vazia, laços e `len` funcionam sem tratamento. Tipos de retorno que variam espalham verificações e erros por todo o código."
+        skill: funcoes-e-modularidade
+      - slug: d1-fechamento-etapas
+        type: single
+        prompt: |
+          Uma etapa do pipeline altera a lista recebida em vez de criar outra. Qual sintoma isso pode causar?
+        options:
+          - {id: a, text: "Um erro de sintaxe na definição da etapa"}
+          - {id: b, text: "O pipeline passa a rodar em paralelo"}
+          - {id: c, text: "Rodar o pipeline duas vezes sobre os mesmos dados dá resultados diferentes"}
+          - {id: d, text: "A etapa seguinte recebe sempre `None`"}
+        answer: [c]
+        explanation: "Na segunda execução, os dados de entrada já foram modificados pela primeira. É um defeito que some quando cada teste cria dados novos, e por isso vale testar que a entrada ficou intacta."
+        skill: funcoes-e-modularidade
+      - slug: d1-teste-que-detecta
+        type: multiple
+        prompt: |
+          O contrato é "manter os valores maiores ou iguais a `m`". O código tem o defeito abaixo. Quais casos o detectam?
+
+          ```python
+          def filtrar(v, m):
+              return [x for x in v if x > m]
+          ```
+        options:
+          - {id: a, text: "`filtrar([1, 2, 3], 2)` deve ser `[2, 3]`"}
+          - {id: b, text: "`filtrar([1, 5, 9], 4)` deve ser `[5, 9]`"}
+          - {id: c, text: "`filtrar([], 0)` deve ser `[]`"}
+          - {id: d, text: "`filtrar([0, 0], 0)` deve ser `[0, 0]`"}
+        answer: [a, d]
+        explanation: "O defeito só aparece quando algum valor é igual ao limite. Os casos b e c passam com o código errado."
+        skill: testes-automatizados
+      - slug: d1-tolerancia-relativa
+        type: numeric
+        prompt: "Com tolerância relativa de 0,001 e absoluta 0, qual é a maior diferença aceita entre `a = 5000` e um `b` menor que `a`?"
+        answer: {value: 5, tolerance: 0.001}
+        explanation: "A margem é 0,001 vezes o maior dos módulos, que é 5000. O resultado é 5."
+        skill: testes-automatizados
+      - slug: d1-broadcast-tres-eixos
+        type: single
+        prompt: "`A` tem formato `(7, 3)` e `B` tem formato `(4, 3)`. Qual é o formato de `(A[:, None, :] * B).sum(axis=-1)`?"
+        options:
+          - {id: a, text: "`(7, 3)`"}
+          - {id: b, text: "`(7, 4)`"}
+          - {id: c, text: "`(4, 7)`"}
+          - {id: d, text: "Erro de formatos incompatíveis"}
+        answer: [b]
+        explanation: "`(7, 1, 3)` combinado com `(4, 3)` resulta em `(7, 4, 3)`. Somar no último eixo elimina o 3 e deixa um valor para cada par de linhas."
+        skill: computacao-com-numpy
+      - slug: d1-perda-silenciosa
+        type: single
+        prompt: "`previsto` tem formato `(32, 1)` e `real` tem formato `(32,)`. A perda é `((previsto - real) ** 2).mean()`. O que acontece?"
+        options:
+          - {id: a, text: "NumPy levanta um erro de formato"}
+          - {id: b, text: "O resultado está correto, pois a média ignora o formato"}
+          - {id: c, text: "O resultado é sempre zero"}
+          - {id: d, text: "A média é calculada sobre 1024 pares, e a perda fica errada sem aviso"}
+        answer: [d]
+        explanation: "O broadcasting gera uma matriz `(32, 32)`, que compara cada previsão com todos os valores reais. Um `assert previsto.shape == real.shape` antes da conta evita o problema."
+        skill: computacao-com-numpy
+      - slug: d1-excecao-silenciosa
+        type: single
+        prompt: "Um carregador usa `except Exception: continue` por linha. O relatório final usa só 60% dos dados e ninguém percebeu. Qual mudança resolve o problema de fundo?"
+        options:
+          - {id: a, text: "Trocar `continue` por `pass`"}
+          - {id: b, text: "Capturar o tipo específico, contar as recusas com o motivo e mostrá-las no relatório"}
+          - {id: c, text: "Retirar o `try` e deixar parar na primeira linha ruim, sempre"}
+          - {id: d, text: "Aumentar a memória disponível"}
+        answer: [b]
+        explanation: "Capturar tudo esconde até defeitos do próprio código. Com tipo específico e contagem, o leitor sabe o que ficou de fora e por quê."
+        skill: tratamento-de-erros
+      - slug: d1-bissecao-condicao
+        type: single
+        prompt: "Um defeito aparece e some de forma aleatória entre execuções da **mesma** versão. Por que a busca pela metade entre versões pode apontar a versão errada?"
+        options:
+          - {id: a, text: "Porque ela só funciona com menos de 100 versões"}
+          - {id: b, text: "Porque o Git não guarda versões com defeito"}
+          - {id: c, text: "Porque exige que as versões tenham números pares"}
+          - {id: d, text: "Porque uma versão ruim pode passar no teste por sorte e ser tomada como boa"}
+        answer: [d]
+        explanation: "O método supõe que o teste responde sempre certo. Primeiro torne o defeito reproduzível, fixando sementes ou repetindo o teste várias vezes."
+        skill: tratamento-de-erros
+      - slug: d1-substituicao
+        type: single
+        prompt: "`Quadrado` herda de `Retangulo`, e `definir_largura` em um quadrado altera também a altura. Que problema surge?"
+        options:
+          - {id: a, text: "Código que funciona com qualquer retângulo passa a errar quando recebe um quadrado"}
+          - {id: b, text: "Python recusa a herança"}
+          - {id: c, text: "Quadrados passam a ocupar mais memória"}
+          - {id: d, text: "Nenhum, pois todo quadrado é um retângulo"}
+        answer: [a]
+        explanation: "Herdar é prometer o mesmo comportamento. Quem altera a largura de um retângulo espera que a altura não mude. A relação da geometria não garante a relação de comportamento."
+        skill: modelagem-com-classes
+      - slug: d1-estreitamento
+        type: single
+        prompt: |
+          O verificador acusa a última linha. Por quê?
+
+          ```python
+          def rotulo(nomes: dict[str, str], chave: str) -> str:
+              valor = nomes.get(chave)
+              return valor.upper()
+          ```
+        options:
+          - {id: a, text: "`upper` não existe em `str`"}
+          - {id: b, text: "O dicionário deveria ser uma lista"}
+          - {id: c, text: "`get` pode devolver `None`, que não tem `upper`"}
+          - {id: d, text: "Falta anotar a variável `valor`"}
+        answer: [c]
+        explanation: "O tipo de `valor` é `str | None`. Descarte o `None` antes, ou use `nomes[chave]` se a ausência for um defeito."
+        skill: modelagem-com-classes
+      - slug: d1-gerador-validacao
+        type: single
+        prompt: |
+          Quando o `ValueError` é levantado?
+
+          ```python
+          def lotes(itens, n):
+              if n < 1:
+                  raise ValueError("n inválido")
+              for i in range(0, len(itens), n):
+                  yield itens[i:i + n]
+
+          g = lotes([1, 2], 0)     # linha A
+          print("criado")          # linha B
+          list(g)                  # linha C
+          ```
+        options:
+          - {id: a, text: "Na linha A"}
+          - {id: b, text: "Na linha B"}
+          - {id: c, text: "Na linha C"}
+          - {id: d, text: "Nunca, pois geradores ignoram exceções"}
+        answer: [c]
+        explanation: "Por causa do `yield`, nada do corpo roda na chamada. A validação só acontece no primeiro pedido. Para falhar cedo, valide em uma função comum que devolve o gerador."
+        skill: eficiencia-de-codigo
+      - slug: d1-amdahl-escolha
+        type: single
+        prompt: "O trecho A ocupa 70% do tempo e pode ficar 2 vezes mais rápido. O trecho B ocupa 20% e pode ficar 10 vezes mais rápido. Qual otimizar primeiro, pelo ganho no total?"
+        options:
+          - {id: a, text: "B, pois o ganho é de 10 vezes"}
+          - {id: b, text: "A, pois economiza 35% do total, contra 18% de B"}
+          - {id: c, text: "Os dois dão o mesmo resultado"}
+          - {id: d, text: "Nenhum, pois nenhum chega a 100%"}
+        answer: [b]
+        explanation: "A passa de 70 para 35, economia de 35 pontos. B passa de 20 para 2, economia de 18."
+        skill: eficiencia-de-codigo
+      - slug: d1-import-circular
+        type: single
+        prompt: "`modelo.py` importa `dados.py`, que importa `modelo.py` para usar uma constante. Qual solução ataca a causa?"
+        options:
+          - {id: a, text: "Mover a constante para um terceiro módulo, importado pelos dois"}
+          - {id: b, text: "Importar os dois módulos duas vezes"}
+          - {id: c, text: "Juntar todo o projeto em um arquivo"}
+          - {id: d, text: "Usar `from modelo import *`"}
+        answer: [a]
+        explanation: "O ciclo existe porque os dois dependem de algo em comum. Colocado em um lugar próprio, as dependências voltam a ter um só sentido."
+        skill: ferramentas-de-desenvolvimento
+      - slug: d1-pipe-falha
+        type: single
+        prompt: "Um script roda `python gerar.py | gzip > saida.gz` e depois `echo concluído`. O `gerar.py` falhou no meio, e o script informou sucesso. O que faltou?"
+        options:
+          - {id: a, text: "Executar com `sudo`"}
+          - {id: b, text: "Trocar `>` por `>>`"}
+          - {id: c, text: "Dar permissão de execução ao arquivo de saída"}
+          - {id: d, text: "`set -euo pipefail` no começo do script"}
+        answer: [d]
+        explanation: "Por padrão, o código de um encadeamento é o do último programa, e o `gzip` terminou bem. Com `pipefail`, a falha do meio conta, e com `-e` o script para."
+        skill: ferramentas-de-desenvolvimento
+      - slug: d1-base-comum-conflito
+        type: single
+        prompt: "Na base comum, uma linha vale `x = 1`. No ramo A continua `x = 1`, e no ramo B vale `x = 2`. Qual é o resultado da junção nessa linha?"
+        options:
+          - {id: a, text: "Conflito, pois as versões diferem"}
+          - {id: b, text: "`x = 1`, pois é a mais antiga"}
+          - {id: c, text: "`x = 2`, pois só um lado mudou"}
+          - {id: d, text: "As duas linhas, uma após a outra"}
+        answer: [c]
+        explanation: "A comparação é feita com a base. Como A não mexeu na linha, a mudança de B é aceita sem conflito."
+        skill: ferramentas-de-desenvolvimento
+      - slug: d1-http-cenarios
+        type: multiple
+        prompt: "Quais casos podem ser repetidos automaticamente com segurança, segundo as regras da aula?"
+        options:
+          - {id: a, text: "`GET` que devolveu 503"}
+          - {id: b, text: "`POST` de pagamento sem resposta"}
+          - {id: c, text: "`POST` que devolveu 429"}
+          - {id: d, text: "`GET` que devolveu 404"}
+        answer: [a, c]
+        explanation: "O `GET` não altera o estado, e o 503 é temporário. O 429 informa que o pedido não foi processado. O `POST` sem resposta pode ter sido executado, e o 404 não muda com a repetição."
+        skill: integracao-com-apis
+      - slug: d1-media-de-medias
+        type: numeric
+        prompt: "O grupo A tem média 10 com 1 avaliação, e o grupo B tem média 4 com 5 avaliações. Qual é a média de todas as avaliações?"
+        answer: {value: 5, tolerance: 0.001}
+        explanation: "A soma é $10 \\times 1 + 4 \\times 5 = 30$, dividida por 6 avaliações: 5. A média das médias daria 7, pois ignora o tamanho dos grupos."
+        skill: analise-com-pandas
+  - slug: nivelamento-fundamentos-programacao
+    kind: placement
+    title: "Nivelamento: Fundamentos de Programação"
+    pass_score: 80
+    questions:
+      - slug: p1-laco
+        type: numeric
+        prompt: "Quanto vale `total` depois de `total = 0` e `for i in range(1, 5): total += i`?"
+        answer: {value: 10, tolerance: 0}
+        explanation: "`range(1, 5)` produz 1, 2, 3 e 4, cuja soma é 10."
+        skill: python-essencial
+      - slug: p1-condicao
+        type: single
+        prompt: "Com `n = 0`, o que `if n: print(\"a\")` seguido de `else: print(\"b\")` imprime?"
+        options:
+          - {id: a, text: "a"}
+          - {id: b, text: "b"}
+          - {id: c, text: "Os dois"}
+          - {id: d, text: "Um erro, pois `n` não é booleano"}
+        answer: [b]
+        explanation: "Zero conta como falso em uma condição, e executa-se o `else`."
+        skill: python-essencial
+      - slug: p1-dicionario
+        type: single
+        prompt: "Qual estrutura é a mais indicada para contar quantas vezes cada palavra aparece?"
+        options:
+          - {id: a, text: "Tupla"}
+          - {id: b, text: "Conjunto"}
+          - {id: c, text: "Lista"}
+          - {id: d, text: "Dicionário"}
+        answer: [d]
+        explanation: "A palavra é a chave, e a contagem é o valor. Um conjunto guardaria só quais palavras existem."
+        skill: estruturas-de-dados
+      - slug: p1-funcao-retorno
+        type: single
+        prompt: |
+          O que é impresso?
+
+          ```python
+          def dobra(x):
+              x * 2
+
+          print(dobra(4))
+          ```
+        options:
+          - {id: a, text: "8"}
+          - {id: b, text: "4"}
+          - {id: c, text: "None"}
+          - {id: d, text: "Um erro de sintaxe"}
+        answer: [c]
+        explanation: "A função calcula, mas não devolve. Sem `return`, o resultado é `None`."
+        skill: funcoes-e-modularidade
+      - slug: p1-teste-borda
+        type: single
+        prompt: "Qual entrada tem mais chance de revelar um defeito em uma função que calcula a média de uma lista?"
+        options:
+          - {id: a, text: "A lista vazia"}
+          - {id: b, text: "`[1, 2, 3]`"}
+          - {id: c, text: "`[2, 4, 6]`"}
+          - {id: d, text: "`[10, 20, 30]`"}
+        answer: [a]
+        explanation: "As outras são casos típicos. A lista vazia leva a uma divisão por zero, se não for tratada."
+        skill: testes-automatizados
+      - slug: p1-numpy-formato
+        type: single
+        prompt: "`X` é um array NumPy de formato `(50, 3)`. Qual é o formato de `X.mean(axis=0)`?"
+        options:
+          - {id: a, text: "`(50,)`"}
+          - {id: b, text: "`(3,)`"}
+          - {id: c, text: "`(50, 1)`"}
+          - {id: d, text: "`(1,)`"}
+        answer: [b]
+        explanation: "O eixo 0 desaparece, e sobra um valor por coluna."
+        skill: computacao-com-numpy
+      - slug: p1-excecao
+        type: single
+        prompt: "Qual exceção `int(\"abc\")` levanta?"
+        options:
+          - {id: a, text: "`TypeError`"}
+          - {id: b, text: "`KeyError`"}
+          - {id: c, text: "`IndexError`"}
+          - {id: d, text: "`ValueError`"}
+        answer: [d]
+        explanation: "O tipo do argumento é aceito, pois é um texto, mas o conteúdo não representa um inteiro."
+        skill: tratamento-de-erros
+      - slug: p1-classe
+        type: single
+        prompt: "Em uma classe Python, para que serve o método `__init__`?"
+        options:
+          - {id: a, text: "Preparar o estado inicial de cada objeto criado"}
+          - {id: b, text: "Apagar o objeto da memória"}
+          - {id: c, text: "Importar os módulos necessários"}
+          - {id: d, text: "Executar o programa principal"}
+        answer: [a]
+        explanation: "Ele roda logo após a criação do objeto e recebe os argumentos passados à classe."
+        skill: modelagem-com-classes
+      - slug: p1-gerador
+        type: single
+        prompt: "Qual é a principal vantagem de um gerador sobre uma lista ao processar um arquivo muito grande?"
+        options:
+          - {id: a, text: "Permite acesso por índice"}
+          - {id: b, text: "Ordena os dados sozinho"}
+          - {id: c, text: "Produz um item por vez, sem carregar tudo na memória"}
+          - {id: d, text: "Pode ser percorrido várias vezes"}
+        answer: [c]
+        explanation: "O gerador entrega valores sob demanda. Em troca, não tem índice e se esgota depois de uma passagem."
+        skill: eficiencia-de-codigo
+      - slug: p1-git
+        type: single
+        prompt: "No Git, qual sequência registra uma mudança feita em `a.py`?"
+        options:
+          - {id: a, text: "`git push a.py`"}
+          - {id: b, text: "`git add a.py` e depois `git commit`"}
+          - {id: c, text: "`git clone a.py`"}
+          - {id: d, text: "`git pull` e depois `git merge`"}
+        answer: [b]
+        explanation: "`add` prepara a mudança e `commit` a registra. O `push` envia commits que já existem."
+        skill: ferramentas-de-desenvolvimento
+      - slug: p1-terminal
+        type: single
+        prompt: "O que faz o comando `grep erro registro.txt`?"
+        options:
+          - {id: a, text: "Apaga as linhas que contêm erro"}
+          - {id: b, text: "Corrige os erros do arquivo"}
+          - {id: c, text: "Conta os caracteres do arquivo"}
+          - {id: d, text: "Mostra as linhas de `registro.txt` que contêm erro"}
+        answer: [d]
+        explanation: "O `grep` procura um padrão e mostra as linhas correspondentes, sem alterar o arquivo."
+        skill: ferramentas-de-desenvolvimento
+      - slug: p1-http
+        type: single
+        prompt: "Uma API respondeu com o status 503. De quem é o problema, em princípio?"
+        options:
+          - {id: a, text: "Do servidor, que está temporariamente indisponível"}
+          - {id: b, text: "Do cliente, que enviou dados inválidos"}
+          - {id: c, text: "Da senha, que está errada"}
+          - {id: d, text: "De ninguém, pois 503 indica sucesso"}
+        answer: [a]
+        explanation: "A faixa 5xx indica falha do servidor. Dados inválidos e falta de identificação ficam na faixa 4xx."
+        skill: integracao-com-apis
+      - slug: p1-pandas
+        type: single
+        prompt: "Em pandas, qual expressão dá a nota média de cada turma?"
+        options:
+          - {id: a, text: "`df[\"nota\"].mean()`"}
+          - {id: b, text: "`df.sort_values(\"turma\")`"}
+          - {id: c, text: "`df.groupby(\"turma\")[\"nota\"].mean()`"}
+          - {id: d, text: "`df[\"turma\"].count()`"}
+        answer: [c]
+        explanation: "O `groupby` separa as linhas por turma, e a média é calculada em cada grupo. A primeira opção dá a média geral."
+        skill: analise-com-pandas

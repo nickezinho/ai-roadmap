@@ -1,0 +1,20 @@
+flashcards:
+  - {slug: fc-vetor-tres-leituras, skill: algebra-vetorial, front: "Quais são as três leituras de um mesmo vetor?", back: "Uma seta (deslocamento), um ponto (posição) e uma lista de atributos (ficha de um item)."}
+  - {slug: fc-diferenca-vetores, skill: algebra-vetorial, front: "Para onde aponta $\\mathbf{u} - \\mathbf{v}$?", back: "De $\\mathbf{v}$ para $\\mathbf{u}$. Confira com números: $5 - 3 = 2$ é quanto falta para ir de 3 a 5."}
+  - {slug: fc-produto-escalar-sombra, skill: algebra-vetorial, front: "O que o produto escalar mede, em termos geométricos?", back: "A sombra de um vetor sobre o outro vezes o comprimento do outro: $\\lVert \\mathbf{u} \\rVert \\lVert \\mathbf{v} \\rVert \\cos\\theta$."}
+  - {slug: fc-sinal-produto, skill: algebra-vetorial, front: "O que indica o sinal do produto escalar?", back: "Positivo: lados parecidos. Zero: ângulo reto. Negativo: lados opostos."}
+  - {slug: fc-cosseno-produto, skill: algebra-vetorial, front: "Quando o produto escalar e o cosseno são iguais?", back: "Quando os dois vetores têm comprimento 1."}
+  - {slug: fc-colunas-destinos, skill: transformacoes-lineares, front: "O que são as colunas de uma matriz?", back: "Os destinos das setas dos eixos depois da transformação."}
+  - {slug: fc-ordem-composicao, skill: transformacoes-lineares, front: "Em $BA\\mathbf{x}$, qual transformação age primeiro?", back: "$A$, que está junto do vetor. A leitura é da direita para a esquerda."}
+  - {slug: fc-determinante, skill: transformacoes-lineares, front: "O que significa determinante zero em uma matriz $2 \\times 2$?", back: "O plano foi achatado em uma reta ou em um ponto. Há perda de informação, e a transformação não pode ser desfeita."}
+  - {slug: fc-linear-sem-ativacao, skill: transformacoes-lineares, front: "Por que camadas lineares empilhadas não aumentam o poder da rede?", back: "Porque a composição de transformações lineares é uma única transformação linear."}
+  - {slug: fc-derivada-sensibilidade, skill: calculo-diferencial, front: "Qual é a leitura mais útil da derivada em IA?", back: "Sensibilidade: $\\Delta f \\approx f'(x)\\,\\Delta x$ para mudanças pequenas."}
+  - {slug: fc-gradiente-subida, skill: calculo-diferencial, front: "Por que o gradiente aponta para a maior subida?", back: "A mudança é $\\nabla f \\cdot \\mathbf{d}$, e o produto escalar é máximo quando $\\mathbf{d}$ está alinhado com $\\nabla f$."}
+  - {slug: fc-diferenca-central, skill: calculo-diferencial, front: "Qual é a fórmula da diferença central e para que ela serve?", back: "$\\frac{f(x+h) - f(x-h)}{2h}$. Serve para conferir gradientes calculados à mão."}
+  - {slug: fc-regra-descida, skill: otimizacao-numerica, front: "Escreva a regra do gradiente descendente.", back: "$\\boldsymbol{\\theta} \\leftarrow \\boldsymbol{\\theta} - \\eta\\,\\nabla L(\\boldsymbol{\\theta})$"}
+  - {slug: fc-fator-parabola, skill: otimizacao-numerica, front: "Em $L = c(x - m)^2$, por qual fator cada passo multiplica a distância até o mínimo?", back: "$1 - 2c\\eta$. Converge quando o módulo é menor que 1."}
+  - {slug: fc-perda-crescente, skill: otimizacao-numerica, front: "A perda cresce a cada passo. Quais são os dois suspeitos?", back: "Taxa de aprendizado grande demais ou sinal do gradiente trocado."}
+  - {slug: fc-condicionar, skill: probabilidade-condicional, front: "O que significa condicionar em $B$?", back: "Trocar de grupo: considerar só os casos em que $B$ ocorre e recontar a proporção."}
+  - {slug: fc-bayes-formula, skill: probabilidade-condicional, front: "Escreva o teorema de Bayes e nomeie os termos.", back: "$P(H \\mid E) = \\frac{P(E \\mid H)\\,P(H)}{P(E)}$: posteriori igual a verossimilhança vezes priori, dividido pela evidência."}
+  - {slug: fc-bayes-chances, skill: probabilidade-condicional, front: "Como fica Bayes na forma de chances?", back: "Chances novas = chances anteriores × razão de verossimilhança."}
+  - {slug: fc-taxa-base, skill: probabilidade-condicional, front: "Por que a precisão de um classificador cai quando os positivos são raros?", back: "Porque os alarmes falsos vêm de um grupo enorme de negativos e superam os acertos."}

@@ -1,0 +1,25 @@
+slug: nlp-embeddings
+number: 7
+title: NLP e Embeddings
+category: language
+content_status: outline
+summary: Transformar texto em números que preservam significado, da tokenização à busca por semelhança.
+objectives:
+  - Treinar e comparar tokenizadores e explicar seu efeito em custo e qualidade
+  - Construir e avaliar representações vetoriais de texto
+  - Implementar busca semântica e medir sua qualidade
+estimated_hours: 35
+prerequisites: [deep-learning]
+skills:
+  - {slug: processamento-de-texto, title: Processamento de texto}
+  - {slug: representacoes-vetoriais, title: Representações vetoriais}
+  - {slug: busca-semantica, title: Busca semântica}
+labs: [tokenizacao, similaridade-embeddings]
+outline:
+  - {topic: "Texto, Unicode e normalização", planned_lesson_slug: texto-e-normalizacao}
+  - {topic: "Tokenização por subpalavras e BPE", planned_lesson_slug: tokenizacao-bpe}
+  - {topic: "Saco de palavras e TF-IDF", planned_lesson_slug: tf-idf}
+  - {topic: "Embeddings de palavras e hipótese distribucional", planned_lesson_slug: embeddings-de-palavras}
+  - {topic: "Modelos de linguagem n-grama e perplexidade", planned_lesson_slug: modelos-n-grama}
+  - {topic: "Redes recorrentes e seus limites", planned_lesson_slug: redes-recorrentes}
+  - {topic: "Embeddings de sentenças e busca semântica", planned_lesson_slug: embeddings-de-sentencas}

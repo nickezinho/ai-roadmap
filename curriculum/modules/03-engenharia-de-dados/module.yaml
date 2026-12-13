@@ -1,0 +1,26 @@
+slug: engenharia-de-dados
+number: 3
+title: Engenharia de Dados
+category: data
+content_status: outline
+summary: Coletar, modelar, limpar, validar e versionar dados em pipelines que outra pessoa consegue reproduzir.
+objectives:
+  - Consultar e modelar dados relacionais com SQL
+  - Construir pipelines idempotentes com validação na entrada
+  - Detectar vazamento, duplicatas e viés de coleta antes do treino
+estimated_hours: 40
+prerequisites: [fundamentos-programacao]
+skills:
+  - {slug: sql-e-modelagem, title: SQL e modelagem de dados}
+  - {slug: pipelines-de-dados, title: Pipelines de dados}
+  - {slug: qualidade-de-dados, title: Qualidade e governança de dados}
+labs: []
+outline:
+  - {topic: "Formatos de dados: CSV, JSON e formatos colunares", planned_lesson_slug: formatos-de-dados}
+  - {topic: "SQL: consultas, junções e agregações", planned_lesson_slug: sql-para-ia}
+  - {topic: "Modelagem relacional e índices", planned_lesson_slug: modelagem-relacional}
+  - {topic: "pandas além do básico: junções, janelas e remodelagem", planned_lesson_slug: tabelas-com-pandas}
+  - {topic: "Limpeza, valores ausentes e duplicatas", planned_lesson_slug: limpeza-de-dados}
+  - {topic: "Pipelines idempotentes e orquestração", planned_lesson_slug: pipelines-idempotentes}
+  - {topic: "Validação de esquema e testes de dados", planned_lesson_slug: validacao-de-dados}
+  - {topic: "Privacidade, LGPD e versionamento de conjuntos", planned_lesson_slug: privacidade-e-versionamento-de-dados}

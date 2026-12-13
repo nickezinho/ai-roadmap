@@ -1,0 +1,27 @@
+slug: machine-learning
+number: 4
+title: Machine Learning
+category: ml
+content_status: outline
+summary: Formular problemas de aprendizado, treinar modelos clássicos e medir com honestidade se eles generalizam.
+objectives:
+  - Formular um problema de negócio como tarefa de aprendizado com linha de base
+  - Treinar e interpretar modelos lineares, árvores e agrupamentos
+  - Escolher métrica e validação adequadas e reconhecer sobreajuste
+estimated_hours: 55
+prerequisites: [matematica-para-ia, engenharia-de-dados]
+skills:
+  - {slug: modelos-supervisionados, title: Modelos supervisionados}
+  - {slug: modelos-nao-supervisionados, title: Modelos não supervisionados}
+  - {slug: validacao-de-modelos, title: Validação e métricas}
+labs: [regressao-linear, fronteira-decisao, k-means]
+outline:
+  - {topic: "Formulação do problema e linhas de base", planned_lesson_slug: formulacao-de-problemas-ml}
+  - {topic: "Regressão linear e função de perda", planned_lesson_slug: regressao-linear-na-pratica}
+  - {topic: "Classificação e regressão logística", planned_lesson_slug: regressao-logistica}
+  - {topic: "Viés, variância e regularização", planned_lesson_slug: vies-variancia-regularizacao}
+  - {topic: "Validação cruzada e vazamento de dados", planned_lesson_slug: validacao-cruzada}
+  - {topic: "Métricas de classificação e calibração", planned_lesson_slug: metricas-de-classificacao}
+  - {topic: "Árvores, florestas e boosting", planned_lesson_slug: arvores-e-ensembles}
+  - {topic: "Agrupamento com k-means", planned_lesson_slug: agrupamento-k-means}
+  - {topic: "Redução de dimensionalidade com PCA", planned_lesson_slug: reducao-de-dimensionalidade}

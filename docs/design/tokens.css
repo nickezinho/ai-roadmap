@@ -1,0 +1,370 @@
+/*
+ * AI Forge: design tokens.
+ * Fonte única de cor, tipo, medida e movimento. Regras de uso: DESIGN_SYSTEM.md.
+ * Verificação de contraste: python3 docs/design/check_contrast.py
+ *
+ * Tema escuro é o padrão (sem atributo). Claro: <html data-theme="light">.
+ * Estrutura: 1) temas  2) valores independentes de tema  3) nomes do shadcn/ui
+ *            4) ponte com Tailwind 4 (navegadores ignoram os at-rules desconhecidos)
+ */
+
+/* ---------- 1. Temas ---------- */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Superfícies, do fundo para a frente */
+  --bg: #0e0f11;            /* página e canvas do roadmap */
+  --surface: #141619;       /* painéis, nós, barra lateral */
+  --raised: #1b1e22;        /* menus, diálogos, tooltips */
+  --hover: #202429;         /* hover e linha ativa */
+  --code-bg: #111316;       /* blocos de código e saída */
+
+  /* Texto: todos passam 4,5:1 nas cinco superfícies acima */
+  --fg: #eceef0;
+  --fg-muted: #b0b6bd;
+  --fg-subtle: #8e959d;
+
+  /* Linhas */
+  --line: #272b30;          /* divisória decorativa, sem exigência de contraste */
+  --line-strong: #6d757e;   /* borda de controle: 3:1 ou mais */
+
+  /* Marca: aparece só em foco, posição atual e próximo passo */
+  --brand: #ff8346;
+  --brand-soft: #301c13;
+
+  /* Feedback do sistema */
+  --danger: #fe9b93;
+  --danger-soft: #311b19;
+  --success: #65d68a;
+  --success-soft: #142619;
+  --warning: #e2b42c;
+  --warning-soft: #29210d;
+  --info: #79c2ff;
+  --info-soft: #132331;
+
+  /* Estados do módulo (sempre com glifo e texto) */
+  --state-locked: #a0a6ad;
+  --state-locked-soft: #1d2024;
+  --state-available: #79c2ff;
+  --state-available-soft: #132331;
+  --state-in-progress: #e2b42c;
+  --state-in-progress-soft: #29210d;
+  --state-completed: #65d68a;
+  --state-completed-soft: #142619;
+  --state-mastered: #cea4fe;
+  --state-mastered-soft: #251d2f;
+
+  /* Categorias do contrato (sempre com sigla ou nome) */
+  --cat-foundations: #8bb7f0;
+  --cat-data: #61c6d1;
+  --cat-ml: #7cc79f;
+  --cat-deep-learning: #b3aaed;
+  --cat-language: #de9cc7;
+  --cat-systems: #d0b06b;
+  --cat-production: #ea9e8b;
+  --cat-specialization: #acbe78;
+
+  /* Arestas do roadmap */
+  --edge: #6d757e;
+  --edge-active: #eceef0;
+
+  /* Sintaxe */
+  --syn-keyword: #de9cc7;
+  --syn-string: #7cc79f;
+  --syn-number: #d0b06b;
+  --syn-function: #8bb7f0;
+  --syn-comment: #8e959d;
+
+  --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
+  --scrim: rgb(0 0 0 / 0.6);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --hover: #eceef0;
+  --code-bg: #f1f3f4;
+
+  --fg: #17191c;
+  --fg-muted: #454b52;
+  --fg-subtle: #5d646c;
+
+  --line: #dcdfe3;
+  --line-strong: #7b838c;
+
+  --brand: #b04700;
+  --brand-soft: #feeae1;
+
+  --danger: #a12628;
+  --danger-soft: #ffe8e6;
+  --success: #006e35;
+  --success-soft: #e3f4e6;
+  --warning: #715700;
+  --warning-soft: #f5eedc;
+  --info: #015f98;
+  --info-soft: #e1f1ff;
+
+  --state-locked: #555c64;
+  --state-locked-soft: #eceef0;
+  --state-available: #015f98;
+  --state-available-soft: #e1f1ff;
+  --state-in-progress: #715700;
+  --state-in-progress-soft: #f5eedc;
+  --state-completed: #006e35;
+  --state-completed-soft: #e3f4e6;
+  --state-mastered: #6e4199;
+  --state-mastered-soft: #f2ebfc;
+
+  --cat-foundations: #345f95;
+  --cat-data: #006b74;
+  --cat-ml: #176e4a;
+  --cat-deep-learning: #5d5292;
+  --cat-language: #82456f;
+  --cat-systems: #775801;
+  --cat-production: #8d4635;
+  --cat-specialization: #57651a;
+
+  --edge: #7b838c;
+  --edge-active: #17191c;
+
+  --syn-keyword: #82456f;
+  --syn-string: #176e4a;
+  --syn-number: #775801;
+  --syn-function: #345f95;
+  --syn-comment: #5d646c;
+
+  --shadow-overlay: 0 12px 32px rgb(23 25 28 / 0.16);
+  --scrim: rgb(23 25 28 / 0.4);
+}
+
+/* ---------- 2. Independentes de tema ---------- */
+
+:root {
+  --ff-sans: "IBM Plex Sans", "Noto Sans", system-ui, sans-serif;
+  --ff-mono: "IBM Plex Mono", "Noto Sans Mono", ui-monospace, monospace;
+
+  /* Tamanho / entrelinha. Em rem para respeitar o zoom de texto. */
+  --fs-12: 0.75rem;    --lh-12: 1rem;      /* metadado: tamanho mínimo */
+  --fs-13: 0.8125rem;  --lh-13: 1.25rem;   /* interface densa */
+  --fs-14: 0.875rem;   --lh-14: 1.25rem;   /* interface padrão */
+  --fs-16: 1rem;       --lh-16: 1.5rem;    /* campos no celular, subtítulo */
+  --fs-17: 1.0625rem;  --lh-17: 1.75rem;   /* leitura de aula */
+  --fs-20: 1.25rem;    --lh-20: 1.75rem;   /* h3 de aula, título de painel */
+  --fs-24: 1.5rem;     --lh-24: 2rem;      /* h2 de aula, título de tela */
+  --fs-34: 2.125rem;   --lh-34: 2.5rem;    /* h1 de aula e módulo */
+  --fs-52: 3.25rem;    --lh-52: 3.5rem;    /* landing */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  /* Espaço: malha de 4px */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-24: 6rem;
+
+  --r-sm: 4px;         /* etiqueta, tecla, checkbox */
+  --r-md: 6px;         /* botão, campo, nó */
+  --r-lg: 10px;        /* diálogo, menu */
+
+  --control-h: 2.25rem;
+  --control-h-sm: 1.75rem;
+  --topbar-h: 3.25rem;
+  --sidebar-w: 14rem;
+  --panel-w: 23rem;
+  --measure: 43rem;    /* largura de leitura, cerca de 72 caracteres */
+
+  --node-w: 264px;     /* px: coordenadas do React Flow */
+  --node-h: 84px;
+
+  --focus-w: 2px;
+  --focus-offset: 2px;
+
+  --dur-fast: 100ms;   /* hover, pressão */
+  --dur-base: 160ms;   /* menu, aba, troca de estado */
+  --dur-slow: 240ms;   /* painel, expansão, câmera do roadmap */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  --z-sticky: 10;
+  --z-panel: 20;
+  --z-overlay: 40;
+  --z-toast: 50;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control-h: 2.75rem;
+    --control-h-sm: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}
+
+/* Preferência do perfil, quando o aluno força a redução */
+[data-motion="reduced"] {
+  --dur-fast: 0ms;
+  --dur-base: 0ms;
+  --dur-slow: 0ms;
+}
+
+/* ---------- 3. Nomes do shadcn/ui ----------
+ * --accent do shadcn é fundo de hover, não a cor da marca.
+ * O seletor inclui os temas para os aliases serem recalculados em subárvores. */
+
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--raised);
+  --popover-foreground: var(--fg);
+  --primary: var(--fg);
+  --primary-foreground: var(--bg);
+  --secondary: var(--hover);
+  --secondary-foreground: var(--fg);
+  --muted: var(--hover);
+  --muted-foreground: var(--fg-muted);
+  --accent: var(--hover);
+  --accent-foreground: var(--fg);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--bg);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--brand);
+
+  --sidebar: var(--bg);
+  --sidebar-foreground: var(--fg-muted);
+  --sidebar-primary: var(--fg);
+  --sidebar-primary-foreground: var(--bg);
+  --sidebar-accent: var(--hover);
+  --sidebar-accent-foreground: var(--fg);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--brand);
+
+  /* Recharts e laboratórios: combinar com tracejado, marcador ou rótulo direto */
+  --chart-1: var(--cat-foundations);
+  --chart-2: var(--cat-systems);
+  --chart-3: var(--cat-ml);
+  --chart-4: var(--cat-language);
+  --chart-5: var(--cat-data);
+}
+
+/* ---------- 4. Tailwind 4 ---------- */
+
+@custom-variant dark (&:where(:not([data-theme="light"], [data-theme="light"] *)));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-subtle: var(--fg-subtle);
+  --color-code: var(--code-bg);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --color-state-locked: var(--state-locked);
+  --color-state-locked-soft: var(--state-locked-soft);
+  --color-state-available: var(--state-available);
+  --color-state-available-soft: var(--state-available-soft);
+  --color-state-in-progress: var(--state-in-progress);
+  --color-state-in-progress-soft: var(--state-in-progress-soft);
+  --color-state-completed: var(--state-completed);
+  --color-state-completed-soft: var(--state-completed-soft);
+  --color-state-mastered: var(--state-mastered);
+  --color-state-mastered-soft: var(--state-mastered-soft);
+
+  --color-cat-foundations: var(--cat-foundations);
+  --color-cat-data: var(--cat-data);
+  --color-cat-ml: var(--cat-ml);
+  --color-cat-deep-learning: var(--cat-deep-learning);
+  --color-cat-language: var(--cat-language);
+  --color-cat-systems: var(--cat-systems);
+  --color-cat-production: var(--cat-production);
+  --color-cat-specialization: var(--cat-specialization);
+
+  --font-sans: var(--ff-sans);
+  --font-mono: var(--ff-mono);
+
+  --text-xs: var(--fs-12);
+  --text-xs--line-height: var(--lh-12);
+  --text-ui: var(--fs-13);
+  --text-ui--line-height: var(--lh-13);
+  --text-sm: var(--fs-14);
+  --text-sm--line-height: var(--lh-14);
+  --text-base: var(--fs-16);
+  --text-base--line-height: var(--lh-16);
+  --text-reading: var(--fs-17);
+  --text-reading--line-height: var(--lh-17);
+  --text-xl: var(--fs-20);
+  --text-xl--line-height: var(--lh-20);
+  --text-2xl: var(--fs-24);
+  --text-2xl--line-height: var(--lh-24);
+  --text-title: var(--fs-34);
+  --text-title--line-height: var(--lh-34);
+  --text-display: var(--fs-52);
+  --text-display--line-height: var(--lh-52);
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+}

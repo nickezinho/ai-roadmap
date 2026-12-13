@@ -1,0 +1,603 @@
+# Cada URL foi aberta em 2026-12-13; título, provedor e acesso conferidos na própria página.
+# Durações de leitura são estimativas nossas; as de vídeo vêm da página do vídeo.
+resources:
+  - slug: cs50p-funcoes-variaveis
+    title: "CS50's Introduction to Programming with Python: Week 0, Functions"
+    provider: Harvard University (CS50)
+    url: https://cs50.harvard.edu/python/weeks/0/
+    type: course
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [python, variaveis, funcoes]
+    estimated_minutes: 180
+    description: Página da semana 0 do curso aberto de Python de Harvard, dedicada a funções e variáveis.
+    verified_at: "2026-12-13"
+  - slug: cs50p-testes-unitarios
+    title: "CS50's Introduction to Programming with Python: Week 5, Unit Tests"
+    provider: Harvard University (CS50)
+    url: https://cs50.harvard.edu/python/weeks/5/
+    type: course
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [python, testes, pytest]
+    estimated_minutes: 150
+    description: Página da semana 5 do curso aberto de Python de Harvard, dedicada a testes unitários.
+    verified_at: "2026-12-13"
+  - slug: python-tutorial-introducao
+    title: "Tutorial do Python: Uma introdução informal ao Python"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/tutorial/introduction.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: beginner
+    topics: [python, tipos, strings]
+    estimated_minutes: 30
+    description: Capítulo do tutorial oficial sobre números, texto, listas e os primeiros programas.
+    verified_at: "2026-12-13"
+  - slug: python-tutorial-controle-fluxo
+    title: "Tutorial do Python: Mais ferramentas de controle de fluxo"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/tutorial/controlflow.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: beginner
+    topics: [python, controle-de-fluxo, funcoes]
+    estimated_minutes: 60
+    description: Capítulo do tutorial oficial que cobre if, for, range e a definição de funções em detalhe.
+    verified_at: "2026-12-13"
+  - slug: python-tutorial-estruturas-dados
+    title: "Tutorial do Python: Estruturas de dados"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/tutorial/datastructures.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: beginner
+    topics: [python, listas, dicionarios, conjuntos]
+    estimated_minutes: 50
+    description: Capítulo do tutorial oficial sobre listas, tuplas, conjuntos, dicionários e técnicas de iteração.
+    verified_at: "2026-12-13"
+  - slug: python-tutorial-erros
+    title: "Tutorial do Python: Erros e exceções"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/tutorial/errors.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: beginner
+    topics: [python, excecoes]
+    estimated_minutes: 35
+    description: Capítulo do tutorial oficial sobre ler, tratar e levantar exceções.
+    verified_at: "2026-12-13"
+  - slug: python-collections
+    title: "collections: Tipos de dados de contêineres"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/library/collections.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: intermediate
+    topics: [python, dicionarios, contagem]
+    estimated_minutes: 30
+    description: Referência oficial de Counter, defaultdict, deque e namedtuple, com exemplos.
+    verified_at: "2026-12-13"
+  - slug: python-argparse
+    title: "argparse: Analisador sintático para opções de linha de comando, argumentos e subcomandos"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/library/argparse.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: intermediate
+    topics: [python, cli]
+    estimated_minutes: 40
+    description: Referência oficial do módulo usado para construir interfaces de linha de comando.
+    verified_at: "2026-12-13"
+  - slug: pytest-primeiros-passos
+    title: Get Started
+    provider: pytest
+    url: https://docs.pytest.org/en/stable/getting-started.html
+    type: docs
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [testes, pytest]
+    estimated_minutes: 20
+    description: Guia oficial do primeiro teste, de exceções esperadas e de comparação de ponto flutuante.
+    verified_at: "2026-12-13"
+  - slug: pytest-parametrizacao
+    title: How to parametrize fixtures and test functions
+    provider: pytest
+    url: https://docs.pytest.org/en/stable/how-to/parametrize.html
+    type: docs
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [testes, pytest]
+    estimated_minutes: 20
+    description: Guia oficial para rodar o mesmo teste com vários conjuntos de dados.
+    verified_at: "2026-12-13"
+  - slug: numpy-iniciantes
+    title: "NumPy: the absolute basics for beginners"
+    provider: NumPy
+    url: https://numpy.org/doc/stable/user/absolute_beginners.html
+    type: docs
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [numpy, arrays]
+    estimated_minutes: 60
+    description: Guia oficial de entrada no NumPy, da criação de arrays às operações por eixo.
+    verified_at: "2026-12-13"
+  - slug: numpy-broadcasting
+    title: Broadcasting
+    provider: NumPy
+    url: https://numpy.org/doc/stable/user/basics.broadcasting.html
+    type: docs
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [numpy, broadcasting]
+    estimated_minutes: 20
+    description: Página oficial com as regras de broadcasting e um exemplo de quantização vetorial.
+    verified_at: "2026-12-13"
+  - slug: 3b1b-vetores
+    title: Vectors
+    provider: 3Blue1Brown
+    url: https://www.3blue1brown.com/lessons/vectors/
+    type: article
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [algebra-linear, vetores]
+    estimated_minutes: 20
+    description: Lição de Grant Sanderson sobre as interpretações de vetor, com versão em texto.
+    verified_at: "2026-12-13"
+  - slug: 3b1b-produto-escalar
+    title: Dot products and duality
+    provider: 3Blue1Brown
+    url: https://www.3blue1brown.com/lessons/dot-products/
+    type: article
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [algebra-linear, produto-escalar]
+    estimated_minutes: 25
+    description: Lição de Grant Sanderson que liga a conta do produto escalar à projeção e à dualidade.
+    verified_at: "2026-12-13"
+  - slug: 3b1b-transformacoes-lineares
+    title: Linear transformations and matrices
+    provider: 3Blue1Brown
+    url: https://www.3blue1brown.com/lessons/linear-transformations/
+    type: article
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [algebra-linear, matrizes]
+    estimated_minutes: 25
+    description: Lição de Grant Sanderson que apresenta matrizes como transformações do plano.
+    verified_at: "2026-12-13"
+  - slug: 3b1b-multiplicacao-matrizes
+    title: Matrix multiplication as composition
+    provider: 3Blue1Brown
+    url: https://www.3blue1brown.com/lessons/matrix-multiplication/
+    type: article
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [algebra-linear, matrizes]
+    estimated_minutes: 25
+    description: Lição que explica o produto de matrizes como composição e por que a ordem importa.
+    verified_at: "2026-12-13"
+  - slug: 3b1b-derivada
+    title: The paradox of the derivative
+    provider: 3Blue1Brown
+    url: https://www.3blue1brown.com/lessons/derivatives/
+    type: article
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [calculo, derivadas]
+    estimated_minutes: 25
+    description: Lição que discute o que significa uma taxa de variação em um instante.
+    verified_at: "2026-12-13"
+  - slug: 3b1b-gradiente-descendente
+    title: Gradient descent, how neural networks learn
+    provider: 3Blue1Brown
+    url: https://www.3blue1brown.com/lessons/gradient-descent/
+    type: article
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [otimizacao, redes-neurais]
+    estimated_minutes: 30
+    description: Lição que mostra o gradiente descendente treinando uma rede que reconhece dígitos.
+    verified_at: "2026-12-13"
+  - slug: 3b1b-bayes
+    title: Bayes theorem, the geometry of changing beliefs
+    provider: 3Blue1Brown
+    url: https://www.3blue1brown.com/lessons/bayes-theorem/
+    type: article
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [probabilidade, bayes]
+    estimated_minutes: 25
+    description: Lição que deriva o teorema de Bayes com contagem de amostras e áreas.
+    verified_at: "2026-12-13"
+  - slug: statquest-gradiente-descendente
+    title: Gradient Descent, Step-by-Step
+    provider: StatQuest with Josh Starmer (YouTube)
+    url: https://www.youtube.com/watch?v=sDv4f4s2SB8
+    type: video
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [otimizacao, regressao]
+    estimated_minutes: 24
+    description: Vídeo que executa o gradiente descendente passo a passo.
+    verified_at: "2026-12-13"
+  - slug: statquest-bayes
+    title: "Bayes' Theorem, Clearly Explained!!!!"
+    provider: StatQuest with Josh Starmer (YouTube)
+    url: https://www.youtube.com/watch?v=9wCnvr7Xw4E
+    type: video
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [probabilidade, bayes]
+    estimated_minutes: 14
+    description: Vídeo curto que constrói o teorema de Bayes.
+    verified_at: "2026-12-13"
+  - slug: d2l-algebra-linear
+    title: "Dive into Deep Learning: Linear Algebra"
+    provider: Dive into Deep Learning
+    url: https://d2l.ai/chapter_preliminaries/linear-algebra.html
+    type: book
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [algebra-linear, vetores, matrizes]
+    estimated_minutes: 60
+    description: Seção do livro aberto D2L sobre vetores, matrizes, produtos e normas, com código.
+    verified_at: "2026-12-13"
+  - slug: d2l-calculo
+    title: "Dive into Deep Learning: Calculus"
+    provider: Dive into Deep Learning
+    url: https://d2l.ai/chapter_preliminaries/calculus.html
+    type: book
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [calculo, gradientes]
+    estimated_minutes: 45
+    description: Seção do livro aberto D2L sobre derivadas, gradientes, diferenças finitas e regra da cadeia.
+    verified_at: "2026-12-13"
+  - slug: d2l-probabilidade
+    title: "Dive into Deep Learning: Probability and Statistics"
+    provider: Dive into Deep Learning
+    url: https://d2l.ai/chapter_preliminaries/probability.html
+    type: book
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [probabilidade, estatistica]
+    estimated_minutes: 60
+    description: Seção do livro aberto D2L sobre amostragem, esperança, variância e probabilidade condicional.
+    verified_at: "2026-12-13"
+  - slug: d2l-descida-gradiente
+    title: "Dive into Deep Learning: Landscapes and Gradient Descent"
+    provider: Dive into Deep Learning
+    url: https://d2l.ai/chapter_optimization/gd.html
+    type: book
+    language: en
+    access: free
+    difficulty: advanced
+    topics: [otimizacao]
+    estimated_minutes: 60
+    description: Seção do livro aberto D2L sobre superfícies de perda, número de condição e estabilidade.
+    verified_at: "2026-12-13"
+  - slug: python-tutorial-entrada-saida
+    title: "Tutorial do Python: Entrada e saída"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/tutorial/inputoutput.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: beginner
+    topics: [python, arquivos, json]
+    estimated_minutes: 30
+    description: "Capítulo do tutorial oficial sobre formatação de saída, arquivos e JSON."
+    verified_at: "2026-12-13"
+  - slug: python-pathlib
+    title: "pathlib: Caminhos do sistema de arquivos orientados a objetos"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/library/pathlib.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: intermediate
+    topics: [python, arquivos]
+    estimated_minutes: 30
+    description: "Referência oficial de Path, com leitura, escrita e busca de arquivos."
+    verified_at: "2026-12-13"
+  - slug: python-pdb
+    title: "pdb: O depurador do Python"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/library/pdb.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: intermediate
+    topics: [python, depuracao]
+    estimated_minutes: 25
+    description: "Referência oficial do depurador interativo e de seus comandos."
+    verified_at: "2026-12-13"
+  - slug: python-logging
+    title: "Logging guide"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/howto/logging.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: intermediate
+    topics: [python, logs, depuracao]
+    estimated_minutes: 40
+    description: "Guia oficial de logging, do uso básico à configuração de registradores."
+    verified_at: "2026-12-13"
+  - slug: python-tutorial-classes
+    title: "Tutorial do Python: Classes"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/tutorial/classes.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: intermediate
+    topics: [python, classes, geradores]
+    estimated_minutes: 60
+    description: "Capítulo do tutorial oficial sobre classes, herança, iteradores e geradores."
+    verified_at: "2026-12-13"
+  - slug: python-dataclasses
+    title: "dataclasses: Data Classes"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/library/dataclasses.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: intermediate
+    topics: [python, classes]
+    estimated_minutes: 30
+    description: "Referência oficial do decorador que gera classes de registro."
+    verified_at: "2026-12-13"
+  - slug: python-typing
+    title: "typing: Suporte para dicas de tipo"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/library/typing.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: intermediate
+    topics: [python, tipos]
+    estimated_minutes: 45
+    description: "Referência oficial das formas de anotação de tipo, inclusive protocolos."
+    verified_at: "2026-12-13"
+  - slug: mypy-primeiros-passos
+    title: "mypy: Getting started"
+    provider: mypy
+    url: https://mypy.readthedocs.io/en/stable/getting_started.html
+    type: docs
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [python, tipos]
+    estimated_minutes: 25
+    description: "Guia oficial para instalar e rodar o verificador estático de tipos mypy."
+    verified_at: "2026-12-13"
+  - slug: python-funcional
+    title: "Functional programming guide"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/howto/functional.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: intermediate
+    topics: [python, geradores, iteradores]
+    estimated_minutes: 60
+    description: "Guia oficial sobre iteradores, geradores e os módulos itertools e functools."
+    verified_at: "2026-12-13"
+  - slug: python-timeit
+    title: "timeit: Mede o tempo de execução de pequenos trechos de código"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/library/timeit.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: beginner
+    topics: [python, desempenho]
+    estimated_minutes: 20
+    description: "Referência oficial do módulo de medição de tempo, com exemplos."
+    verified_at: "2026-12-13"
+  - slug: python-profiling
+    title: "profiling: Python profilers"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/library/profiling.html
+    type: docs
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [python, desempenho]
+    estimated_minutes: 30
+    description: "Visão geral oficial dos perfiladores do Python 3.15. O corpo do texto está em inglês."
+    verified_at: "2026-12-13"
+  - slug: python-tutorial-modulos
+    title: "Tutorial do Python: Módulos"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/tutorial/modules.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: beginner
+    topics: [python, modulos, pacotes]
+    estimated_minutes: 35
+    description: "Capítulo do tutorial oficial sobre módulos, caminho de busca e pacotes."
+    verified_at: "2026-12-13"
+  - slug: python-tutorial-venv
+    title: "Tutorial do Python: Ambientes virtuais e pacotes"
+    provider: Python Software Foundation
+    url: https://docs.python.org/pt-br/3/tutorial/venv.html
+    type: docs
+    language: pt
+    access: free
+    difficulty: beginner
+    topics: [python, ambientes]
+    estimated_minutes: 15
+    description: "Capítulo do tutorial oficial sobre venv e pip."
+    verified_at: "2026-12-13"
+  - slug: pypa-empacotar-projetos
+    title: "Packaging Python Projects"
+    provider: Python Packaging User Guide
+    url: https://packaging.python.org/en/latest/tutorials/packaging-projects/
+    type: docs
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [python, pacotes]
+    estimated_minutes: 45
+    description: "Tutorial oficial de empacotamento, com a estrutura de pastas e o pyproject.toml."
+    verified_at: "2026-12-13"
+  - slug: ubuntu-linha-de-comando
+    title: "The Linux command line for beginners"
+    provider: Ubuntu
+    url: https://ubuntu.com/tutorials/command-line-for-beginners
+    type: article
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [linux, terminal]
+    estimated_minutes: 60
+    description: "Tutorial guiado de linha de comando para quem nunca usou um terminal."
+    verified_at: "2026-12-13"
+  - slug: missing-semester-shell
+    title: "The Missing Semester: Course Overview + The Shell"
+    provider: MIT (Missing Semester)
+    url: https://missing.csail.mit.edu/2020/course-shell/
+    type: course
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [linux, terminal]
+    estimated_minutes: 60
+    description: "Primeira aula do curso aberto do MIT sobre ferramentas, dedicada ao shell."
+    verified_at: "2026-12-13"
+  - slug: missing-semester-git
+    title: "The Missing Semester: Version Control (Git)"
+    provider: MIT (Missing Semester)
+    url: https://missing.csail.mit.edu/2020/version-control/
+    type: course
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [git]
+    estimated_minutes: 90
+    description: "Aula do curso aberto do MIT que explica Git a partir do modelo de dados."
+    verified_at: "2026-12-13"
+  - slug: git-livro-gravando
+    title: "Pro Git: Gravando Alterações no Repositório"
+    provider: Git (git-scm.com)
+    url: https://git-scm.com/book/pt-br/v2/Fundamentos-do-Git-Gravando-Altera%C3%A7%C3%B5es-no-Reposit%C3%B3rio
+    type: book
+    language: pt
+    access: free
+    difficulty: beginner
+    topics: [git]
+    estimated_minutes: 35
+    description: "Seção do livro oficial do Git sobre status, preparação e commit."
+    verified_at: "2026-12-13"
+  - slug: git-livro-ramificacao
+    title: "Pro Git: Ramificação (Branching) e Mesclagem (Merging) Básicas"
+    provider: Git (git-scm.com)
+    url: https://git-scm.com/book/pt-br/v2/Ramifica%C3%A7%C3%A3o-Branching-no-Git-Ramifica%C3%A7%C3%A3o-Branching-e-Mesclagem-Merging-B%C3%A1sicas
+    type: book
+    language: pt
+    access: free
+    difficulty: intermediate
+    topics: [git]
+    estimated_minutes: 35
+    description: "Seção do livro oficial do Git sobre ramos, junções e conflitos."
+    verified_at: "2026-12-13"
+  - slug: mdn-http-visao-geral
+    title: "Uma visão geral do HTTP"
+    provider: MDN Web Docs
+    url: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Overview
+    type: docs
+    language: pt
+    access: free
+    difficulty: beginner
+    topics: [http, apis]
+    estimated_minutes: 25
+    description: "Artigo da MDN sobre componentes, fluxo e mensagens do HTTP."
+    verified_at: "2026-12-13"
+  - slug: mdn-http-status
+    title: "Códigos de status de respostas HTTP"
+    provider: MDN Web Docs
+    url: https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Status
+    type: docs
+    language: pt
+    access: free
+    difficulty: beginner
+    topics: [http, apis]
+    estimated_minutes: 15
+    description: "Lista da MDN com o significado de cada código de resposta."
+    verified_at: "2026-12-13"
+  - slug: requests-inicio-rapido
+    title: "Requests: Quickstart"
+    provider: Requests
+    url: https://requests.readthedocs.io/en/latest/user/quickstart/
+    type: docs
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [http, apis, python]
+    estimated_minutes: 30
+    description: "Guia oficial da biblioteca Requests, de parâmetros a tempo limite e erros."
+    verified_at: "2026-12-13"
+  - slug: pandas-10-minutos
+    title: "10 minutes to pandas"
+    provider: pandas
+    url: https://pandas.pydata.org/docs/user_guide/10min.html
+    type: docs
+    language: en
+    access: free
+    difficulty: beginner
+    topics: [pandas, tabelas]
+    estimated_minutes: 40
+    description: "Introdução oficial às operações mais comuns do pandas."
+    verified_at: "2026-12-13"
+  - slug: pandas-agrupamento
+    title: "Group by: split-apply-combine"
+    provider: pandas
+    url: https://pandas.pydata.org/docs/user_guide/groupby.html
+    type: docs
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [pandas, tabelas]
+    estimated_minutes: 60
+    description: "Guia oficial de agrupamento, agregação e transformação."
+    verified_at: "2026-12-13"
+  - slug: pandas-dados-ausentes
+    title: "Working with missing data"
+    provider: pandas
+    url: https://pandas.pydata.org/docs/user_guide/missing_data.html
+    type: docs
+    language: en
+    access: free
+    difficulty: intermediate
+    topics: [pandas, dados-ausentes]
+    estimated_minutes: 35
+    description: "Guia oficial sobre representação, descarte e preenchimento de ausentes."
+    verified_at: "2026-12-13"

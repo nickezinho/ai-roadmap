@@ -1,0 +1,25 @@
+slug: transformers-modelos-linguagem
+number: 8
+title: Transformers e Modelos de Linguagem
+category: language
+content_status: outline
+summary: A arquitetura por trás dos LLMs, construída peça por peça até um pequeno modelo que gera texto.
+objectives:
+  - Implementar atenção com máscara causal e múltiplas cabeças
+  - Montar e treinar um pequeno modelo de linguagem no nível de caracteres
+  - Relacionar arquitetura, dados e computação com capacidade e custo
+estimated_hours: 50
+prerequisites: [nlp-embeddings]
+skills:
+  - {slug: mecanismo-de-atencao, title: Mecanismo de atenção}
+  - {slug: arquitetura-transformers, title: Arquitetura Transformer}
+  - {slug: pre-treino-de-modelos, title: Pré-treino de modelos de linguagem}
+labs: [mapa-atencao, arquitetura-transformer]
+outline:
+  - {topic: "Atenção por produto escalar", planned_lesson_slug: atencao-por-produto-escalar}
+  - {topic: "Múltiplas cabeças e máscara causal", planned_lesson_slug: atencao-multicabeca}
+  - {topic: "Codificação posicional", planned_lesson_slug: codificacao-posicional}
+  - {topic: "O bloco Transformer completo", planned_lesson_slug: bloco-transformer}
+  - {topic: "Codificadores, decodificadores e quando usar cada um", planned_lesson_slug: codificadores-e-decodificadores}
+  - {topic: "Treinando um pequeno modelo gerador", planned_lesson_slug: pequeno-modelo-gerador}
+  - {topic: "Leis de escala e mistura de especialistas", planned_lesson_slug: leis-de-escala}
